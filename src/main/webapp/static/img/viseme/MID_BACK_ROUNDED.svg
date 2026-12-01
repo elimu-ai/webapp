@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect x="0" y="0" width="400" height="300" rx="40" ry="40" fill="#FFE0C7"/>
+<path d="M85 150 C91.9 27.9 308.1 27.9 315 150 C308.1 283.5 91.9 283.5 85 150 Z" fill="#9C4DCC" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<clipPath id="mouth"><path d="M107.6 150 C114.5 73.2 285.5 73.2 292.4 150 C285.5 226.8 114.5 226.8 107.6 150 Z"/></clipPath>
+<g clip-path="url(#mouth)">
+<rect x="0" y="0" width="400" height="300" rx="0" ry="0" fill="#45122F"/>
+<rect x="142.7" y="171.3" width="114.6" height="70.8" rx="32.1" ry="32.1" fill="#FF7C9C"/>
+<line x1="200" y1="178.2" x2="200" y2="224.3" stroke="#E0506F" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="126.1" y="32.4" width="147.8" height="77.3" rx="10.3" ry="10.3" fill="#FFFFFF"/>
+<line x1="163" y1="32.4" x2="163" y2="109.7" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="200" y1="32.4" x2="200" y2="109.7" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="237" y1="32.4" x2="237" y2="109.7" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+</g>
+<path d="M107.6 150 C114.5 73.2 285.5 73.2 292.4 150 C285.5 226.8 114.5 226.8 107.6 150 Z" fill="none" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M112.4 109 L117.4 103.5 L122.9 98.5 L128.9 93.9 L135.4 89.9 L142.2 86.2 L149.4 83.1 L156.8 80.4 L164.6 78.1" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M153.4 220.8 L163.1 223.9 L173.2 226.3 L183.5 227.9 L194 228.7 L204.5 228.8 L215 228.1 L225.3 226.6 L235.4 224.3" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+</svg>

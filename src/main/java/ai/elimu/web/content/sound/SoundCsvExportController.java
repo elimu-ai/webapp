@@ -40,6 +40,7 @@ public class SoundCsvExportController {
             "value_sampa",
             "diacritic",
             "sound_type",
+            "visemes",
             "usage_count"
         );
     StringWriter stringWriter = new StringWriter();
@@ -51,6 +52,7 @@ public class SoundCsvExportController {
           sound.getValueSampa(),
           sound.isDiacritic(),
           sound.getSoundType(),
+          sound.getVisemes(),
           sound.getUsageCount()
       );
     }

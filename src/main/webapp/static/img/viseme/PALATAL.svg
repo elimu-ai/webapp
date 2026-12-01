@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect x="0" y="0" width="400" height="300" rx="40" ry="40" fill="#FFE0C7"/>
+<path d="M29.8 150 C97.9 97.2 302.1 97.2 370.2 150 C302.1 210.8 97.9 210.8 29.8 150 Z" fill="#9C4DCC" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<clipPath id="mouth"><path d="M44.8 150 C122.4 127.2 277.6 127.2 355.2 150 C277.6 172.8 122.4 172.8 44.8 150 Z"/></clipPath>
+<g clip-path="url(#mouth)">
+<rect x="0" y="0" width="400" height="300" rx="0" ry="0" fill="#45122F"/>
+<rect x="103.8" y="145.4" width="192.4" height="32" rx="53.9" ry="16" fill="#FF7C9C"/>
+<line x1="200" y1="147.4" x2="200" y2="161.1" stroke="#E0506F" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="75.8" y="72.9" width="248.3" height="73.7" rx="17.4" ry="17.4" fill="#FFFFFF"/>
+<line x1="137.9" y1="72.9" x2="137.9" y2="146.6" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="200" y1="72.9" x2="200" y2="146.6" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="262.1" y1="72.9" x2="262.1" y2="146.6" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<rect x="75.8" y="160.3" width="248.3" height="66.8" rx="17.4" ry="17.4" fill="#FFFFFF"/>
+<line x1="137.9" y1="160.3" x2="137.9" y2="227.1" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="200" y1="160.3" x2="200" y2="227.1" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+<line x1="262.1" y1="160.3" x2="262.1" y2="227.1" stroke="#D9CFE3" stroke-width="2.5" stroke-linecap="butt"/>
+</g>
+<path d="M44.8 150 C122.4 127.2 277.6 127.2 355.2 150 C277.6 172.8 122.4 172.8 44.8 150 Z" fill="none" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M79.7 134.2 L88.2 132 L97.1 130.1 L106.2 128.3 L115.6 126.8 L125.2 125.4 L134.9 124.1 L144.9 123.1 L155 122.2" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M140.3 178.1 L153.1 179.4 L166.1 180.3 L179.2 181 L192.4 181.3 L205.7 181.3 L218.9 181 L232 180.4 L245 179.5" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+</svg>

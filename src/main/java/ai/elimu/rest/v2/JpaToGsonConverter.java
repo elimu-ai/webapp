@@ -76,6 +76,9 @@ public class JpaToGsonConverter {
             soundGson.setValueIpa(sound.getValueIpa());
             soundGson.setDiacritic(sound.isDiacritic());
             soundGson.setSoundType(sound.getSoundType());
+            if (sound.getVisemes() != null) {
+                soundGson.setVisemes(new ArrayList<>(sound.getVisemes()));
+            }
             
             return soundGson;
         }

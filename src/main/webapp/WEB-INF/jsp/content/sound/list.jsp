@@ -28,6 +28,7 @@
                     <th>IPA value</th>
                     <th>X-SAMPA value</th>
                     <th>Sound type</th>
+                    <th>Mouth positions</th>
                     <th>Audio</th>
                     <th>Revision</th>
                 </thead>
@@ -49,6 +50,11 @@
                             </td>
                             <td>
                                 ${sound.soundType}
+                            </td>
+                            <td>
+                                <c:forEach var="viseme" items="${sound.visemes}">
+                                    <img class="visemeThumbnail" src="<spring:url value='/static/img/viseme/${viseme}.svg' />" alt="${viseme}" title="${viseme}" />
+                                </c:forEach>
                             </td>
                             <td>
                                 <audio controls="true">

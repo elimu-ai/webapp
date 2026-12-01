@@ -291,3 +291,47 @@ form {
         display: none;
     }
 }
+
+/* Mouth positions (visemes) */
+main .card-panel img.visemePreview {
+    max-width: 160px;
+}
+main img.visemePreview,
+main img.visemeThumbnail,
+main .visemeCard img,
+main .select-wrapper.visemeSelect .dropdown-content img {
+    border: 0;
+    box-shadow: none;
+}
+/* Keep the long viseme names on one line next to their drawings */
+.select-wrapper.visemeSelect .dropdown-content li > img + span {
+    padding-left: 0;
+    padding-right: 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.select-wrapper.visemeSelect .dropdown-content li > img {
+    width: 48px;
+    height: 36px;
+    margin: 7px 8px;
+}
+.visemeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    grid-gap: 12px;
+}
+.visemeCard img {
+    display: block;
+    width: 100%;
+}
+.visemeCard code,
+.visemeCard span {
+    display: block;
+    font-size: 0.75em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.visemeThumbnail {
+    width: 64px;
+    margin-right: 4px;
+}

@@ -28,6 +28,8 @@
                     </select>
                     <label for="soundType">Sound type</label>
                 </div>
+
+                <%@ include file="/WEB-INF/jsp/content/sound/visemes-select.jsp" %>
             </div>
             
             <div class="row">
@@ -77,6 +79,8 @@
         </div>
     </c:if>
         
+    <%@ include file="/WEB-INF/jsp/content/sound/visemes-help.jsp" %>
+
     <div class="card-panel deep-purple lighten-5">
         General resources:
         <ol style="list-style-type: inherit;">

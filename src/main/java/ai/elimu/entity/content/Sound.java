@@ -5,15 +5,20 @@ import ai.elimu.model.v2.enums.content.sound.ConsonantType;
 import ai.elimu.model.v2.enums.content.sound.ConsonantVoicing;
 import ai.elimu.model.v2.enums.content.sound.LipRounding;
 import ai.elimu.model.v2.enums.content.sound.SoundType;
+import ai.elimu.model.v2.enums.content.sound.Viseme;
 import ai.elimu.model.v2.enums.content.sound.VowelFrontness;
 import ai.elimu.model.v2.enums.content.sound.VowelHeight;
 import ai.elimu.model.v2.enums.content.sound.VowelLength;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OrderColumn;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -90,4 +95,13 @@ public class Sound extends Content {
    */
   @Enumerated(EnumType.STRING)
   private ConsonantVoicing consonantVoicing;
+
+  /**
+   * The mouth shapes of the sound, in the order they are made. Most sounds have one, while a
+   * diphthong (e.g. /aɪ/) can have two.
+   */
+  @ElementCollection(fetch = FetchType.EAGER)
+  @Enumerated(EnumType.STRING)
+  @OrderColumn
+  private List<Viseme> visemes;
 }

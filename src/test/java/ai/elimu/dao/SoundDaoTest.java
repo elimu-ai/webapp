@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import ai.elimu.entity.content.Sound;
 import ai.elimu.model.v2.enums.content.sound.SoundType;
+import ai.elimu.model.v2.enums.content.sound.Viseme;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Assertions;
@@ -108,6 +109,18 @@ public class SoundDaoTest {
 
     assertEquals("t", soundDao.readByValueSampa("t").getValueSampa());
     assertEquals("T", soundDao.readByValueSampa("T").getValueSampa());
+  }
+
+  @Test
+  public void testStoreVisemes() {
+    Sound sound = getSound("aɪ", "aI");
+    sound.setVisemes(List.of(Viseme.OPEN_BACK, Viseme.CLOSE_FRONT));
+    soundDao.create(sound);
+
+    assertEquals(
+        List.of(Viseme.OPEN_BACK, Viseme.CLOSE_FRONT),
+        List.copyOf(soundDao.readByValueSampa("aI").getVisemes())
+    );
   }
 
   private Sound getSound(String ipa, String sampa) {
