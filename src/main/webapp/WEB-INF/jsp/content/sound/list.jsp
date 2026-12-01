@@ -53,7 +53,7 @@
                             </td>
                             <td>
                                 <c:forEach var="viseme" items="${sound.visemes}">
-                                    <code>${viseme}</code><br />
+                                    <img class="visemeThumbnail" src="<spring:url value='/static/img/viseme/${viseme}.svg' />" alt="${viseme}" title="${viseme}" />
                                 </c:forEach>
                             </td>
                             <td>

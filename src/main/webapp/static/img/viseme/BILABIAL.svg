@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect x="0" y="0" width="400" height="300" rx="40" ry="40" fill="#FFE0C7"/>
+<path d="M49 150 C109.4 115.2 290.6 115.2 351 150 C290.6 192.8 109.4 192.8 49 150 Z" fill="#9C4DCC" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<clipPath id="mouth"><path d="M64 150 C132 145.2 268 145.2 336 150 C268 154.8 132 154.8 64 150 Z"/></clipPath>
+<g clip-path="url(#mouth)">
+<rect x="0" y="0" width="400" height="300" rx="0" ry="0" fill="#45122F"/>
+<rect x="115.7" y="150.8" width="168.6" height="5" rx="47.2" ry="2.5" fill="#FF7C9C"/>
+<line x1="200" y1="151.2" x2="200" y2="154.1" stroke="#E0506F" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<path d="M64 150 C132 145.2 268 145.2 336 150 C268 154.8 132 154.8 64 150 Z" fill="none" stroke="#4A148C" stroke-width="5" stroke-linejoin="round"/>
+<path d="M93.9 141.4 L101.4 140.3 L109.2 139.2 L117.3 138.3 L125.5 137.4 L134 136.6 L142.6 136 L151.4 135.4 L160.3 134.9" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M147.4 166 L158.7 166.7 L170.1 167.3 L181.7 167.6 L193.3 167.8 L205 167.8 L216.7 167.7 L228.2 167.3 L239.7 166.8" fill="none" stroke="#C792EA" stroke-width="6.5" stroke-linecap="round"/>
+</svg>
