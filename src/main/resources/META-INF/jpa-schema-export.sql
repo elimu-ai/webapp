@@ -175,10 +175,6 @@
        drop 
        foreign key FKtq7b81iqfw1dxuk79c2se2onu;
 
-    alter table Sound_visemes 
-       drop 
-       foreign key FKj4notpuct7vrhemb0e78t8j2s;
-
     alter table SoundContributionEvent 
        drop 
        foreign key FKbuah2o1ndo9kpbj39gr8tic3t;
@@ -394,8 +390,6 @@
     drop table if exists NumberPeerReviewEvent;
 
     drop table if exists Sound;
-
-    drop table if exists Sound_visemes;
 
     drop table if exists SoundContributionEvent;
 
@@ -791,13 +785,6 @@
         vowelHeight varchar(255),
         vowelLength varchar(255),
         primary key (id)
-    ) engine=InnoDB;
-
-    create table Sound_visemes (
-       Sound_id bigint not null,
-        visemes varchar(255),
-        visemes_ORDER integer not null,
-        primary key (Sound_id, visemes_ORDER)
     ) engine=InnoDB;
 
     create table SoundContributionEvent (
@@ -1268,11 +1255,6 @@
        add constraint FKtq7b81iqfw1dxuk79c2se2onu 
        foreign key (numberContributionEvent_id) 
        references NumberContributionEvent (id);
-
-    alter table Sound_visemes 
-       add constraint FKj4notpuct7vrhemb0e78t8j2s 
-       foreign key (Sound_id) 
-       references Sound (id);
 
     alter table SoundContributionEvent 
        add constraint FKbuah2o1ndo9kpbj39gr8tic3t 
