@@ -7,6 +7,7 @@ import ai.elimu.entity.content.Sound;
 import ai.elimu.entity.contributor.Contributor;
 import ai.elimu.entity.contributor.SoundContributionEvent;
 import ai.elimu.model.v2.enums.content.sound.SoundType;
+import ai.elimu.model.v2.enums.content.sound.Viseme;
 import ai.elimu.util.DiscordHelper;
 import ai.elimu.util.DiscordHelper.Channel;
 import ai.elimu.util.DomainHelper;
@@ -14,6 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import java.util.Calendar;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -46,6 +48,7 @@ public class SoundEditController {
     model.addAttribute("sound", sound);
 
     model.addAttribute("soundTypes", SoundType.values());
+    model.addAttribute("visemes", Viseme.values());
 
     model.addAttribute("soundContributionEvents", soundContributionEventDao.readAll(sound));
 
@@ -65,6 +68,11 @@ public class SoundEditController {
   ) {
     log.info("handleSubmit");
 
+    // Ignore the mouth positions which were left empty in the form
+    if (sound.getVisemes() != null) {
+      sound.getVisemes().removeIf(Objects::isNull);
+    }
+
     if (StringUtils.isNotBlank(sound.getValueIpa())) {
       Sound existingSound = soundDao.readByValueIpa(sound.getValueIpa());
       if ((existingSound != null) && !existingSound.getId().equals(sound.getId())) {
@@ -82,6 +90,7 @@ public class SoundEditController {
     if (result.hasErrors()) {
       model.addAttribute("sound", sound);
       model.addAttribute("soundTypes", SoundType.values());
+      model.addAttribute("visemes", Viseme.values());
       model.addAttribute("soundContributionEvents", soundContributionEventDao.readAll(sound));
       model.addAttribute("letterSounds", letterSoundDao.readAll());
       return "content/sound/edit";
