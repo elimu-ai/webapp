@@ -751,17 +751,13 @@ public class CsvAnalyticsExtractionHelper {
                     literacyLearningEvent.setAdditionalData(additionalData);
                 }
 
-                if (StringUtils.isNotBlank(csvRecord.get("research_experiment"))) {
-                    int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
-                    ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
-                    literacyLearningEvent.setResearchExperiment(researchExperiment);
-                }
+                int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
+                ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
+                literacyLearningEvent.setResearchExperiment(researchExperiment);
 
-                if (StringUtils.isNotBlank(csvRecord.get("experiment_group"))) {
-                    int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
-                    ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
-                    literacyLearningEvent.setExperimentGroup(experimentGroup);
-                }
+                int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
+                ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
+                literacyLearningEvent.setExperimentGroup(experimentGroup);
 
                 int literacySkillOrdinal = Integer.valueOf(csvRecord.get("literacy_skill"));
                 LiteracySkill literacySkill = LiteracySkill.values()[literacySkillOrdinal];
