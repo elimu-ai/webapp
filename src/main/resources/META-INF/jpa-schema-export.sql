@@ -135,6 +135,10 @@
        drop 
        foreign key FKcnsd5pxijcu7qmjxs6qr2k2p6;
 
+    alter table LiteracyLearningEvent 
+       drop 
+       foreign key FKq2b1slgj97xm8qidd931qsmgl;
+
     alter table Number_Word 
        drop 
        foreign key FKspo8bt34fftva3y5jac7p2no1;
@@ -380,6 +384,8 @@
     drop table if exists LetterSoundLearningEvent;
 
     drop table if exists LetterSoundPeerReviewEvent;
+
+    drop table if exists LiteracyLearningEvent;
 
     drop table if exists Number;
 
@@ -698,6 +704,19 @@
         timestamp datetime,
         contributor_id bigint,
         letterSoundContributionEvent_id bigint,
+        primary key (id)
+    ) engine=InnoDB;
+
+    create table LiteracyLearningEvent (
+       id bigint not null auto_increment,
+        additionalData varchar(1024),
+        androidId varchar(255),
+        experimentGroup smallint,
+        packageName varchar(255),
+        researchExperiment smallint,
+        timestamp datetime,
+        literacySkill varchar(255),
+        application_id bigint,
         primary key (id)
     ) engine=InnoDB;
 
@@ -1218,6 +1237,11 @@
        add constraint FKcnsd5pxijcu7qmjxs6qr2k2p6 
        foreign key (letterSoundContributionEvent_id) 
        references LetterSoundContributionEvent (id);
+
+    alter table LiteracyLearningEvent 
+       add constraint FKq2b1slgj97xm8qidd931qsmgl 
+       foreign key (application_id) 
+       references Application (id);
 
     alter table Number_Word 
        add constraint FKspo8bt34fftva3y5jac7p2no1 
