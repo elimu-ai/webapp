@@ -495,10 +495,10 @@ public class CsvAnalyticsExtractionHelperTest {
         LiteracyLearningEvent literacyLearningEvent = literacyLearningEvents.get(0);
         assertEquals(1796108400 * 1_000L, literacyLearningEvent.getTimestamp().getTimeInMillis());
         assertEquals("5b7c682a12ecbe2e", literacyLearningEvent.getAndroidId());
-        assertEquals("ai.elimu.herufi.debug", literacyLearningEvent.getPackageName());
+        assertEquals("ai.elimu.herufi", literacyLearningEvent.getPackageName());
         assertNull(literacyLearningEvent.getAdditionalData());
-        assertNull(literacyLearningEvent.getResearchExperiment());
-        assertNull(literacyLearningEvent.getExperimentGroup());
+        assertEquals(ResearchExperiment.EXP_0_WORD_EMOJIS, literacyLearningEvent.getResearchExperiment());
+        assertEquals(ExperimentGroup.TREATMENT, literacyLearningEvent.getExperimentGroup());
         assertEquals(LiteracySkill.PHONEMIC_AWARENESS, literacyLearningEvent.getLiteracySkill());
 
         literacyLearningEvent = literacyLearningEvents.get(1);
