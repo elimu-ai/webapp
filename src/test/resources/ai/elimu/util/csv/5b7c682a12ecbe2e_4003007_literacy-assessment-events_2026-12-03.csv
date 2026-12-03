@@ -1,0 +1,3 @@
+id,timestamp,package_name,mastery_score,time_spent_ms,additional_data,research_experiment,experiment_group,literacy_skill
+1,1796281200,ai.elimu.soundcards,1.0,4500,"{'sound_id':1}",0,1,3
+2,1796281260,ai.elimu.visemes,0.0,6000,,0,1,7

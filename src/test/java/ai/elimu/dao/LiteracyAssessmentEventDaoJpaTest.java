@@ -1,0 +1,47 @@
+package ai.elimu.dao;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.model.v2.enums.content.LiteracySkill;
+import java.util.Calendar;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+
+@SpringJUnitConfig(locations = {
+    "file:src/main/webapp/WEB-INF/spring/applicationContext.xml",
+    "file:src/main/webapp/WEB-INF/spring/applicationContext-jpa.xml"
+})
+public class LiteracyAssessmentEventDaoJpaTest {
+
+  private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
+
+  @Autowired
+  public LiteracyAssessmentEventDaoJpaTest(LiteracyAssessmentEventDao literacyAssessmentEventDao) {
+    this.literacyAssessmentEventDao = literacyAssessmentEventDao;
+  }
+
+  @Test
+  public void testRead() {
+    Calendar timestamp = Calendar.getInstance();
+    String androidId = "e387e38700000001";
+    String packageName = "ai.elimu.herufi";
+
+    LiteracyAssessmentEvent existingEvent = literacyAssessmentEventDao.read(timestamp, androidId, packageName);
+    assertNull(existingEvent);
+
+    LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+    event.setTimestamp(timestamp);
+    event.setAndroidId(androidId);
+    event.setPackageName(packageName);
+    event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
+    literacyAssessmentEventDao.create(event);
+
+    existingEvent = literacyAssessmentEventDao.read(timestamp, androidId, packageName);
+    assertNotNull(existingEvent);
+    assertEquals(LiteracySkill.PHONEMIC_AWARENESS, existingEvent.getLiteracySkill());
+  }
+}
