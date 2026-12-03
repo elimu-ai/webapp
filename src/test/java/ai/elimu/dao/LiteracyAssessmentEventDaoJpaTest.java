@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import java.util.Calendar;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
@@ -43,5 +44,23 @@ public class LiteracyAssessmentEventDaoJpaTest {
     existingEvent = literacyAssessmentEventDao.read(timestamp, androidId, packageName);
     assertNotNull(existingEvent);
     assertEquals(LiteracySkill.PHONEMIC_AWARENESS, existingEvent.getLiteracySkill());
+  }
+
+  @Test
+  public void testReadAllByLiteracySkill() {
+    String androidId = "e387e38700000002";
+
+    LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+    event.setTimestamp(Calendar.getInstance());
+    event.setAndroidId(androidId);
+    event.setPackageName("ai.elimu.soundcards");
+    event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
+    literacyAssessmentEventDao.create(event);
+
+    List<LiteracyAssessmentEvent> events = literacyAssessmentEventDao.readAll(androidId, LiteracySkill.PHONEMIC_AWARENESS);
+    assertEquals(1, events.size());
+
+    events = literacyAssessmentEventDao.readAll(androidId, LiteracySkill.LETTER_IDENTIFICATION);
+    assertEquals(0, events.size());
   }
 }
