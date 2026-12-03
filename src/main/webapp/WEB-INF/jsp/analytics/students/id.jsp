@@ -70,7 +70,14 @@
                     <c:forEach var="literacySkill" items="${literacySkills}">
                         <tr>
                             <td>
-                                ${literacySkill}
+                                <c:choose>
+                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS'}">
+                                        <a href="<spring:url value='/analytics/students/${student.id}/${literacySkill}' />">${literacySkill}</a>
+                                    </c:when>
+                                    <c:otherwise>
+                                        ${literacySkill}
+                                    </c:otherwise>
+                                </c:choose>
                             </td>
                             <td>
                                 0%
