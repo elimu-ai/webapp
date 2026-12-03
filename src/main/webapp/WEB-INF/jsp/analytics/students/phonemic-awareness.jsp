@@ -7,6 +7,36 @@
         <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
     </p>
 
+    <h5>Skill mastery over time</h5>
+    <div class="card-panel">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+        <canvas id="skillMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('skillMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        data: <c:out value="${averageMasteryScoreList}" />,
+                        label: 'Average mastery score per day',
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)' // #64b5f6 blue lighten-2
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 1
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+
     <h5>Literacy assessment events (${fn:length(literacyAssessmentEvents)})</h5>
     <div class="card-panel">
         <table class="bordered highlight">
