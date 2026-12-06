@@ -1,0 +1,3 @@
+id,timestamp,package_name,additional_data,research_experiment,experiment_group,numeracy_skill
+1,1796108400,ai.elimu.calculator,,0,1,4
+2,1796108460,ai.elimu.calculator,"{'number_id':1}",0,1,7
