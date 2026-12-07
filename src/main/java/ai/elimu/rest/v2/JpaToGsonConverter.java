@@ -13,6 +13,8 @@ import ai.elimu.entity.content.StoryBookParagraph;
 import ai.elimu.entity.content.Word;
 import ai.elimu.entity.content.multimedia.Image;
 import ai.elimu.entity.content.multimedia.Video;
+import ai.elimu.model.v2.enums.content.LiteracySkill;
+import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.model.v2.gson.application.ApplicationGson;
 import ai.elimu.model.v2.gson.application.ApplicationVersionGson;
 import ai.elimu.model.v2.gson.content.SoundGson;
@@ -351,6 +353,18 @@ public class JpaToGsonConverter {
             // Content
             videoGson.setRevisionNumber(video.getRevisionNumber());
             videoGson.setUsageCount(video.getUsageCount());
+
+            // Multimedia
+            Set<LiteracySkill> literacySkills = new HashSet<>();
+            for (LiteracySkill literacySkill : video.getLiteracySkills()) {
+                literacySkills.add(literacySkill);
+            }
+            videoGson.setLiteracySkills(literacySkills);
+            Set<NumeracySkill> numeracySkills = new HashSet<>();
+            for (NumeracySkill numeracySkill : video.getNumeracySkills()) {
+                numeracySkills.add(numeracySkill);
+            }
+            videoGson.setNumeracySkills(numeracySkills);
             
             // Video
             videoGson.setTitle(video.getTitle());
