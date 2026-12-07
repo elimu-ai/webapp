@@ -62,6 +62,7 @@
     <bean id="letterSoundPeerReviewEventDao" class="ai.elimu.dao.jpa.LetterSoundPeerReviewEventDaoJpa" />
     <bean id="literacyAssessmentEventDao" class="ai.elimu.dao.jpa.LiteracyAssessmentEventDaoJpa" />
     <bean id="literacyLearningEventDao" class="ai.elimu.dao.jpa.LiteracyLearningEventDaoJpa" />
+    <bean id="numeracyLearningEventDao" class="ai.elimu.dao.jpa.NumeracyLearningEventDaoJpa" />
     <bean id="numberDao" class="ai.elimu.dao.jpa.NumberDaoJpa" />
     <bean id="numberAssessmentEventDao" class="ai.elimu.dao.jpa.NumberAssessmentEventDaoJpa" />
     <bean id="numberContributionEventDao" class="ai.elimu.dao.jpa.NumberContributionEventDaoJpa" />
