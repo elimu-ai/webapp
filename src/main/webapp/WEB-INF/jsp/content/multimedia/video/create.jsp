@@ -78,55 +78,15 @@
                     </c:forEach>
                 </div>
                 
-                <c:choose>
-                    <c:when test="${dragAndDrop}">
-                        <div class="col s12">
-                            <div id="dropZone" class="center-align" style="border: 2px dashed #9e9e9e; padding: 3rem 1rem;">
-                                <i class="material-icons medium">file_upload</i>
-                                <p>Drag-and-drop a video file (H.264 encoded M4V/MP4) here, or choose one:</p>
-                                <input id="videoFile" name="bytes" type="file" accept=".m4v,.mp4" required />
-                            </div>
-                        </div>
-                        <script>
-                            $(function() {
-                                var $dropZone = $('#dropZone');
-                                var fileInput = document.getElementById('videoFile');
-
-                                // Prevent the browser from opening a file which is dropped on the page
-                                $(document).on('dragover drop', function(event) {
-                                    event.preventDefault();
-                                });
-
-                                $dropZone.on('dragover', function() {
-                                    $dropZone.addClass('grey lighten-3');
-                                });
-                                $dropZone.on('dragleave drop', function() {
-                                    $dropZone.removeClass('grey lighten-3');
-                                });
-                                $dropZone.on('drop', function(event) {
-                                    event.preventDefault();
-                                    var files = event.originalEvent.dataTransfer.files;
-                                    if ((files.length !== 1) || !/\.(m4v|mp4)$/i.test(files[0].name)) {
-                                        Materialize.toast('Drop a single M4V/MP4 file', 4000, 'rounded');
-                                        return;
-                                    }
-                                    fileInput.files = files;
-                                });
-                            });
-                        </script>
-                    </c:when>
-                    <c:otherwise>
-                        <div class="file-field input-field col s12">
-                            <div class="btn">
-                                <span>File (M4V/MP4)</span>
-                                <input name="bytes" type="file" />
-                            </div>
-                            <div class="file-path-wrapper">
-                                <input class="file-path validate" type="text" />
-                            </div>
-                        </div>
-                    </c:otherwise>
-                </c:choose>
+                <div class="file-field input-field col s12">
+                    <div class="btn">
+                        <span>File (M4V/MP4)</span>
+                        <input name="bytes" type="file" />
+                    </div>
+                    <div class="file-path-wrapper">
+                        <input class="file-path validate" type="text" />
+                    </div>
+                </div>
                 
                 <div class="file-field input-field col s12">
                     <div class="btn">
