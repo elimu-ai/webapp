@@ -22,6 +22,7 @@ import ai.elimu.util.DiscordHelper;
 import ai.elimu.util.DiscordHelper.Channel;
 import ai.elimu.util.DomainHelper;
 import ai.elimu.util.GitHubLfsHelper;
+import ai.elimu.util.VideoCodecHelper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -127,6 +128,10 @@ public class VideoEditController {
         }
 
         if (video.getVideoFormat() != null) {
+          if (!VideoCodecHelper.isH264(bytes)) {
+            result.reject("video.codec.unsupported");
+          }
+
           String contentType = multipartFile.getContentType();
           log.info("contentType: " + contentType);
           video.setContentType(contentType);
