@@ -4,6 +4,10 @@
 
 <content:section cssId="videoListPage">
     <div class="section row">
+        <a id="uploadButton" class="left btn waves-effect waves-light grey-text white" 
+           href="<spring:url value='/content/multimedia/video/upload' />">
+            Drag-and-drop upload<i class="material-icons right">file_upload</i>
+        </a>
         <a id="exportToCsvButton" class="right btn waves-effect waves-light grey-text white" 
            href="<spring:url value='/content/video/list/videos.csv' />">
             Export to CSV<i class="material-icons right">vertical_align_bottom</i>
