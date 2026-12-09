@@ -1,5 +1,5 @@
 <content:title>
-    Upload video file
+    Upload
 </content:title>
 
 <content:section cssId="videoUploadPage">
@@ -27,7 +27,6 @@
 
                         function submitForm() {
                             // Not using .show(), as the overlay needs "display: flex" to center the spinner
-                            $('#loadingOverlay').css('display', 'flex');
                             $bytes.parents('form').submit();
                             Materialize.toast('Processing video. Please wait...', 4000, 'rounded');
                         }
