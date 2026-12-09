@@ -61,7 +61,6 @@
                                 <c:when test="${code == 'typeMismatch.image.bytes'}">Valid image formats: GIF/JPG/PNG</c:when>                                    
                                 <c:when test="${code == 'typeMismatch.video.bytes'}">Valid video formats: M4V/MP4</c:when>                                    
                                 <c:when test="${code == 'video.codec.unsupported'}">The video must be H.264 encoded</c:when>
-                                <c:when test="${code == 'typeMismatch.thumbnail'}">Valid thumbnail format: PNG</c:when>                                    
                                 <c:when test="${code == 'formatHint.Integer'}">Number (e.g. "5000")</c:when>                                    
                                 <c:when test="${code == 'image.too.small'}">The image width must be at least 640px</c:when>                                    
                                 <c:when test="${code == 'emoji.unicode.version'}">Only emojis up to Unicode version 9</c:when>                                    

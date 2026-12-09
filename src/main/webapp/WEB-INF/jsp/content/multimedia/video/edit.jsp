@@ -101,16 +101,6 @@
                         <input class="file-path validate" type="text" />
                     </div>
                 </div>
-                
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>Thumbnail (PNG)</span>
-                        <form:input path="thumbnail" type="file" />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                </div>
             </div>
 
             <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>

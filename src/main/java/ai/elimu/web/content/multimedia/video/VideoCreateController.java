@@ -15,8 +15,6 @@ import ai.elimu.util.DiscordHelper.Channel;
 import ai.elimu.util.DomainHelper;
 import ai.elimu.util.GitHubLfsHelper;
 import ai.elimu.util.VideoCodecHelper;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
@@ -28,15 +26,12 @@ import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.ServletRequestDataBinder;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.InitBinder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.multipart.support.ByteArrayMultipartFileEditor;
 
 @Controller
 @RequestMapping("/content/multimedia/video/create")
@@ -68,7 +63,6 @@ public class VideoCreateController {
       HttpSession session,
       /*@Valid*/ Video video,
       @RequestParam("bytes") MultipartFile multipartFile,
-      @RequestParam("thumbnail") MultipartFile multipartFileThumbnail,
       BindingResult result,
       Model model) {
     log.info("handleSubmit");
@@ -111,19 +105,6 @@ public class VideoCreateController {
           video.setChecksumMd5(ChecksumHelper.calculateMD5(bytes));
         }
       }
-
-      byte[] bytesThumbnail = multipartFileThumbnail.getBytes();
-      if (multipartFileThumbnail.isEmpty() || (bytesThumbnail == null) || (bytesThumbnail.length == 0)) {
-        result.rejectValue("thumbnail", "NotNull");
-      } else {
-        String originalFileName = multipartFileThumbnail.getOriginalFilename();
-        log.info("originalFileName: " + originalFileName);
-        if (!originalFileName.toLowerCase().endsWith(".png")) {
-          result.rejectValue("thumbnail", "typeMismatch");
-        } else {
-          video.setThumbnail(bytesThumbnail);
-        }
-      }
     } catch (IOException e) {
       log.error(e.getMessage());
     }
@@ -152,17 +133,5 @@ public class VideoCreateController {
 
       return "redirect:/content/multimedia/video/list#" + video.getId();
     }
-  }
-
-  /**
-   * See http://www.mkyong.com/spring-mvc/spring-mvc-failed-to-convert-property-value-in-file-upload-form/
-   * <p></p>
-   * Fixes this error message: "Cannot convert value of type [org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile] to required type [byte] for property
-   * 'bytes[0]'"
-   */
-  @InitBinder
-  protected void initBinder(HttpServletRequest request, ServletRequestDataBinder binder) throws ServletException {
-    log.info("initBinder");
-    binder.registerCustomEditor(byte[].class, new ByteArrayMultipartFileEditor());
   }
 }

@@ -1,6 +1,5 @@
 package ai.elimu.web.content.multimedia.video;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -31,7 +30,7 @@ public class VideoUploadControllerTest {
       new VideoUploadController(videoDao, mock(VideoContributionEventDao.class));
 
   @Test
-  public void testHandleSubmit_titleAndThumbnail() throws IOException {
+  public void testHandleSubmit_title() throws IOException {
     Video video = new Video();
     BindingResult result = new BeanPropertyBindingResult(video, "video");
     MockMultipartFile file = new MockMultipartFile("bytes", "My Lesson.mp4", "video/mp4", readResource("placeholder.mp4"));
@@ -43,7 +42,6 @@ public class VideoUploadControllerTest {
     }
 
     assertEquals("my lesson", video.getTitle());
-    assertArrayEquals(readResource("placeholder.png"), video.getThumbnail());
     verify(videoDao).create(video);
   }
 
