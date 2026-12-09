@@ -372,6 +372,11 @@ public class JpaToGsonConverter {
             videoGson.setChecksumMd5(video.getChecksumMd5());
             videoGson.setFileUrl(video.getUrl());
             videoGson.setFileSize(video.getFileSize());
+            if (video.getPosterImage() != null) {
+                ImageGson imageGson = new ImageGson();
+                imageGson.setId(video.getPosterImage().getId());
+                videoGson.setPosterImage(imageGson);
+            }
             Set<WordGson> wordGsons = new HashSet<>();
             for (Word word : video.getWords()) {
                 WordGson wordGson = new WordGson();

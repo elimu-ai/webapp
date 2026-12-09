@@ -1,6 +1,7 @@
 package ai.elimu.web.content.multimedia.video;
 
 import ai.elimu.dao.EmojiDao;
+import ai.elimu.dao.ImageDao;
 import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.NumberDao;
 import ai.elimu.dao.VideoContributionEventDao;
@@ -10,6 +11,7 @@ import ai.elimu.entity.content.Emoji;
 import ai.elimu.entity.content.Letter;
 import ai.elimu.entity.content.Number;
 import ai.elimu.entity.content.Word;
+import ai.elimu.entity.content.multimedia.Image;
 import ai.elimu.entity.content.multimedia.Video;
 import ai.elimu.entity.contributor.Contributor;
 import ai.elimu.entity.contributor.VideoContributionEvent;
@@ -67,6 +69,8 @@ public class VideoEditController {
 
   private final EmojiDao emojiDao;
 
+  private final ImageDao imageDao;
+
   @GetMapping
   public String handleRequest(
       Model model,
@@ -85,6 +89,7 @@ public class VideoEditController {
     model.addAttribute("numbers", numberDao.readAllOrdered());
     model.addAttribute("words", wordDao.readAllOrdered());
     model.addAttribute("emojisByWordId", getEmojisByWordId());
+    model.addAttribute("images", imageDao.readAllOrdered());
 
     return "content/multimedia/video/edit";
   }
@@ -151,6 +156,7 @@ public class VideoEditController {
       model.addAttribute("numbers", numberDao.readAllOrdered());
       model.addAttribute("words", wordDao.readAllOrdered());
       model.addAttribute("emojisByWordId", getEmojisByWordId());
+      model.addAttribute("images", imageDao.readAllOrdered());
       return "content/multimedia/video/edit";
     } else {
       video.setTitle(video.getTitle().toLowerCase());
@@ -170,6 +176,36 @@ public class VideoEditController {
 
       return "redirect:/content/multimedia/video/list#" + video.getId();
     }
+  }
+
+  /**
+   * Handled separately from the main form, so that the poster image can be changed without having
+   * to upload the video file again.
+   */
+  @PostMapping(value = "/poster-image")
+  public String handlePosterImageSubmit(
+      HttpSession session,
+      @PathVariable Long id,
+      @RequestParam(required = false) Image posterImage) {
+    log.info("handlePosterImageSubmit");
+
+    Contributor contributor = (Contributor) session.getAttribute("contributor");
+    if (contributor != null) {
+      Video video = videoDao.read(id);
+      video.setPosterImage(posterImage);
+      video.setRevisionNumber(video.getRevisionNumber() + 1);
+      videoDao.update(video);
+
+      VideoContributionEvent videoContributionEvent = new VideoContributionEvent();
+      videoContributionEvent.setContributor(contributor);
+      videoContributionEvent.setTimestamp(Calendar.getInstance());
+      videoContributionEvent.setVideo(video);
+      videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
+      videoContributionEvent.setComment("Edit poster image (🤖 auto-generated comment)");
+      videoContributionEventDao.create(videoContributionEvent);
+    }
+
+    return "redirect:/content/multimedia/video/edit/" + id;
   }
 
   @PostMapping(value = "/add-content-label")

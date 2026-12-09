@@ -11,9 +11,28 @@
 
     <h4><content:gettitle /></h4>
     <div class="card-panel checksumGitHub-${video.checksumGitHub != null}">
-        <video controls>
+        <video controls<c:if test="${not empty video.posterImage}"> poster="<spring:url value='${video.posterImage.url}' />"</c:if>>
             <source src="<spring:url value='${video.url}' />" />
         </video>
+
+        <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/poster-image' />" method="POST">
+            <div class="row">
+                <div class="input-field col s12">
+                    <select id="posterImage" name="posterImage">
+                        <option value="">-- Select --</option>
+                        <c:forEach var="image" items="${images}">
+                            <option value="${image.id}" <c:if test="${image.id == video.posterImage.id}">selected="selected"</c:if>><c:out value="${image.title}" /></option>
+                        </c:forEach>
+                    </select>
+                    <label for="posterImage">Poster image</label>
+                </div>
+                <div class="col s12">
+                    <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
+                        Save poster image
+                    </button>
+                </div>
+            </div>
+        </form>
 
         <form:form modelAttribute="video" enctype="multipart/form-data">
             <tag:formErrors modelAttribute="video" />
@@ -22,6 +41,7 @@
                 <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
                 <form:hidden path="videoFormat" value="${video.videoFormat}" />
                 <form:hidden path="contentType" value="${video.contentType}" />
+                <input type="hidden" name="posterImage" value="${video.posterImage.id}" />
                 
                 <div class="input-field col s12">
                     <form:label path="title" cssErrorClass="error">Title</form:label>
