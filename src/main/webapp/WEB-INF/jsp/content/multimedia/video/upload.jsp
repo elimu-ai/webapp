@@ -1,5 +1,5 @@
 <content:title>
-    Upload video file
+    Upload
 </content:title>
 
 <content:section cssId="videoUploadPage">
@@ -10,12 +10,12 @@
 
             <div id="dropZone" class="col s12" style="padding: 3em; background: #F4F4F4; border: 2px dashed #CCC; border-radius: 8px;">
                 <p class="center grey-text">
-                    Drag & drop your video file (H.264 encoded M4V/MP4) here, or select a file.
+                    Drag & drop your video file (H.264 encoded M4V/MP4/MOV) here, or select a file.
                 </p>
                 <div class="file-field input-field col s8 offset-s2 center">
                     <div class="btn <c:if test="${empty contributor}">disabled</c:if>">
                         <span>File</span>
-                        <input name="bytes" id="bytes" type="file" accept=".m4v,.mp4" <c:if test="${empty contributor}">disabled</c:if> />
+                        <input name="bytes" id="bytes" type="file" accept=".m4v,.mp4,.mov" <c:if test="${empty contributor}">disabled</c:if> />
                     </div>
                     <div class="file-path-wrapper">
                         <input class="file-path validate" type="text" />
@@ -27,7 +27,6 @@
 
                         function submitForm() {
                             // Not using .show(), as the overlay needs "display: flex" to center the spinner
-                            $('#loadingOverlay').css('display', 'flex');
                             $bytes.parents('form').submit();
                             Materialize.toast('Processing video. Please wait...', 4000, 'rounded');
                         }

@@ -114,7 +114,7 @@
                 
                 <div class="file-field input-field col s12">
                     <div class="btn">
-                        <span>File (M4V/MP4)</span>
+                        <span>File (M4V/MP4/MOV)</span>
                         <input name="bytes" type="file" />
                     </div>
                     <div class="file-path-wrapper">

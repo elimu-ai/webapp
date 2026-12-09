@@ -63,7 +63,9 @@ public class VideoUploadController {
 
     if (multipartFile.isEmpty()) {
       result.reject("NotNull.bytes");
-    } else if (!StringUtils.endsWithIgnoreCase(originalFileName, ".m4v") && !StringUtils.endsWithIgnoreCase(originalFileName, ".mp4")) {
+    } else if (!StringUtils.endsWithIgnoreCase(originalFileName, ".m4v") &&
+               !StringUtils.endsWithIgnoreCase(originalFileName, ".mp4") &&
+               !StringUtils.endsWithIgnoreCase(originalFileName, ".mov")) {
       result.reject("typeMismatch.video.bytes");
     } else if (!VideoCodecHelper.isH264(bytes)) {
       result.reject("video.codec.unsupported");
@@ -78,7 +80,13 @@ public class VideoUploadController {
       return "content/multimedia/video/upload";
     }
 
-    video.setVideoFormat(StringUtils.endsWithIgnoreCase(originalFileName, ".m4v") ? VideoFormat.M4V : VideoFormat.MP4);
+    if (originalFileName.toLowerCase().endsWith(".m4v")) {
+      video.setVideoFormat(VideoFormat.M4V);
+    } else if (originalFileName.toLowerCase().endsWith(".mp4")) {
+      video.setVideoFormat(VideoFormat.MP4);
+    } else if (originalFileName.toLowerCase().endsWith(".mov")) {
+      video.setVideoFormat(VideoFormat.MOV);
+    }
     video.setContentType(multipartFile.getContentType());
     video.setFileSize(bytes.length);
     video.setChecksumMd5(ChecksumHelper.calculateMD5(bytes));

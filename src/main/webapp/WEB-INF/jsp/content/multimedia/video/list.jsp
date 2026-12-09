@@ -4,10 +4,6 @@
 
 <content:section cssId="videoListPage">
     <div class="section row">
-        <a id="uploadButton" class="left btn waves-effect waves-light grey-text white" 
-           href="<spring:url value='/content/multimedia/video/upload' />">
-            Drag-and-drop upload<i class="material-icons right">file_upload</i>
-        </a>
         <a id="exportToCsvButton" class="right btn waves-effect waves-light grey-text white" 
            href="<spring:url value='/content/video/list/videos.csv' />">
             Export to CSV<i class="material-icons right">vertical_align_bottom</i>
@@ -74,6 +70,6 @@
     </div>
     
     <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/multimedia/video/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-delay="50" data-tooltip="Add video"><i class="material-icons">add</i></a>
+        <a id="createButton" href="<spring:url value='/content/multimedia/video/upload' />" class="btn-floating btn-large tooltipped" data-position="left" data-delay="50" data-tooltip="Upload video"><i class="material-icons">add</i></a>
     </div>
 </content:section>
