@@ -131,6 +131,17 @@ footer.page-footer .footer-copyright {
     background-position: 50% 50%;
     background-color: #ede7f6; /* deep-purple lighten-5 */
 }
+.card.video .card-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 20em;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-color: #ede7f6; /* deep-purple lighten-5 */
+}
 .card.image .card-content > p,
 .card.storyBook .card-content > p {
     white-space: nowrap;
