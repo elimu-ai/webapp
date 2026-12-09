@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Inspects the codec of MP4/M4V video files by reading their box structure (ISO/IEC 14496-12).
+ * Inspects the codec of MP4/M4V/MOV video files by reading their box structure (ISO/IEC 14496-12).
  */
 public class VideoCodecHelper {
 
@@ -16,7 +16,7 @@ public class VideoCodecHelper {
   private static final List<String> H264_SAMPLE_ENTRY_TYPES = List.of("avc1", "avc3");
 
   /**
-   * @param bytes The content of an MP4/M4V file.
+   * @param bytes The content of an MP4/M4V/MOV file.
    * @return {@code true} if the file has at least one video track, and all of its video tracks are H.264 encoded.
    */
   public static boolean isH264(byte[] bytes) {

@@ -88,6 +88,8 @@ public class VideoCreateController {
           video.setVideoFormat(VideoFormat.M4V);
         } else if (originalFileName.toLowerCase().endsWith(".mp4")) {
           video.setVideoFormat(VideoFormat.MP4);
+        } else if (originalFileName.toLowerCase().endsWith(".mov")) {
+          video.setVideoFormat(VideoFormat.MOV);
         } else {
           result.rejectValue("bytes", "typeMismatch");
         }
