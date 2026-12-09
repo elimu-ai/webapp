@@ -26,7 +26,7 @@
                 <a name="${video.id}"></a>
                 <div class="video card checksumGitHub-${video.checksumGitHub != null}">
                     <a class="valign-wrapper" href="<spring:url value='/content/multimedia/video/edit/${video.id}' />">
-                        <div class="card-image" style="width: 100%; text-align: center;">
+                        <div class="card-image"<c:if test="${not empty video.posterImage}"> style="background-image: url(<spring:url value='${video.posterImage.url}' />);"</c:if>>
                             <i class="material-icons" style=" background-color: rgba(0,0,0, 0.2); color: rgba(255,255,255, 0.8); padding: 0.5rem; font-size: 3em; border-width: 2px; border-color: rgba(255,255,255, 0.8); border-style: solid; border-radius: 50%;">play_arrow</i>
                         </div>
                     </a>
