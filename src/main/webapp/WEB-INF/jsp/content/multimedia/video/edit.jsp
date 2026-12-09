@@ -11,7 +11,7 @@
 
     <h4><content:gettitle /></h4>
     <div class="card-panel checksumGitHub-${video.checksumGitHub != null}">
-        <video poster="<spring:url value='/video/${video.id}_r${video.revisionNumber}_thumbnail.png' />" controls>
+        <video controls>
             <source src="<spring:url value='${video.url}' />" />
         </video>
 
@@ -96,16 +96,6 @@
                     <div class="btn">
                         <span>File (M4V/MP4)</span>
                         <input name="bytes" type="file" />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                </div>
-                
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>Thumbnail (PNG)</span>
-                        <form:input path="thumbnail" type="file" />
                     </div>
                     <div class="file-path-wrapper">
                         <input class="file-path validate" type="text" />

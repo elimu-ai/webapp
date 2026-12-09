@@ -14,12 +14,10 @@ import ai.elimu.util.GitHubLfsHelper;
 import ai.elimu.util.VideoCodecHelper;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Calendar;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang.StringUtils;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -84,10 +82,6 @@ public class VideoUploadController {
     video.setContentType(multipartFile.getContentType());
     video.setFileSize(bytes.length);
     video.setChecksumMd5(ChecksumHelper.calculateMD5(bytes));
-    // TODO: replace the placeholder with a thumbnail of the uploaded video
-    try (InputStream inputStream = new ClassPathResource("ai/elimu/web/servlet/placeholder.png").getInputStream()) {
-      video.setThumbnail(inputStream.readAllBytes());
-    }
     video.setChecksumGitHub(GitHubLfsHelper.uploadVideoToLfs(video, bytes));
     videoDao.create(video);
 
