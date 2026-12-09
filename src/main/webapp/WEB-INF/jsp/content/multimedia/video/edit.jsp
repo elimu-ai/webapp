@@ -11,7 +11,7 @@
 
     <h4><content:gettitle /></h4>
     <div class="card-panel checksumGitHub-${video.checksumGitHub != null}">
-        <video poster="<spring:url value='/video/${video.id}_r${video.revisionNumber}_thumbnail.png' />" controls>
+        <video controls>
             <source src="<spring:url value='${video.url}' />" />
         </video>
 
