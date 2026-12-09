@@ -247,6 +247,10 @@
        drop 
        foreign key FKe1bnu38w5m0dc0qkeuuxf4g5h;
 
+    alter table Video 
+       drop 
+       foreign key FKeh784n33kauv34nsthh4jqunw;
+
     alter table Video_Letter 
        drop 
        foreign key FK426jmgm09qif0fhqke99ejl8c;
@@ -964,6 +968,7 @@
         fileSize integer,
         title varchar(255),
         videoFormat varchar(255),
+        posterImage_id bigint,
         primary key (id)
     ) engine=InnoDB;
 
@@ -1416,6 +1421,11 @@
        add constraint FKe1bnu38w5m0dc0qkeuuxf4g5h 
        foreign key (storyBookContributionEvent_id) 
        references StoryBookContributionEvent (id);
+
+    alter table Video 
+       add constraint FKeh784n33kauv34nsthh4jqunw 
+       foreign key (posterImage_id) 
+       references Image (id);
 
     alter table Video_Letter 
        add constraint FK426jmgm09qif0fhqke99ejl8c 

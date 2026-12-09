@@ -6,6 +6,7 @@ import ai.elimu.web.context.EnvironmentContextLoaderListener;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -40,6 +41,12 @@ public class Video extends Multimedia {
   @NotNull
   @Enumerated(EnumType.STRING)
   private VideoFormat videoFormat;
+
+  /**
+   * The image to display before the video starts playing.
+   */
+  @ManyToOne
+  private Image posterImage;
 
   public String getUrl() {
     return "https://raw.githubusercontent.com/elimu-ai/webapp-lfs/main" +
