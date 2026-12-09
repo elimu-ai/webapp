@@ -36,6 +36,15 @@
             </thead>
             <tbody>
                 <tr>
+                    <td>📖 Literacy assessment events</td>
+                    <td>${literacyAssessmentEventCount}</td>
+                </tr>
+                <tr>
+                    <td>📖 Literacy learning events</td>
+                    <td>${literacyLearningEventCount}</td>
+                </tr>
+
+                <tr>
                     <td>🎼 Letter-sound assessment events</td>
                     <td>${letterSoundAssessmentEventCount}</td>
                 </tr>

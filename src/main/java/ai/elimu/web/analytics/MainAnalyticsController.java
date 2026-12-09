@@ -2,6 +2,8 @@ package ai.elimu.web.analytics;
 
 import ai.elimu.dao.LetterSoundAssessmentEventDao;
 import ai.elimu.dao.LetterSoundLearningEventDao;
+import ai.elimu.dao.LiteracyAssessmentEventDao;
+import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumberAssessmentEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
@@ -25,6 +27,9 @@ public class MainAnalyticsController {
 
   private final StudentDao studentDao;
 
+  private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
+  private final LiteracyLearningEventDao literacyLearningEventDao;
+
   private final LetterSoundAssessmentEventDao letterSoundAssessmentEventDao;
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
@@ -44,6 +49,9 @@ public class MainAnalyticsController {
     
     model.addAttribute("studentCount", studentDao.readCount());
     model.addAttribute("researchExperimentCount", ResearchExperiment.values().length);
+
+    model.addAttribute("literacyAssessmentEventCount", literacyAssessmentEventDao.readCount());
+    model.addAttribute("literacyLearningEventCount", literacyLearningEventDao.readCount());
 
     model.addAttribute("letterSoundAssessmentEventCount", letterSoundAssessmentEventDao.readCount());
     model.addAttribute("letterSoundLearningEventCount", letterSoundLearningEventDao.readCount());
