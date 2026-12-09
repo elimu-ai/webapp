@@ -60,6 +60,7 @@
                                 <c:when test="${code == 'typeMismatch.applicationVersion.bytes'}">The file must be an APK file</c:when>                                    
                                 <c:when test="${code == 'typeMismatch.image.bytes'}">Valid image formats: GIF/JPG/PNG</c:when>                                    
                                 <c:when test="${code == 'typeMismatch.video.bytes'}">Valid video formats: M4V/MP4</c:when>                                    
+                                <c:when test="${code == 'video.codec.unsupported'}">The video must be H.264 encoded</c:when>
                                 <c:when test="${code == 'typeMismatch.thumbnail'}">Valid thumbnail format: PNG</c:when>                                    
                                 <c:when test="${code == 'formatHint.Integer'}">Number (e.g. "5000")</c:when>                                    
                                 <c:when test="${code == 'image.too.small'}">The image width must be at least 640px</c:when>                                    
