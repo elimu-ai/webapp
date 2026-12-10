@@ -45,6 +45,15 @@
                 </tr>
 
                 <tr>
+                    <td>🧮 Numeracy assessment events</td>
+                    <td>${numeracyAssessmentEventCount}</td>
+                </tr>
+                <tr>
+                    <td>🧮 Numeracy learning events</td>
+                    <td>${numeracyLearningEventCount}</td>
+                </tr>
+
+                <tr>
                     <td>🎼 Letter-sound assessment events</td>
                     <td>${letterSoundAssessmentEventCount}</td>
                 </tr>

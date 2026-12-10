@@ -6,6 +6,8 @@ import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumberAssessmentEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
+import ai.elimu.dao.NumeracyAssessmentEventDao;
+import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
@@ -30,6 +32,9 @@ public class MainAnalyticsController {
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
   private final LiteracyLearningEventDao literacyLearningEventDao;
 
+  private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
+  private final NumeracyLearningEventDao numeracyLearningEventDao;
+
   private final LetterSoundAssessmentEventDao letterSoundAssessmentEventDao;
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
@@ -52,6 +57,9 @@ public class MainAnalyticsController {
 
     model.addAttribute("literacyAssessmentEventCount", literacyAssessmentEventDao.readCount());
     model.addAttribute("literacyLearningEventCount", literacyLearningEventDao.readCount());
+
+    model.addAttribute("numeracyAssessmentEventCount", numeracyAssessmentEventDao.readCount());
+    model.addAttribute("numeracyLearningEventCount", numeracyLearningEventDao.readCount());
 
     model.addAttribute("letterSoundAssessmentEventCount", letterSoundAssessmentEventDao.readCount());
     model.addAttribute("letterSoundLearningEventCount", letterSoundLearningEventDao.readCount());
