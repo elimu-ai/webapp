@@ -58,6 +58,8 @@ public class LiteracyAssessmentEventDaoJpaTest {
     event.setTimestamp(Calendar.getInstance());
     event.setAndroidId(androidId);
     event.setPackageName("ai.elimu.soundcards");
+    event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
     literacyAssessmentEventDao.create(event);
 
