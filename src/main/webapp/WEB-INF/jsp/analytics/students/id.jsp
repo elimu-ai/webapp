@@ -71,7 +71,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS'}">
+                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${literacySkill}' />">${literacySkill}</a>
                                     </c:when>
                                     <c:otherwise>
