@@ -69,8 +69,10 @@ public abstract class AssessmentEvent extends BaseEntity {
   private String additionalData;
 
   @NotNull
+  @Column(nullable = false)
   private ResearchExperiment researchExperiment;
 
   @NotNull
+  @Column(nullable = false)
   private ExperimentGroup experimentGroup;
 }

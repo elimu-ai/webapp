@@ -9,10 +9,10 @@ import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
-import jakarta.validation.ConstraintViolationException;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 @SpringJUnitConfig(locations = {
@@ -59,6 +59,6 @@ public class NumeracyAssessmentEventDaoJpaTest {
     event.setPackageName("ai.elimu.calculator");
     event.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
 
-    assertThrows(ConstraintViolationException.class, () -> numeracyAssessmentEventDao.create(event));
+    assertThrows(DataIntegrityViolationException.class, () -> numeracyAssessmentEventDao.create(event));
   }
 }
