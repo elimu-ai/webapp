@@ -1,0 +1,47 @@
+package ai.elimu.dao;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
+import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
+import ai.elimu.model.v2.enums.content.NumeracySkill;
+import java.util.Calendar;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+
+@SpringJUnitConfig(locations = {
+    "file:src/main/webapp/WEB-INF/spring/applicationContext.xml",
+    "file:src/main/webapp/WEB-INF/spring/applicationContext-jpa.xml"
+})
+public class NumeracyAssessmentEventDaoJpaTest {
+
+  private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
+
+  @Autowired
+  public NumeracyAssessmentEventDaoJpaTest(NumeracyAssessmentEventDao numeracyAssessmentEventDao) {
+    this.numeracyAssessmentEventDao = numeracyAssessmentEventDao;
+  }
+
+  @Test
+  public void testRead() {
+    Calendar timestamp = Calendar.getInstance();
+    String androidId = "e387e38700000001";
+    String packageName = "ai.elimu.calculator";
+
+    NumeracyAssessmentEvent existingEvent = numeracyAssessmentEventDao.read(timestamp, androidId, packageName);
+    assertNull(existingEvent);
+
+    NumeracyAssessmentEvent event = new NumeracyAssessmentEvent();
+    event.setTimestamp(timestamp);
+    event.setAndroidId(androidId);
+    event.setPackageName(packageName);
+    event.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
+    numeracyAssessmentEventDao.create(event);
+
+    existingEvent = numeracyAssessmentEventDao.read(timestamp, androidId, packageName);
+    assertNotNull(existingEvent);
+    assertEquals(NumeracySkill.NUMBER_IDENTIFICATION, existingEvent.getNumeracySkill());
+  }
+}
