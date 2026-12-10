@@ -16,6 +16,7 @@ import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,6 +86,8 @@ public class StudentLetterIdentificationController {
           assessmentEventGson.setMasteryScore(assessmentEvent.getMasteryScore());
           assessmentEventGsons.add(assessmentEventGson);
         }
+        // The events are queried oldest first, but SpacedRepetitionHelper expects the newest first
+        Collections.reverse(assessmentEventGsons);
         float recallProbability = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents);
         masteryPerDayList.add(recallProbability);
         
