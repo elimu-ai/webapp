@@ -6,6 +6,7 @@ import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumberAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
+import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
@@ -896,5 +897,69 @@ public class CsvAnalyticsExtractionHelper {
         }
 
         return literacyAssessmentEvents;
+    }
+
+    public static List<NumeracyAssessmentEvent> extractNumeracyAssessmentEvents(File csvFile) {
+        log.info("extractNumeracyAssessmentEvents");
+
+        List<NumeracyAssessmentEvent> numeracyAssessmentEvents = new ArrayList<>();
+
+        // Iterate each row in the CSV file
+        Path csvFilePath = Paths.get(csvFile.toURI());
+        log.info("csvFilePath: " + csvFilePath);
+        try {
+            Reader reader = Files.newBufferedReader(csvFilePath);
+            CSVFormat csvFormat = CSVFormat.DEFAULT.withFirstRecordAsHeader();
+            log.info("header: " + Arrays.toString(csvFormat.getHeader()));
+            CSVParser csvParser = new CSVParser(reader, csvFormat);
+            for (CSVRecord csvRecord : csvParser) {
+                log.info("csvRecord: " + csvRecord);
+
+                // Convert from CSV to Java
+
+                NumeracyAssessmentEvent numeracyAssessmentEvent = new NumeracyAssessmentEvent();
+
+                long timestampInMillis = Long.valueOf(csvRecord.get("timestamp").substring(0, 10)) * 1_000;
+                Calendar timestamp = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+                timestamp.setTimeInMillis(timestampInMillis);
+                numeracyAssessmentEvent.setTimestamp(timestamp);
+
+                String androidId = AnalyticsHelper.extractAndroidIdFromCsvFilename(csvFile.getName());
+                numeracyAssessmentEvent.setAndroidId(androidId);
+
+                String packageName = csvRecord.get("package_name");
+                numeracyAssessmentEvent.setPackageName(packageName);
+
+                Float masteryScore = Float.valueOf(csvRecord.get("mastery_score"));
+                numeracyAssessmentEvent.setMasteryScore(masteryScore);
+
+                Long timeSpentMs = Long.valueOf(csvRecord.get("time_spent_ms"));
+                numeracyAssessmentEvent.setTimeSpentMs(timeSpentMs);
+
+                String additionalData = csvRecord.get("additional_data");
+                if (StringUtils.isNotBlank(additionalData)) {
+                    numeracyAssessmentEvent.setAdditionalData(additionalData);
+                }
+
+                int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
+                ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
+                numeracyAssessmentEvent.setResearchExperiment(researchExperiment);
+
+                int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
+                ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
+                numeracyAssessmentEvent.setExperimentGroup(experimentGroup);
+
+                int numeracySkillOrdinal = Integer.valueOf(csvRecord.get("numeracy_skill"));
+                NumeracySkill numeracySkill = NumeracySkill.values()[numeracySkillOrdinal];
+                numeracyAssessmentEvent.setNumeracySkill(numeracySkill);
+
+                numeracyAssessmentEvents.add(numeracyAssessmentEvent);
+            }
+            csvParser.close();
+        } catch (IOException ex) {
+            log.error(ex.getMessage());
+        }
+
+        return numeracyAssessmentEvents;
     }
 }

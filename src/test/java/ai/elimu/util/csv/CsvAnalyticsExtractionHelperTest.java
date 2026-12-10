@@ -19,6 +19,7 @@ import org.springframework.core.io.ResourceLoader;
 import ai.elimu.entity.analytics.LetterSoundAssessmentEvent;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumberAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
@@ -569,5 +570,30 @@ public class CsvAnalyticsExtractionHelperTest {
         assertEquals(Float.valueOf(0.0F), literacyAssessmentEvent.getMasteryScore());
         assertNull(literacyAssessmentEvent.getAdditionalData());
         assertEquals(LiteracySkill.FAMILIAR_WORD_READING, literacyAssessmentEvent.getLiteracySkill());
+    }
+
+    @Test
+    public void testExtractNumeracyAssessmentEvents() throws IOException {
+        ResourceLoader resourceLoader = new ClassRelativeResourceLoader(CsvAnalyticsExtractionHelper.class);
+        Resource resource = resourceLoader.getResource("5b7c682a12ecbe2e_4003008_numeracy-assessment-events_2026-12-06.csv");
+        File csvFile = resource.getFile();
+
+        List<NumeracyAssessmentEvent> numeracyAssessmentEvents = CsvAnalyticsExtractionHelper.extractNumeracyAssessmentEvents(csvFile);
+        assertEquals(2, numeracyAssessmentEvents.size());
+
+        NumeracyAssessmentEvent numeracyAssessmentEvent = numeracyAssessmentEvents.get(0);
+        assertEquals(1796540400 * 1_000L, numeracyAssessmentEvent.getTimestamp().getTimeInMillis());
+        assertEquals("5b7c682a12ecbe2e", numeracyAssessmentEvent.getAndroidId());
+        assertEquals("ai.elimu.calculator", numeracyAssessmentEvent.getPackageName());
+        assertEquals(Float.valueOf(1.0F), numeracyAssessmentEvent.getMasteryScore());
+        assertEquals(Long.valueOf(4500), numeracyAssessmentEvent.getTimeSpentMs());
+        assertEquals("{'number_values':[5]}", numeracyAssessmentEvent.getAdditionalData());
+        assertEquals(ResearchExperiment.EXP_0_WORD_EMOJIS, numeracyAssessmentEvent.getResearchExperiment());
+        assertEquals(ExperimentGroup.TREATMENT, numeracyAssessmentEvent.getExperimentGroup());
+        assertEquals(NumeracySkill.values()[0], numeracyAssessmentEvent.getNumeracySkill());
+
+        numeracyAssessmentEvent = numeracyAssessmentEvents.get(1);
+        assertNull(numeracyAssessmentEvent.getAdditionalData());
+        assertEquals(NumeracySkill.values()[1], numeracyAssessmentEvent.getNumeracySkill());
     }
 }
