@@ -40,7 +40,13 @@
             const config = {
                 type: 'line',
                 data: data,
-                options: {}
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
             };
             var ctx = document.getElementById('chart');
             new Chart(ctx, config);
