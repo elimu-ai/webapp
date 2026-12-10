@@ -74,7 +74,7 @@ public class StudentLetterIdentificationController {
       while (!lastDayOfEvents.after(calendarNow)) {
         // Lookup assessment events up until this day
         List<LiteracyAssessmentEvent> assessmentEvents = literacyAssessmentEvents.stream()
-            .filter(event -> event.getTimestamp().before(lastDayOfEvents.getTime()))
+            .filter(event -> event.getTimestamp().before(lastDayOfEvents))
             .filter(event -> letterSound.getId().equals(extractLetterSoundId(event.getAdditionalData())))
             .collect(Collectors.toList());
         
