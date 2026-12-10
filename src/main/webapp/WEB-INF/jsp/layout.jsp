@@ -53,6 +53,8 @@
                 
                 <nav class="deep-purple lighten-1">
                     <div class="nav-wrapper container">
+                        <%@ include file="/WEB-INF/jsp/nav-drawer.jsp" %>
+                        <a id="navButton" href="#" data-activates="nav-mobile" class="left waves-effect waves-light"><i class="material-icons">menu</i></a>
                         <a id="logo-container" href="<spring:url value='/' />" class="brand-logo">
                             <img src="<spring:url value='/static/img/logo-text-256x77.png' />" alt="elimu.ai" />
                         </a>
@@ -60,72 +62,8 @@
                             <ul class="right hide-on-med-and-down">
                                 <li><a href="<spring:url value='/sign-on' />">Sign on</a></li>
                             </ul>
-                            <ul id="nav-mobile" class="side-nav">
-                                <c:choose>
-                                    <c:when test="${empty contributor.providerIdWeb3}">
-                                        <li>
-                                            <a class="btn tokenButtonSideNav" href="<spring:url value='/sign-on/web3' />">
-                                                <svg style="width: 24px; height: 24px; top: 6px; position: relative; right: 5px;" viewBox="0 0 784.37 1277.39" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
-                                                    <g>
-                                                        <polygon fill="#343434" fill-rule="nonzero" points="392.07,0 383.5,29.11 383.5,873.74 392.07,882.29 784.13,650.54 "/>
-                                                        <polygon fill="#8C8C8C" fill-rule="nonzero" points="392.07,0 -0,650.54 392.07,882.29 392.07,472.33 "/>
-                                                        <polygon fill="#3C3C3B" fill-rule="nonzero" points="392.07,956.52 387.24,962.41 387.24,1263.28 392.07,1277.38 784.37,724.89 "/>
-                                                        <polygon fill="#8C8C8C" fill-rule="nonzero" points="392.07,1277.38 392.07,956.52 -0,724.89 "/>
-                                                        <polygon fill="#141414" fill-rule="nonzero" points="392.07,882.29 784.13,650.54 392.07,472.33 "/>
-                                                        <polygon fill="#393939" fill-rule="nonzero" points="0,650.54 392.07,882.29 392.07,472.33 "/>
-                                                    </g>
-                                                </svg>&nbsp;Connect wallet
-                                            </a>
-                                        </li>
-                                    </c:when>
-                                    <c:otherwise>
-                                        <li>
-                                            <c:set var="etherscanUrl" value="https://etherscan.io" />
-                                            <c:if test="${applicationScope.configProperties['env'] != 'PROD'}">
-                                                <c:set var="etherscanUrl" value="https://rinkeby.etherscan.io" />
-                                            </c:if>
-                                            <a class="btn tokenButtonSideNav" href="${etherscanUrl}/token/0xe29797910d413281d2821d5d9a989262c8121cc2?a=${contributor.providerIdWeb3}" target="_blank">
-                                                <code><span id="tokenBalanceSideNav">0</span> $ELIMU</code>
-                                            </a>
-                                            <script>
-                                                $(function() {
-                                                    var contributorAddress = '${contributor.providerIdWeb3}';
-                                                    getBalance(contributorAddress).then(function(result) {
-                                                        console.info('result: ' + result);
-
-                                                        var tokenBalance = result / 1000000000000000000;
-                                                        console.info('tokenBalance: ' + tokenBalance);
-
-                                                        var tokenBalanceFormatted = Intl.NumberFormat().format(Math.round(tokenBalance));
-                                                        console.info('tokenBalanceFormatted ' + tokenBalanceFormatted);
-
-                                                        $('#tokenBalanceSideNav').html(tokenBalanceFormatted);
-                                                    });
-                                                });
-                                            </script>
-                                        </li>
-                                    </c:otherwise>
-                                </c:choose>
-                                <li><a class="btn signOnBtn" href="<spring:url value='/sign-on' />">Sign on</a></li>
-                            </ul>
                         </c:if>
                         <c:if test="${not empty contributor}">
-                            <ul id="nav-mobile" class="side-nav">
-                                <li>
-                                    <a class="btn tokenButtonSideNav" href="<spring:url value='/sign-on/web3' />">
-                                        <svg style="width: 24px; height: 24px; top: 6px; position: relative; right: 5px;" viewBox="0 0 784.37 1277.39" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
-                                            <g>
-                                                <polygon fill="#343434" fill-rule="nonzero" points="392.07,0 383.5,29.11 383.5,873.74 392.07,882.29 784.13,650.54 "/>
-                                                <polygon fill="#8C8C8C" fill-rule="nonzero" points="392.07,0 -0,650.54 392.07,882.29 392.07,472.33 "/>
-                                                <polygon fill="#3C3C3B" fill-rule="nonzero" points="392.07,956.52 387.24,962.41 387.24,1263.28 392.07,1277.38 784.37,724.89 "/>
-                                                <polygon fill="#8C8C8C" fill-rule="nonzero" points="392.07,1277.38 392.07,956.52 -0,724.89 "/>
-                                                <polygon fill="#141414" fill-rule="nonzero" points="392.07,882.29 784.13,650.54 392.07,472.33 "/>
-                                                <polygon fill="#393939" fill-rule="nonzero" points="0,650.54 392.07,882.29 392.07,472.33 "/>
-                                            </g>
-                                        </svg>&nbsp;Connect wallet
-                                    </a>
-                                </li>
-                            </ul>
                             <ul class="right">
                                 <c:set var="chipContributor" value="${contributor}" />
                                 <%@ include file="/WEB-INF/jsp/contributor/chip-contributor.jsp" %>
@@ -196,7 +134,6 @@
                             </c:choose>
                         </ul>
                         
-                        <a href="#" data-activates="nav-mobile" class="button-collapse"><i class="material-icons">menu</i></a>
                     </div>
                 </nav>
 

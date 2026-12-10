@@ -11,6 +11,14 @@ body {
     background: #EEE;
 }
 
+/* Keep the logo clear of the navigation drawer button on wide screens */
+@media only screen and (min-width: 993px) {
+    #navButton + #logo-container {
+        left: auto;
+        margin-left: 1rem;
+    }
+}
+
 #logo-container img {
     max-height: 1.2em;
     vertical-align: sub;
