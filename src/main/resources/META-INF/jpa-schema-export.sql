@@ -183,6 +183,10 @@
        drop 
        foreign key FKtq7b81iqfw1dxuk79c2se2onu;
 
+    alter table NumeracyAssessmentEvent 
+       drop 
+       foreign key FKi46bykp7aewqsjfr3ly8rwmpr;
+
     alter table NumeracyLearningEvent 
        drop 
        foreign key FKl3cgysmnto9e5htwtixgp7m3g;
@@ -412,6 +416,8 @@
     drop table if exists NumberLearningEvent;
 
     drop table if exists NumberPeerReviewEvent;
+
+    drop table if exists NumeracyAssessmentEvent;
 
     drop table if exists NumeracyLearningEvent;
 
@@ -820,6 +826,21 @@
         timestamp datetime,
         contributor_id bigint,
         numberContributionEvent_id bigint,
+        primary key (id)
+    ) engine=InnoDB;
+
+    create table NumeracyAssessmentEvent (
+       id bigint not null auto_increment,
+        additionalData varchar(1024),
+        androidId varchar(255),
+        experimentGroup smallint,
+        masteryScore float(23),
+        packageName varchar(255),
+        researchExperiment smallint,
+        timeSpentMs bigint,
+        timestamp datetime,
+        numeracySkill varchar(255),
+        application_id bigint,
         primary key (id)
     ) engine=InnoDB;
 
@@ -1341,6 +1362,11 @@
        add constraint FKtq7b81iqfw1dxuk79c2se2onu 
        foreign key (numberContributionEvent_id) 
        references NumberContributionEvent (id);
+
+    alter table NumeracyAssessmentEvent 
+       add constraint FKi46bykp7aewqsjfr3ly8rwmpr 
+       foreign key (application_id) 
+       references Application (id);
 
     alter table NumeracyLearningEvent 
        add constraint FKl3cgysmnto9e5htwtixgp7m3g 
