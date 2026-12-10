@@ -9,8 +9,16 @@ import ai.elimu.entity.content.Letter;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
+import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
+import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +49,56 @@ public class StudentLetterIdentificationController {
     List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
     model.addAttribute("literacyAssessmentEvents", literacyAssessmentEvents);
 
-    
+    // Generate a list of days from 30 days ago until now
+    List<String> dayList = new ArrayList<>();
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    Calendar calendar30DaysAgo = Calendar.getInstance();
+    calendar30DaysAgo.add(Calendar.DAY_OF_YEAR, -30);
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendar30DaysAgo.clone();
+    while (!day.after(calendarNow)) {
+      String dayAsString = simpleDateFormat.format(day.getTime());
+      dayList.add(dayAsString);
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    log.info("dayList: " + dayList);
+    model.addAttribute("dayList", dayList);
+
+    // Prepare one dataset per letter-sound, with mastery per day
+    Map<String, List<Float>> datasets = new HashMap<>();
+    for (LetterSound letterSound : letterSoundDao.readAll()) {
+      // Calculate mastery per day for this letter-sound
+      List<Float> masteryPerDayList = new ArrayList<>();
+      Calendar lastDayOfEvents = (Calendar) calendar30DaysAgo.clone();
+      while (!lastDayOfEvents.after(calendarNow)) {
+        // Lookup assessment events up until this day
+        List<LiteracyAssessmentEvent> assessmentEvents = literacyAssessmentEvents.stream()
+            .filter(event -> event.getTimestamp().before(lastDayOfEvents.getTime()))
+            .filter(event -> letterSound.getId().equals(extractLetterSoundId(event.getAdditionalData())))
+            .collect(Collectors.toList());
+        
+        // Convert from JPA to Gson
+        List<AssessmentEventGson> assessmentEventGsons = new ArrayList<>();
+        for (LiteracyAssessmentEvent assessmentEvent : assessmentEvents) {
+          AssessmentEventGson assessmentEventGson = new LiteracyAssessmentEventGson();
+          assessmentEventGson.setTimestamp(assessmentEvent.getTimestamp());
+          assessmentEventGson.setMasteryScore(assessmentEvent.getMasteryScore());
+          assessmentEventGsons.add(assessmentEventGson);
+        }
+        float recallProbability = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents);
+        masteryPerDayList.add(recallProbability);
+        
+        lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
+      }
+      datasets.put(getLabel(letterSound.getId()), masteryPerDayList);
+    }
+    model.addAttribute("datasets", datasets);
+
+    List<Double> masteryPerDayList = new ArrayList<>();
+    for (int i = 0; i < dayList.size(); i++) {
+      masteryPerDayList.add(0.2); // Placeholder value - replace with actual mastery data
+    }
+    model.addAttribute("masteryPerDayList", masteryPerDayList);
 
     return "analytics/students/LETTER_IDENTIFICATION";
   }
