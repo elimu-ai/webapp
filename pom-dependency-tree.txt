@@ -1,5 +1,5 @@
-ai.elimu:webapp:war:2.7.24-SNAPSHOT
-+- ai.elimu:model:jar:model-2.1.9:compile
+ai.elimu:webapp:war:2.7.31-SNAPSHOT
++- ai.elimu:model:jar:model-2.1.10:compile
 |  \- com.google.code.gson:gson:jar:2.15.0:compile
 |     \- com.google.errorprone:error_prone_annotations:jar:2.50.0:compile
 +- org.springframework:spring-context:jar:6.0.11:compile
@@ -73,6 +73,8 @@ ai.elimu:webapp:war:2.7.24-SNAPSHOT
 |  |  \- org.reactivestreams:reactive-streams:jar:1.0.2:compile
 |  \- org.java-websocket:Java-WebSocket:jar:1.3.8:compile
 +- net.dongliu:apk-parser:jar:2.6.10:compile
++- org.jcodec:jcodec:jar:0.2.5:compile
++- org.jcodec:jcodec-javase:jar:0.2.5:compile
 +- jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api:jar:3.0.0:compile
 |  \- jakarta.el:jakarta.el-api:jar:5.0.0:compile
 +- org.glassfish.web:jakarta.servlet.jsp.jstl:jar:3.0.1:compile

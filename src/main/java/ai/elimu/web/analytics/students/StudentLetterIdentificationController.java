@@ -3,21 +3,26 @@ package ai.elimu.web.analytics.students;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.StudentDao;
+import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.content.Letter;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
-import ai.elimu.util.AnalyticsHelper;
-import ai.elimu.util.RecallProbabilityHelper;
-import java.time.LocalDate;
-import java.util.LinkedHashMap;
+import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
+import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -41,40 +46,61 @@ public class StudentLetterIdentificationController {
 
     Student student = studentDao.read(studentId);
 
-    Map<LocalDate, Map<Long, Double>> estimatesByDay = RecallProbabilityHelper.estimateByDay(
-        literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION));
+    List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
+    model.addAttribute("literacyAssessmentEvents", literacyAssessmentEvents);
 
-    // Prepare chart data - one value per day on the x-axis, and one line per letter-sound
-    JSONArray days = new JSONArray();
-    Map<Long, JSONArray> valuesByLetterSound = new LinkedHashMap<>();
-    if (!estimatesByDay.isEmpty()) {
-      List<LocalDate> assessmentDays = List.copyOf(estimatesByDay.keySet());
-      LocalDate lastDay = assessmentDays.get(assessmentDays.size() - 1);
-      // The last day's estimates include every letter-sound
-      estimatesByDay.get(lastDay).keySet().forEach(id -> valuesByLetterSound.put(id, new JSONArray()));
-
-      Map<Long, Double> estimates = Map.of();
-      for (LocalDate day = assessmentDays.get(0); !day.isAfter(lastDay); day = day.plusDays(1)) {
-        days.put(day.toString());
-        // Days without assessments keep the previous estimates
-        estimates = estimatesByDay.getOrDefault(day, estimates);
-        for (Map.Entry<Long, JSONArray> entry : valuesByLetterSound.entrySet()) {
-          Double estimate = estimates.get(entry.getKey());
-          entry.getValue().put(estimate != null ? estimate : JSONObject.NULL);
-        }
-      }
+    // Generate a list of days from 30 days ago until now
+    List<String> dayList = new ArrayList<>();
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    Calendar calendar30DaysAgo = Calendar.getInstance();
+    calendar30DaysAgo.add(Calendar.DAY_OF_YEAR, -30);
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendar30DaysAgo.clone();
+    while (!day.after(calendarNow)) {
+      String dayAsString = simpleDateFormat.format(day.getTime());
+      dayList.add(dayAsString);
+      day.add(Calendar.DAY_OF_YEAR, 1);
     }
+    log.info("dayList: " + dayList);
+    model.addAttribute("dayList", dayList);
 
-    JSONArray datasets = new JSONArray();
-    valuesByLetterSound.forEach((id, values) ->
-        datasets.put(new JSONObject().put("label", getLabel(id)).put("data", values)));
-    model.addAttribute("chartDataJson", new JSONObject().put("labels", days).put("datasets", datasets).toString());
-    model.addAttribute("letterSoundCount", valuesByLetterSound.size());
+    // Prepare one dataset per letter-sound, with mastery per day
+    Map<String, List<Float>> datasets = new HashMap<>();
+    for (LetterSound letterSound : letterSoundDao.readAll()) {
+      // Calculate mastery per day for this letter-sound
+      List<Float> masteryPerDayList = new ArrayList<>();
+      Calendar lastDayOfEvents = (Calendar) calendar30DaysAgo.clone();
+      while (!lastDayOfEvents.after(calendarNow)) {
+        // Lookup assessment events up until this day
+        List<LiteracyAssessmentEvent> assessmentEvents = literacyAssessmentEvents.stream()
+            .filter(event -> event.getTimestamp().before(lastDayOfEvents.getTime()))
+            .filter(event -> letterSound.getId().equals(extractLetterSoundId(event.getAdditionalData())))
+            .collect(Collectors.toList());
+        
+        // Convert from JPA to Gson
+        List<AssessmentEventGson> assessmentEventGsons = new ArrayList<>();
+        for (LiteracyAssessmentEvent assessmentEvent : assessmentEvents) {
+          AssessmentEventGson assessmentEventGson = new LiteracyAssessmentEventGson();
+          assessmentEventGson.setTimestamp(assessmentEvent.getTimestamp());
+          assessmentEventGson.setMasteryScore(assessmentEvent.getMasteryScore());
+          assessmentEventGsons.add(assessmentEventGson);
+        }
+        float recallProbability = SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents);
+        masteryPerDayList.add(recallProbability);
+        
+        lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
+      }
+      datasets.put(getLabel(letterSound.getId()), masteryPerDayList);
+    }
+    model.addAttribute("datasets", datasets);
 
-    student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
-    model.addAttribute("student", student);
+    List<Double> masteryPerDayList = new ArrayList<>();
+    for (int i = 0; i < dayList.size(); i++) {
+      masteryPerDayList.add(0.2); // Placeholder value - replace with actual mastery data
+    }
+    model.addAttribute("masteryPerDayList", masteryPerDayList);
 
-    return "analytics/students/letter-identification";
+    return "analytics/students/LETTER_IDENTIFICATION";
   }
 
   /**
@@ -88,5 +114,16 @@ public class StudentLetterIdentificationController {
     String sounds = letterSound.getSounds().stream().map(Sound::getValueIpa).collect(Collectors.joining());
     String letters = letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining());
     return "/" + sounds + "/ → " + letters;
+  }
+
+  private static Long extractLetterSoundId(String additionalData) {
+    if (additionalData == null) {
+      return null;
+    }
+    try {
+      return new JSONObject(additionalData).getLong("letter_sound_id");
+    } catch (JSONException e) {
+      return null;
+    }
   }
 }

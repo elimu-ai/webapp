@@ -8,6 +8,7 @@ import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.LetterSoundAssessmentEventDao;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LetterSoundLearningEventDao;
+import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.NumberAssessmentEventDao;
 import ai.elimu.dao.NumberDao;
 import ai.elimu.dao.NumberLearningEventDao;
@@ -24,6 +25,7 @@ import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LetterSoundAssessmentEvent;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
+import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumberAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
@@ -50,6 +52,7 @@ import ai.elimu.model.v2.enums.admin.ApplicationStatus;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.ImageFormat;
+import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.VideoFormat;
 import ai.elimu.util.ChecksumHelper;
 import ai.elimu.util.ConfigHelper;
@@ -350,6 +353,66 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         student3.setAndroidId("e387e38700000003");
         studentDao.create(student3);
 
+
+        // Generate daily literacy assessment events from 30 days ago until now
+        Calendar calendar30DaysAgo = Calendar.getInstance();
+        calendar30DaysAgo.add(Calendar.DAY_OF_YEAR, -30);
+        Calendar day = (Calendar) calendar30DaysAgo.clone();
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = (LiteracyAssessmentEventDao) webApplicationContext.getBean("literacyAssessmentEventDao");
+        int dayCount = 1;
+        while (!day.after(Calendar.getInstance())) {
+            List<Student> students = studentDao.readAll();
+            for (Student student : students) {
+                ResearchExperiment researchExperiment = ResearchExperiment.EXP_0_WORD_EMOJIS;
+                ExperimentGroup experimentGroup = ExperimentGroup.values()[(int) (Math.random() * 2)];
+                int randomNumberOfLiteracyAssessmentEvents = (int) (Math.random() * 10);
+                for (int i = 0; i < randomNumberOfLiteracyAssessmentEvents; i++) {
+                    LiteracyAssessmentEvent literacyAssessmentEvent = new LiteracyAssessmentEvent();
+                    literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
+                    literacyAssessmentEvent.setAndroidId(student.getAndroidId());
+                    literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
+                    literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
+                    literacyAssessmentEvent.setResearchExperiment(researchExperiment);
+                    literacyAssessmentEvent.setExperimentGroup(experimentGroup);
+                    literacyAssessmentEvent.setLiteracySkill(LiteracySkill.LETTER_IDENTIFICATION);
+                    JSONObject additionalData = new JSONObject();
+                    additionalData.put("letter_sound_id", letterSoundM.getId());
+                    literacyAssessmentEvent.setAdditionalData(additionalData.toString());
+                    literacyAssessmentEventDao.create(literacyAssessmentEvent);
+
+                    literacyAssessmentEvent = new LiteracyAssessmentEvent();
+                    literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
+                    literacyAssessmentEvent.setAndroidId(student.getAndroidId());
+                    literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
+                    literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
+                    literacyAssessmentEvent.setResearchExperiment(researchExperiment);
+                    literacyAssessmentEvent.setExperimentGroup(experimentGroup);
+                    literacyAssessmentEvent.setLiteracySkill(LiteracySkill.LETTER_IDENTIFICATION);
+                    additionalData = new JSONObject();
+                    additionalData.put("letter_sound_id", letterSoundAA.getId());
+                    literacyAssessmentEvent.setAdditionalData(additionalData.toString());
+                    literacyAssessmentEventDao.create(literacyAssessmentEvent);
+
+                    literacyAssessmentEvent = new LiteracyAssessmentEvent();
+                    literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
+                    literacyAssessmentEvent.setAndroidId(student.getAndroidId());
+                    literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
+                    literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
+                    literacyAssessmentEvent.setResearchExperiment(researchExperiment);
+                    literacyAssessmentEvent.setExperimentGroup(experimentGroup);
+                    literacyAssessmentEvent.setLiteracySkill(LiteracySkill.LETTER_IDENTIFICATION);
+                    additionalData = new JSONObject();
+                    additionalData.put("letter_sound_id", letterSoundS.getId());
+                    literacyAssessmentEvent.setAdditionalData(additionalData.toString());
+                    literacyAssessmentEventDao.create(literacyAssessmentEvent);
+                }
+            }
+            day.add(Calendar.DAY_OF_YEAR, 1);
+            dayCount++;
+        }
 
         // Generate weekly events from 6 months ago until now
         Calendar calendar6MonthsAgo = Calendar.getInstance();
