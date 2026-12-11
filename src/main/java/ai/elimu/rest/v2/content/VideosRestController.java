@@ -12,7 +12,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -45,5 +47,16 @@ public class VideosRestController {
     String jsonResponse = videosJsonArray.toString();
     log.debug("jsonResponse: " + jsonResponse);
     return jsonResponse;
+  }
+
+  @GetMapping(value = "/{id}/subtitles.vtt", produces = "text/vtt;charset=UTF-8")
+  public ResponseEntity<String> handleGetSubtitlesRequest(@PathVariable Long id) {
+    log.info("handleGetSubtitlesRequest");
+
+    Video video = videoDao.read(id);
+    if (video == null || video.getSubtitles() == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(video.getSubtitles());
   }
 }
