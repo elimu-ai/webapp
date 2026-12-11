@@ -57,6 +57,7 @@ public class NumeracyAssessmentEventDaoJpaTest {
     event.setTimestamp(Calendar.getInstance());
     event.setAndroidId("e387e38700000002");
     event.setPackageName("ai.elimu.calculator");
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
 
     assertThrows(DataIntegrityViolationException.class, () -> numeracyAssessmentEventDao.create(event));
