@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
+import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import java.util.Calendar;
 import java.util.List;
@@ -38,6 +40,8 @@ public class LiteracyAssessmentEventDaoJpaTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName(packageName);
+    event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
     literacyAssessmentEventDao.create(event);
 
@@ -54,6 +58,8 @@ public class LiteracyAssessmentEventDaoJpaTest {
     event.setTimestamp(Calendar.getInstance());
     event.setAndroidId(androidId);
     event.setPackageName("ai.elimu.soundcards");
+    event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
     literacyAssessmentEventDao.create(event);
 

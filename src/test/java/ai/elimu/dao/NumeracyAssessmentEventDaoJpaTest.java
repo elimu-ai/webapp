@@ -3,12 +3,16 @@ package ai.elimu.dao;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
+import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
+import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import java.util.Calendar;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
 @SpringJUnitConfig(locations = {
@@ -37,11 +41,25 @@ public class NumeracyAssessmentEventDaoJpaTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName(packageName);
+    event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
     numeracyAssessmentEventDao.create(event);
 
     existingEvent = numeracyAssessmentEventDao.read(timestamp, androidId, packageName);
     assertNotNull(existingEvent);
     assertEquals(NumeracySkill.NUMBER_IDENTIFICATION, existingEvent.getNumeracySkill());
+  }
+
+  @Test
+  public void testCreate_missingResearchExperiment() {
+    NumeracyAssessmentEvent event = new NumeracyAssessmentEvent();
+    event.setTimestamp(Calendar.getInstance());
+    event.setAndroidId("e387e38700000002");
+    event.setPackageName("ai.elimu.calculator");
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
+    event.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
+
+    assertThrows(DataIntegrityViolationException.class, () -> numeracyAssessmentEventDao.create(event));
   }
 }

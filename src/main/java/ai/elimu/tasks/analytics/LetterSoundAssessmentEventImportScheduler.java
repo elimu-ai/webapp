@@ -86,6 +86,12 @@ public class LetterSoundAssessmentEventImportScheduler {
                     continue;
                   }
 
+                  // Skip events which are not associated with a research experiment
+                  if ((event.getResearchExperiment() == null) || (event.getExperimentGroup() == null)) {
+                    log.warn("The event is missing researchExperiment or experimentGroup. Skipping data import.");
+                    continue;
+                  }
+
                   // Generate Student ID
                   Student existingStudent = studentDao.read(event.getAndroidId());
                   if (existingStudent == null) {
