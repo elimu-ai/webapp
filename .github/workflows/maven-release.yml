@@ -5,11 +5,17 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write # Push release commits and tags, and create GitHub releases
+  packages: write # Deploy the release artifact to GitHub Packages
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Full history and tags, needed for the release notes
       - uses: actions/setup-java@v5.6.0
         with:
           distribution: 'temurin'
@@ -22,3 +28,16 @@ jobs:
       - run: mvn release:perform
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - name: Create GitHub release
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 "$TAG^")
+          {
+            echo "## Code changes"
+            git log "$PREVIOUS_TAG..$TAG" --no-merges --invert-grep --fixed-strings --grep='[maven-release-plugin]' --format="- %s (%H)"
+            echo
+            echo "**Full diff**: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$PREVIOUS_TAG...$TAG"
+          } > release-notes.md
+          gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
