@@ -13,6 +13,9 @@
     <div class="card-panel checksumGitHub-${video.checksumGitHub != null}">
         <video controls<c:if test="${not empty video.posterImage}"> poster="<spring:url value='${video.posterImage.url}' />"</c:if>>
             <source src="<spring:url value='${video.url}' />" />
+            <c:if test="${not empty video.subtitles}">
+                <track kind="subtitles" label="Subtitles" src="<spring:url value='/rest/v2/content/videos/${video.id}/subtitles.vtt' />" default />
+            </c:if>
         </video>
 
         <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/poster-image' />" method="POST">
@@ -29,6 +32,30 @@
                 <div class="col s12">
                     <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
                         Save poster image
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/subtitles' />" method="POST" enctype="multipart/form-data">
+            <div class="row">
+                <c:if test="${isSubtitlesFileInvalid}">
+                    <div class="col s12 red-text">
+                        The file is not a valid WebVTT file (UTF-8, at most 1 MB, with at least one cue).
+                    </div>
+                </c:if>
+                <div class="file-field input-field col s12">
+                    <div class="btn">
+                        <span>Subtitles (VTT)</span>
+                        <input name="subtitlesFile" type="file" accept=".vtt" required />
+                    </div>
+                    <div class="file-path-wrapper">
+                        <input class="file-path validate" type="text" />
+                    </div>
+                </div>
+                <div class="col s12">
+                    <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
+                        Save subtitles
                     </button>
                 </div>
             </div>

@@ -25,6 +25,7 @@ import ai.elimu.util.DiscordHelper.Channel;
 import ai.elimu.util.DomainHelper;
 import ai.elimu.util.GitHubLfsHelper;
 import ai.elimu.util.VideoCodecHelper;
+import ai.elimu.util.WebVttHelper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
@@ -50,6 +51,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/content/multimedia/video/edit/{id}")
@@ -163,6 +165,8 @@ public class VideoEditController {
     } else {
       video.setTitle(video.getTitle().toLowerCase());
       video.setRevisionNumber(video.getRevisionNumber() + 1);
+      // Subtitles are not part of this form, so keep the stored value
+      video.setSubtitles(videoDao.read(video.getId()).getSubtitles());
       String checksumGitHub = GitHubLfsHelper.uploadVideoToLfs(video, bytes);
       video.setChecksumGitHub(checksumGitHub);
       videoDao.update(video);
@@ -205,6 +209,42 @@ public class VideoEditController {
       videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
       videoContributionEvent.setComment("Edit poster image (🤖 auto-generated comment)");
       videoContributionEventDao.create(videoContributionEvent);
+    }
+
+    return "redirect:/content/multimedia/video/edit/" + id;
+  }
+
+  /**
+   * Handled separately from the main form, so that subtitles can be attached without having to
+   * upload the video file again.
+   */
+  @PostMapping(value = "/subtitles")
+  public String handleSubtitlesSubmit(
+      HttpSession session,
+      @PathVariable Long id,
+      @RequestParam("subtitlesFile") MultipartFile multipartFile,
+      RedirectAttributes redirectAttributes) throws IOException {
+    log.info("handleSubtitlesSubmit");
+
+    Contributor contributor = (Contributor) session.getAttribute("contributor");
+    if (contributor != null) {
+      String subtitles = WebVttHelper.parse(multipartFile.getBytes());
+      if (subtitles == null) {
+        redirectAttributes.addFlashAttribute("isSubtitlesFileInvalid", true);
+      } else {
+        Video video = videoDao.read(id);
+        video.setSubtitles(subtitles);
+        video.setRevisionNumber(video.getRevisionNumber() + 1);
+        videoDao.update(video);
+
+        VideoContributionEvent videoContributionEvent = new VideoContributionEvent();
+        videoContributionEvent.setContributor(contributor);
+        videoContributionEvent.setTimestamp(Calendar.getInstance());
+        videoContributionEvent.setVideo(video);
+        videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
+        videoContributionEvent.setComment("Edit subtitles (🤖 auto-generated comment)");
+        videoContributionEventDao.create(videoContributionEvent);
+      }
     }
 
     return "redirect:/content/multimedia/video/edit/" + id;

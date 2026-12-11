@@ -377,6 +377,7 @@ public class JpaToGsonConverter {
                 imageGson.setId(video.getPosterImage().getId());
                 videoGson.setPosterImage(imageGson);
             }
+            videoGson.setSubtitles(video.getSubtitles());
             Set<WordGson> wordGsons = new HashSet<>();
             for (Word word : video.getWords()) {
                 WordGson wordGson = new WordGson();
