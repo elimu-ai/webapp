@@ -9,11 +9,9 @@ See [.github/workflows/maven-release.yml](.github/workflows/maven-release.yml)
 
 ### Create release notes 🗒️
 
-After the release job has completed, go to https://github.com/elimu-ai/webapp/tags and press "Create release."
+The "Maven Release" workflow creates a [GitHub release](https://github.com/elimu-ai/webapp/releases) for each new tag, listing the code changes since the previous tag.
 
-![](https://github.com/user-attachments/assets/c1900762-6189-489a-a3b4-0678be468b92)
-
-Then press "Generate release notes" to automatically include the merged pull requests. And press "Publish release."
+If the PR that you merged contains _breaking changes_, edit that release and add instructions on how to handle the breaking changes.
 
 ## Usage
 
@@ -47,8 +45,6 @@ This will restart the web server with the new release version. To confirm that t
   <a href="https://github.com/orgs/elimu-ai/projects?query=is%3Aopen">Projects 👩🏽‍💻</a>
   &nbsp;•&nbsp;
   <a href="https://github.com/elimu-ai/wiki/milestones">Milestones 🎯</a>
-  &nbsp;•&nbsp;
-  <a href="https://github.com/elimu-ai/wiki#open-source-community">Community 👋🏽</a>
   &nbsp;•&nbsp;
   <a href="https://www.drips.network/app/drip-lists/41305178594442616889778610143373288091511468151140966646158126636698">Support 💜</a>
 </p>
