@@ -439,10 +439,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     letterSoundAssessmentEvent.setPackageName("ai.elimu.herufi");
                     letterSoundAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     letterSoundAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
-                    if (weekCount > 26/2) {
-                        letterSoundAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        letterSoundAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
+                    letterSoundAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+                    letterSoundAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
                     letterSoundAssessmentEvent.setLetterSoundLetters(letterSoundM.getLetters().stream().map(Letter::getText).toList());
                     letterSoundAssessmentEvent.setLetterSoundSounds(letterSoundM.getSounds().stream().map(Sound::getValueIpa).toList());
                     letterSoundAssessmentEvent.setLetterSoundId(letterSoundM.getId());
@@ -476,10 +474,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     wordAssessmentEvent.setPackageName("ai.elimu.kukariri");
                     wordAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     wordAssessmentEvent.setTimeSpentMs((long) (Math.random() * 20_000));
-                    if (weekCount > 26/2) {
-                        wordAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        wordAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
+                    wordAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+                    wordAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
                     wordAssessmentEvent.setWordText(wordMAA.getText());
                     wordAssessmentEvent.setWordId(wordMAA.getId());
                     wordAssessmentEventDao.create(wordAssessmentEvent);
@@ -513,10 +509,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     numberAssessmentEvent.setPackageName("ai.elimu.learndigits");
                     numberAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     numberAssessmentEvent.setTimeSpentMs((long) (Math.random() * 10_000));
-                    if (weekCount > 26/2) {
-                        numberAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        numberAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
+                    numberAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+                    numberAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
                     numberAssessmentEvent.setNumberValue(number3.getValue());
                     numberAssessmentEvent.setNumberId(number3.getId());
                     numberAssessmentEventDao.create(numberAssessmentEvent);
