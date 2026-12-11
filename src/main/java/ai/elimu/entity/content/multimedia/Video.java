@@ -3,6 +3,7 @@ package ai.elimu.entity.content.multimedia;
 import ai.elimu.model.v2.enums.content.VideoFormat;
 import ai.elimu.util.GitHubLfsHelper;
 import ai.elimu.web.context.EnvironmentContextLoaderListener;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -47,6 +48,12 @@ public class Video extends Multimedia {
    */
   @ManyToOne
   private Image posterImage;
+
+  /**
+   * The content of a WebVTT file. See https://www.w3.org/TR/webvtt1/
+   */
+  @Column(length = 1_000_000)
+  private String subtitles;
 
   public String getUrl() {
     return "https://raw.githubusercontent.com/elimu-ai/webapp-lfs/main" +

@@ -163,6 +163,8 @@ public class VideoEditController {
     } else {
       video.setTitle(video.getTitle().toLowerCase());
       video.setRevisionNumber(video.getRevisionNumber() + 1);
+      // Subtitles are not part of this form, so keep the stored value
+      video.setSubtitles(videoDao.read(video.getId()).getSubtitles());
       String checksumGitHub = GitHubLfsHelper.uploadVideoToLfs(video, bytes);
       video.setChecksumGitHub(checksumGitHub);
       videoDao.update(video);

@@ -987,6 +987,7 @@
         checksumGitHub varchar(255),
         checksumMd5 varchar(255),
         fileSize integer,
+        subtitles mediumtext,
         title varchar(255),
         videoFormat varchar(255),
         posterImage_id bigint,
