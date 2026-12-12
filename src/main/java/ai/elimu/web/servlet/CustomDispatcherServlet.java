@@ -18,7 +18,6 @@ import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoDao;
 import ai.elimu.dao.VideoLearningEventDao;
-import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
@@ -26,7 +25,6 @@ import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
-import ai.elimu.entity.analytics.WordAssessmentEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.application.Application;
@@ -416,7 +414,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         Calendar calendarNow = Calendar.getInstance();
         Calendar week = (Calendar) calendar6MonthsAgo.clone();
         LetterSoundLearningEventDao letterSoundLearningEventDao = (LetterSoundLearningEventDao) webApplicationContext.getBean("letterSoundLearningEventDao");
-        WordAssessmentEventDao wordAssessmentEventDao = (WordAssessmentEventDao) webApplicationContext.getBean("wordAssessmentEventDao");
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
         NumberLearningEventDao numberLearningEventDao = (NumberLearningEventDao) webApplicationContext.getBean("numberLearningEventDao");
         StoryBookLearningEventDao storyBookLearningEventDao = (StoryBookLearningEventDao) webApplicationContext.getBean("storyBookLearningEventDao");
@@ -441,21 +438,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     letterSoundLearningEvent.setLetterSoundSounds(letterSoundM.getSounds().stream().map(Sound::getValueIpa).toList());
                     letterSoundLearningEvent.setLetterSoundId(letterSoundM.getId());
                     letterSoundLearningEventDao.create(letterSoundLearningEvent);
-                }
-
-                int randomNumberOfWordAssessmentEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfWordAssessmentEvents; i++) {
-                    WordAssessmentEvent wordAssessmentEvent = new WordAssessmentEvent();
-                    wordAssessmentEvent.setTimestamp(week);
-                    wordAssessmentEvent.setAndroidId(student.getAndroidId());
-                    wordAssessmentEvent.setPackageName("ai.elimu.kukariri");
-                    wordAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
-                    wordAssessmentEvent.setTimeSpentMs((long) (Math.random() * 20_000));
-                    wordAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                    wordAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    wordAssessmentEvent.setWordText(wordMAA.getText());
-                    wordAssessmentEvent.setWordId(wordMAA.getId());
-                    wordAssessmentEventDao.create(wordAssessmentEvent);
                 }
 
                 int randomNumberOfWordLearningEvents = (int) (Math.random() * 10);
