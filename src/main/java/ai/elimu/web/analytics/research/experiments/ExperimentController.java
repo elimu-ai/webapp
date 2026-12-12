@@ -31,7 +31,6 @@ public class ExperimentController {
   private final WordAssessmentEventDao wordAssessmentEventDao;
   private final WordLearningEventDao wordLearningEventDao;
 
-  // private final NumberAssessmentEventDao numberAssessmentEventDao;
   private final NumberLearningEventDao numberLearningEventDao;
 
   private final StoryBookLearningEventDao storyBookLearningEventDao;
@@ -60,8 +59,6 @@ public class ExperimentController {
     model.addAttribute("wordLearningEvents_TREATMENT", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     
-    // model.addAttribute("numberAssessmentEvents_CONTROL", numberAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    // model.addAttribute("numberAssessmentEvents_TREATMENT", numberAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     model.addAttribute("numberLearningEvents_CONTROL", numberLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("numberLearningEvents_TREATMENT", numberLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));

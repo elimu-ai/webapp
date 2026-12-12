@@ -68,10 +68,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔢 Number assessment events</td>
-                    <td>${numberAssessmentEventCount}</td>
-                </tr>
-                <tr>
                     <td>🔢 Number learning events</td>
                     <td>${numberLearningEventCount}</td>
                 </tr>
