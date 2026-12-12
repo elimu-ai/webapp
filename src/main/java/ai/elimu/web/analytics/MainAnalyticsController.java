@@ -9,7 +9,6 @@ import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
-import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +34,6 @@ public class MainAnalyticsController {
 
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
-  private final WordAssessmentEventDao wordAssessmentEventDao;
   private final WordLearningEventDao wordLearningEventDao;
 
   private final NumberLearningEventDao numberLearningEventDao;
@@ -59,7 +57,6 @@ public class MainAnalyticsController {
 
     model.addAttribute("letterSoundLearningEventCount", letterSoundLearningEventDao.readCount());
 
-    model.addAttribute("wordAssessmentEventCount", wordAssessmentEventDao.readCount());
     model.addAttribute("wordLearningEventCount", wordLearningEventDao.readCount());
 
     model.addAttribute("numberLearningEventCount", numberLearningEventDao.readCount());
