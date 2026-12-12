@@ -35,21 +35,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔤 Word assessment events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(wordAssessmentEvents_CONTROL) * 100 / (fn:length(wordAssessmentEvents_CONTROL) + fn:length(wordAssessmentEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(wordAssessmentEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(wordAssessmentEvents_TREATMENT) * 100 / (fn:length(wordAssessmentEvents_CONTROL) + fn:length(wordAssessmentEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(wordAssessmentEvents_TREATMENT)}
-                    </td>
-                </tr>
-                <tr>
                     <td>🔤 Word learning events</td>
                     <td>
                         <div class="progress">

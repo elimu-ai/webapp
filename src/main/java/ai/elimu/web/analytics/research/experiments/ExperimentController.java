@@ -5,7 +5,6 @@ import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.VideoLearningEventDao;
-import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
@@ -28,7 +27,6 @@ public class ExperimentController {
 
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
-  private final WordAssessmentEventDao wordAssessmentEventDao;
   private final WordLearningEventDao wordLearningEventDao;
 
   private final NumberLearningEventDao numberLearningEventDao;
@@ -51,9 +49,6 @@ public class ExperimentController {
     model.addAttribute("letterSoundLearningEvents_CONTROL", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("letterSoundLearningEvents_TREATMENT", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
-    
-    model.addAttribute("wordAssessmentEvents_CONTROL", wordAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("wordAssessmentEvents_TREATMENT", wordAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     model.addAttribute("wordLearningEvents_CONTROL", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("wordLearningEvents_TREATMENT", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));

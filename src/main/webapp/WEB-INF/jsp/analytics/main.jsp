@@ -59,10 +59,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔤 Word assessment events</td>
-                    <td>${wordAssessmentEventCount}</td>
-                </tr>
-                <tr>
                     <td>🔤 Word learning events</td>
                     <td>${wordLearningEventCount}</td>
                 </tr>

@@ -120,59 +120,6 @@
     
     <h5 style="margin-top: 1em;">🎼 Letter-sounds</h5>
     <div class="card-panel">
-        <h5>Letter identification speed (correct letter-sounds per minute)</h5>
-        <canvas id="letterIdentificationSpeedChart"></canvas>
-        <script>
-            const letterIdentificationSpeedLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const letterIdentificationSpeedData = {
-                labels: letterIdentificationSpeedLabels,
-                datasets: [{
-                    data: <c:out value="${letterIdentificationSpeedAvgList_kukariri}" />,
-                    label: 'clspm (herufi)',
-                    backgroundColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
-                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
-                    borderWidth: 4,
-                    tension: 0.5,
-                    fill: true
-                },{
-                    data: Array(letterIdentificationSpeedLabels.length).fill(10.0),
-                    label: 'LEVEL1',
-                    backgroundColor: 'rgba(149,117,205, 0.1)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.1)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(letterIdentificationSpeedLabels.length).fill(20.0),
-                    label: 'LEVEL2',
-                    backgroundColor: 'rgba(149,117,205, 0.2)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.2)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(letterIdentificationSpeedLabels.length).fill(40.0),
-                    label: 'LEVEL3',
-                    backgroundColor: 'rgba(149,117,205, 0.3)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.3)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(letterIdentificationSpeedLabels.length).fill(100.0),
-                    label: 'LEVEL4',
-                    backgroundColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                }]
-            };
-            const letterIdentificationSpeedConfig = {
-                type: 'line',
-                data: letterIdentificationSpeedData,
-                options: {}
-            };
-            var letterIdentificationSpeedCtx = document.getElementById('letterIdentificationSpeedChart');
-            new Chart(letterIdentificationSpeedCtx, letterIdentificationSpeedConfig);
-        </script>
-
-        <div class="divider" style="margin: 2em 0;"></div>
-
         <a id="exportLetterSoundLearningEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
            href="<spring:url value='/analytics/students/${student.id}/letter-sound-learning-events.csv' />">
             Export to CSV<i class="material-icons right">vertical_align_bottom</i>
@@ -255,13 +202,6 @@
             const readingSpeedData = {
                 labels: readingSpeedLabels,
                 datasets: [{
-                    data: <c:out value="${readingSpeedAvgList_kukariri}" />,
-                    label: 'cwpm (kukariri)',
-                    backgroundColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
-                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
-                    borderWidth: 4,
-                    tension: 0.5
-                },{
                     data: <c:out value="${readingSpeedAvgList_vitabu}" />,
                     label: 'cwpm (vitabu)',
                     backgroundColor: 'rgba(77,182,172, 0.8)', // #4db6ac teal lighten-2
@@ -302,97 +242,6 @@
             var readingSpeedCtx = document.getElementById('readingSpeedChart');
             new Chart(readingSpeedCtx, readingSpeedConfig);
         </script>
-
-        <div class="divider" style="margin: 2em 0;"></div>
-
-        <a id="exportWordAssessmentEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
-           href="<spring:url value='/analytics/students/${student.id}/word-assessment-events.csv' />">
-            Export to CSV<i class="material-icons right">vertical_align_bottom</i>
-        </a>
-        <script>
-            $(function() {
-                $('#exportWordAssessmentEventsToCsvButton').click(function() {
-                    console.info('#exportWordAssessmentEventsToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
-                });
-            });
-        </script>
-        <h5>Word assessment events (${fn:length(wordAssessmentEvents)})</h5>
-        <canvas id="wordAssessmentEventChart"></canvas>
-        <script>
-            const wordAssessmentEventLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const wordAssessmentEventData = {
-                labels: wordAssessmentEventLabels,
-                datasets: [{
-                    data: <c:out value="${wordAssessmentEventCorrectCountList}" />,
-                    label: 'Correct',
-                    backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                    borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                    tension: 0.5,
-                    fill: true
-                },{
-                    data: <c:out value="${wordAssessmentEventIncorrectCountList}" />,
-                    label: 'Incorrect',
-                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
-                    borderColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
-                    tension: 0.5,
-                    fill: true
-                }]
-            };
-            const wordAssessmentEventConfig = {
-                type: 'line',
-                data: wordAssessmentEventData,
-                options: {
-                    scales: {
-                        y: {
-                            stacked: true
-                        }
-                    }
-                }
-            };
-            var wordAssessmentEventCtx = document.getElementById('wordAssessmentEventChart');
-            new Chart(wordAssessmentEventCtx, wordAssessmentEventConfig);
-        </script>
-        <table class="bordered highlight">
-            <thead>
-                <th>timestamp</th>
-                <th>package_name</th>
-                <th>mastery_score</th>
-                <th>time_spent_ms</th>
-                <th>word_text</th>
-            </thead>
-            <tbody>
-                <c:forEach var="i" begin="0" end="4">
-                    <c:set var="wordAssessmentEvent" value="${wordAssessmentEvents[fn:length(wordAssessmentEvents) - 1 - i]}" />
-                    <tr>
-                        <td>
-                            <fmt:formatDate value="${wordAssessmentEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
-                        </td>
-                        <td>
-                            <code>${wordAssessmentEvent.packageName}</code>
-                        </td>
-                        <td>
-                            <c:choose>
-                                <c:when test="${wordAssessmentEvent.masteryScore < 0.5}">
-                                    <span data-badge-caption="${wordAssessmentEvent.masteryScore}" class="new badge orange darken-2"></span>
-                                </c:when>
-                                <c:otherwise>
-                                    <span data-badge-caption="${wordAssessmentEvent.masteryScore}" class="new badge blue lighten-2"></span>
-                                </c:otherwise>
-                            </c:choose>
-                        </td>
-                        <td>
-                            <fmt:formatNumber value="${wordAssessmentEvent.timeSpentMs}" /> ms
-                        </td>
-                        <td>
-                            "${wordAssessmentEvent.wordText}"
-                        </td>
-                    </tr>
-                </c:forEach>
-            </tbody>
-        </table>
 
         <div class="divider" style="margin: 2em 0;"></div>
 

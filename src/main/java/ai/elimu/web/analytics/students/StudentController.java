@@ -8,13 +8,11 @@ import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
-import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
-import ai.elimu.entity.analytics.WordAssessmentEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
@@ -46,7 +44,6 @@ public class StudentController {
 
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
-  private final WordAssessmentEventDao wordAssessmentEventDao;
   private final WordLearningEventDao wordLearningEventDao;
 
   private final NumberLearningEventDao numberLearningEventDao;
@@ -104,90 +101,6 @@ public class StudentController {
     }
     model.addAttribute("letterSoundLearningEventCountList", letterSoundLearningEventCountList);
 
-    
-    // Prepare chart data - WordAssessmentEvents
-    List<WordAssessmentEvent> wordAssessmentEvents = wordAssessmentEventDao.readAll(student.getAndroidId());
-    model.addAttribute("wordAssessmentEvents", wordAssessmentEvents);
-    List<Integer> wordAssessmentEventCorrectCountList = new ArrayList<>();
-    List<Integer> wordAssessmentEventIncorrectCountList = new ArrayList<>();
-    if (!wordAssessmentEvents.isEmpty()) {
-      Map<String, Integer> eventCorrectCountByWeekMap = new HashMap<>();
-      Map<String, Integer> eventIncorrectCountByWeekMap = new HashMap<>();
-      for (WordAssessmentEvent event : wordAssessmentEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        if (event.getMasteryScore() < 0.5) {
-          eventIncorrectCountByWeekMap.put(eventWeek, eventIncorrectCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        } else {
-          eventCorrectCountByWeekMap.put(eventWeek, eventCorrectCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        }
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        wordAssessmentEventCorrectCountList.add(eventCorrectCountByWeekMap.getOrDefault(weekAsString, 0));
-        wordAssessmentEventIncorrectCountList.add(eventIncorrectCountByWeekMap.getOrDefault(weekAsString, 0));
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("wordAssessmentEventCorrectCountList", wordAssessmentEventCorrectCountList);
-    model.addAttribute("wordAssessmentEventIncorrectCountList", wordAssessmentEventIncorrectCountList);
-
-    // Prepare chart data - Letter identification speed (correct letter-sounds per minute)
-    List<Double> letterIdentificationSpeedAvgList_kukariri = new ArrayList<>();
-    if (!wordAssessmentEvents.isEmpty()) {
-      Map<String, Integer> correctCountByWeekMap = new HashMap<>();
-      Map<String, Long> timeSpentMsSumByWeekMap = new HashMap<>();
-      for (WordAssessmentEvent event : wordAssessmentEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        if (event.getMasteryScore() >= 0.5) {
-          int letterCount = event.getWordText().length();
-          correctCountByWeekMap.put(eventWeek, correctCountByWeekMap.getOrDefault(eventWeek, 0) + letterCount);
-        }
-        timeSpentMsSumByWeekMap.put(eventWeek, timeSpentMsSumByWeekMap.getOrDefault(eventWeek, 0L) + event.getTimeSpentMs());
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        log.debug("weekAsString: " + weekAsString);
-        Integer correctCount = correctCountByWeekMap.getOrDefault(weekAsString, 0);
-        log.debug("correctCount: " + correctCount);
-        Long timeSpentMsSum = timeSpentMsSumByWeekMap.getOrDefault(weekAsString, 0L);
-        log.debug("timeSpentMsSum: " + timeSpentMsSum);
-        Double correctPerMinute = (double) 60 * 1_000 * correctCount / timeSpentMsSum;
-        log.debug("correctPerMinute: " + correctPerMinute);
-        letterIdentificationSpeedAvgList_kukariri.add(correctPerMinute);
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("letterIdentificationSpeedAvgList_kukariri", letterIdentificationSpeedAvgList_kukariri);
-    
-    // Prepare chart data - Reading speed (correct words per minute)
-    List<Double> readingSpeedAvgList_kukariri = new ArrayList<>();
-    if (!wordAssessmentEvents.isEmpty()) {
-      Map<String, Integer> correctCountByWeekMap = new HashMap<>();
-      Map<String, Long> timeSpentMsSumByWeekMap = new HashMap<>();
-      for (WordAssessmentEvent event : wordAssessmentEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        if (event.getMasteryScore() >= 0.5) {
-          correctCountByWeekMap.put(eventWeek, correctCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        }
-        timeSpentMsSumByWeekMap.put(eventWeek, timeSpentMsSumByWeekMap.getOrDefault(eventWeek, 0L) + event.getTimeSpentMs());
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        log.debug("weekAsString: " + weekAsString);
-        Integer correctCount = correctCountByWeekMap.getOrDefault(weekAsString, 0);
-        log.debug("correctCount: " + correctCount);
-        Long timeSpentMsSum = timeSpentMsSumByWeekMap.getOrDefault(weekAsString, 0L);
-        log.debug("timeSpentMsSum: " + timeSpentMsSum);
-        Double correctPerMinute = (double) 60 * 1_000 * correctCount / timeSpentMsSum;
-        log.debug("correctPerMinute: " + correctPerMinute);
-        readingSpeedAvgList_kukariri.add(correctPerMinute);
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("readingSpeedAvgList_kukariri", readingSpeedAvgList_kukariri);
     
     // Prepare chart data - WordLearningEvents
     List<WordLearningEvent> wordLearningEvents = wordLearningEventDao.readAll(student.getAndroidId());
