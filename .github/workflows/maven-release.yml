@@ -41,3 +41,10 @@ jobs:
           gh release create "$TAG" --title "$TAG" --notes-file release-notes.md --verify-tag
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Trigger JitPack build
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          ARTIFACT_URL="https://jitpack.io/ai/elimu/webapp/${TAG}/webapp-${TAG}.pom"
+          echo "Triggering JitPack build: $ARTIFACT_URL"
+          curl --fail --location --retry 10 --retry-delay 30 --retry-all-errors \
+            --max-time 600 "$ARTIFACT_URL"
