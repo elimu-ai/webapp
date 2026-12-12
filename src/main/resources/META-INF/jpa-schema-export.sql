@@ -143,14 +143,6 @@
        drop 
        foreign key FKim83prd786jsowiyrhdf1vo59;
 
-    alter table NumberAssessmentEvent 
-       drop 
-       foreign key FKec7ikjyqnxjnkcmjfcv9iy67r;
-
-    alter table NumberAssessmentEvent 
-       drop 
-       foreign key FK8xswt8aljh7hfnqsg4iyot3gj;
-
     alter table NumberContributionEvent 
        drop 
        foreign key FK8tr84kkqmavan1jxfmc1pq8h6;
@@ -398,8 +390,6 @@
     drop table if exists Number;
 
     drop table if exists Number_Word;
-
-    drop table if exists NumberAssessmentEvent;
 
     drop table if exists NumberContributionEvent;
 
@@ -745,24 +735,6 @@
         words_id bigint not null,
         words_ORDER integer not null,
         primary key (Number_id, words_ORDER)
-    ) engine=InnoDB;
-
-    create table NumberAssessmentEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint not null,
-        masteryScore float(23),
-        packageName varchar(255),
-        researchExperiment smallint not null,
-        timeSpentMs bigint,
-        timestamp datetime,
-        numberId bigint,
-        numberSymbol varchar(255),
-        numberValue integer,
-        application_id bigint,
-        number_id bigint,
-        primary key (id)
     ) engine=InnoDB;
 
     create table NumberContributionEvent (
@@ -1284,16 +1256,6 @@
     alter table Number_Word 
        add constraint FKim83prd786jsowiyrhdf1vo59 
        foreign key (Number_id) 
-       references Number (id);
-
-    alter table NumberAssessmentEvent 
-       add constraint FKec7ikjyqnxjnkcmjfcv9iy67r 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table NumberAssessmentEvent 
-       add constraint FK8xswt8aljh7hfnqsg4iyot3gj 
-       foreign key (number_id) 
        references Number (id);
 
     alter table NumberContributionEvent 

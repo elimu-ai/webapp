@@ -66,21 +66,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔢 Number assessment events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(numberAssessmentEvents_CONTROL) * 100 / (fn:length(numberAssessmentEvents_CONTROL) + fn:length(numberAssessmentEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(numberAssessmentEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(numberAssessmentEvents_TREATMENT) * 100 / (fn:length(numberAssessmentEvents_CONTROL) + fn:length(numberAssessmentEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(numberAssessmentEvents_TREATMENT)}
-                    </td>
-                </tr>
-                <tr>
                     <td>🔢 Number learning events</td>
                     <td>
                         <div class="progress">
