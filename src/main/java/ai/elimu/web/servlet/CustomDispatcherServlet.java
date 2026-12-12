@@ -8,7 +8,6 @@ import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
-import ai.elimu.dao.NumberAssessmentEventDao;
 import ai.elimu.dao.NumberDao;
 import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.SoundDao;
@@ -24,7 +23,6 @@ import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
-import ai.elimu.entity.analytics.NumberAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
@@ -420,7 +418,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         LetterSoundLearningEventDao letterSoundLearningEventDao = (LetterSoundLearningEventDao) webApplicationContext.getBean("letterSoundLearningEventDao");
         WordAssessmentEventDao wordAssessmentEventDao = (WordAssessmentEventDao) webApplicationContext.getBean("wordAssessmentEventDao");
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
-        NumberAssessmentEventDao numberAssessmentEventDao = (NumberAssessmentEventDao) webApplicationContext.getBean("numberAssessmentEventDao");
         NumberLearningEventDao numberLearningEventDao = (NumberLearningEventDao) webApplicationContext.getBean("numberLearningEventDao");
         StoryBookLearningEventDao storyBookLearningEventDao = (StoryBookLearningEventDao) webApplicationContext.getBean("storyBookLearningEventDao");
         VideoLearningEventDao videoLearningEventDao = (VideoLearningEventDao) webApplicationContext.getBean("videoLearningEventDao");
@@ -479,21 +476,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                         wordLearningEvent.setWordId(wordSAAM.getId());
                     }
                     wordLearningEventDao.create(wordLearningEvent);
-                }
-
-                int randomNumberOfNumberAssessmentEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfNumberAssessmentEvents; i++) {
-                    NumberAssessmentEvent numberAssessmentEvent = new NumberAssessmentEvent();
-                    numberAssessmentEvent.setTimestamp(week);
-                    numberAssessmentEvent.setAndroidId(student.getAndroidId());
-                    numberAssessmentEvent.setPackageName("ai.elimu.learndigits");
-                    numberAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
-                    numberAssessmentEvent.setTimeSpentMs((long) (Math.random() * 10_000));
-                    numberAssessmentEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                    numberAssessmentEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    numberAssessmentEvent.setNumberValue(number3.getValue());
-                    numberAssessmentEvent.setNumberId(number3.getId());
-                    numberAssessmentEventDao.create(numberAssessmentEvent);
                 }
 
                 int randomNumberOfNumberLearningEvents = (int) (Math.random() * 10);
