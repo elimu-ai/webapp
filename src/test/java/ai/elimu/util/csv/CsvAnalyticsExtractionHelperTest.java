@@ -16,7 +16,6 @@ import org.springframework.core.io.ClassRelativeResourceLoader;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 
-import ai.elimu.entity.analytics.LetterSoundAssessmentEvent;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
@@ -123,33 +122,6 @@ public class CsvAnalyticsExtractionHelperTest {
         assertEquals(Arrays.asList("น"), letterSoundLearningEvent.getLetterSoundLetters());
         assertEquals(Arrays.asList("n"), letterSoundLearningEvent.getLetterSoundSounds());
         assertEquals(7, letterSoundLearningEvent.getLetterSoundId());
-    }
-
-    /**
-     * Verifies that the timestamp (in epoch seconds) is converted correctly, and not misinterpreted as milliseconds.
-     * <p>
-     * See https://github.com/elimu-ai/webapp/issues/2407
-     */
-    @Test
-    public void testExtractLetterSoundAssessmentEvents_v4001002() throws IOException {
-        ResourceLoader resourceLoader = new ClassRelativeResourceLoader(CsvAnalyticsExtractionHelper.class);
-        Resource resource = resourceLoader.getResource("7e89c8e7f4c68405_4001002_letter-sound-assessment-events_2026-11-22.csv");
-        File csvFile = resource.getFile();
-
-        List<LetterSoundAssessmentEvent> letterSoundAssessmentEvents = CsvAnalyticsExtractionHelper.extractLetterSoundAssessmentEvents(csvFile);
-        assertEquals(2, letterSoundAssessmentEvents.size());
-
-        LetterSoundAssessmentEvent letterSoundAssessmentEvent = letterSoundAssessmentEvents.get(0);
-        assertEquals(1795247724 * 1_000L, letterSoundAssessmentEvent.getTimestamp().getTimeInMillis());
-        assertEquals("7e89c8e7f4c68405", letterSoundAssessmentEvent.getAndroidId());
-        assertEquals("ai.elimu.herufi", letterSoundAssessmentEvent.getPackageName());
-        assertEquals(1.0F, letterSoundAssessmentEvent.getMasteryScore());
-        assertEquals(3_402, letterSoundAssessmentEvent.getTimeSpentMs());
-        assertNull(letterSoundAssessmentEvent.getResearchExperiment());
-        assertNull(letterSoundAssessmentEvent.getExperimentGroup());
-        assertEquals(Arrays.asList("ห"), letterSoundAssessmentEvent.getLetterSoundLetters());
-        assertEquals(Arrays.asList("h"), letterSoundAssessmentEvent.getLetterSoundSounds());
-        assertEquals(12, letterSoundAssessmentEvent.getLetterSoundId());
     }
 
 

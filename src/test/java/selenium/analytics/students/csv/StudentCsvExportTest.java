@@ -65,24 +65,6 @@ public class StudentCsvExportTest {
     }
 
     @Test
-    public void testExportCsv_LetterSoundAssessmentEvents() {
-        log.info("testExportCsv_LetterSoundAssessmentEvents");
-        
-        StudentListPage studentListPage = new StudentListPage(driver);
-        studentListPage.pressRandomStudent();
-        log.info("driver.getCurrentUrl(): " + driver.getCurrentUrl());
-
-        StudentPage studentPage = new StudentPage(driver);
-        
-        String fileUrl = studentPage.getLetterSoundAssessmentEventsUrl();
-        log.info("fileUrl: " + fileUrl);
-        HttpResponse<String> getResponse = Unirest.get(fileUrl).asString();
-        log.info("getResponse.getStatus(): " + getResponse.getStatus());
-        log.info("getResponse.isSuccess(): " + getResponse.isSuccess());
-        assertTrue(getResponse.isSuccess());
-    }
-
-    @Test
     public void testExportCsv_LetterSoundLearningEvents() {
         log.info("testExportCsv_LetterSoundLearningEvents");
         

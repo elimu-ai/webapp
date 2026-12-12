@@ -30,7 +30,7 @@
         <script>
             $(function() {
                 $('#exportStudentsToCsvButton').click(function() {
-                    console.info('#exportLetterSoundAssessmentEventsToCsvButton click');
+                    console.info('#exportStudentsToCsvButton click');
                     Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
                 });
             });

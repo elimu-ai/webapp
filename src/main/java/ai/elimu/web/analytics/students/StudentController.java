@@ -1,6 +1,5 @@
 package ai.elimu.web.analytics.students;
 
-import ai.elimu.dao.LetterSoundAssessmentEventDao;
 import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.NumberAssessmentEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
@@ -12,7 +11,6 @@ import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordLearningEventDao;
-import ai.elimu.entity.analytics.LetterSoundAssessmentEvent;
 import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.NumberAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
@@ -21,13 +19,9 @@ import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordAssessmentEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
-import ai.elimu.entity.content.StoryBook;
-import ai.elimu.entity.content.StoryBookChapter;
-import ai.elimu.entity.content.StoryBookParagraph;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
-import io.micrometer.common.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -38,8 +32,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -54,7 +46,6 @@ public class StudentController {
 
   private final StudentDao studentDao;
 
-  private final LetterSoundAssessmentEventDao letterSoundAssessmentEventDao;
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
   private final WordAssessmentEventDao wordAssessmentEventDao;
@@ -96,38 +87,6 @@ public class StudentController {
     }
     log.info("weekList: " + weekList);
     model.addAttribute("weekList", weekList);
-
-    // Prepare chart data - LetterSoundAssessmentEvents
-    List<LetterSoundAssessmentEvent> letterSoundAssessmentEvents = letterSoundAssessmentEventDao.readAll(student.getAndroidId());
-    model.addAttribute("letterSoundAssessmentEvents", letterSoundAssessmentEvents);
-    List<Integer> letterSoundAssessmentEventCountList = new ArrayList<>();
-    List<Integer> letterSoundAssessmentEventCorrectCountList = new ArrayList<>();
-    List<Integer> letterSoundAssessmentEventIncorrectCountList = new ArrayList<>();
-    if (!letterSoundAssessmentEvents.isEmpty()) {
-      Map<String, Integer> eventCountByWeekMap = new HashMap<>();
-      Map<String, Integer> eventCorrectCountByWeekMap = new HashMap<>();
-      Map<String, Integer> eventIncorrectCountByWeekMap = new HashMap<>();
-      for (LetterSoundAssessmentEvent event : letterSoundAssessmentEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        eventCountByWeekMap.put(eventWeek, eventCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        if (event.getMasteryScore() != null && event.getMasteryScore() >= 0.5) {
-          eventCorrectCountByWeekMap.put(eventWeek, eventCorrectCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        } else {
-          eventIncorrectCountByWeekMap.put(eventWeek, eventIncorrectCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-        }
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        letterSoundAssessmentEventCountList.add(eventCountByWeekMap.getOrDefault(weekAsString, 0));
-        letterSoundAssessmentEventCorrectCountList.add(eventCorrectCountByWeekMap.getOrDefault(weekAsString, 0));
-        letterSoundAssessmentEventIncorrectCountList.add(eventIncorrectCountByWeekMap.getOrDefault(weekAsString, 0));
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("letterSoundAssessmentEventCountList", letterSoundAssessmentEventCountList);
-    model.addAttribute("letterSoundAssessmentEventCorrectCountList", letterSoundAssessmentEventCorrectCountList);
-    model.addAttribute("letterSoundAssessmentEventIncorrectCountList", letterSoundAssessmentEventIncorrectCountList);
 
     // Prepare chart data - LetterSoundLearningEvents
     List<LetterSoundLearningEvent> letterSoundLearningEvents = letterSoundLearningEventDao.readAll(student.getAndroidId());
