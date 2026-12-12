@@ -103,14 +103,6 @@
        drop 
        foreign key FKtlgjcxa3jtailq62jrgq1hgl6;
 
-    alter table LetterSoundAssessmentEvent 
-       drop 
-       foreign key FKehf1rjbixnmdjol91didaj4b5;
-
-    alter table LetterSoundAssessmentEvent 
-       drop 
-       foreign key FKr3r908t2wb4g6qrft3uheack6;
-
     alter table LetterSoundContributionEvent 
        drop 
        foreign key FK5uk320agfa13pvh52v6n6ncbs;
@@ -393,8 +385,6 @@
 
     drop table if exists LetterSound_Sound;
 
-    drop table if exists LetterSoundAssessmentEvent;
-
     drop table if exists LetterSoundContributionEvent;
 
     drop table if exists LetterSoundLearningEvent;
@@ -673,24 +663,6 @@
         sounds_id bigint not null,
         sounds_ORDER integer not null,
         primary key (LetterSound_id, sounds_ORDER)
-    ) engine=InnoDB;
-
-    create table LetterSoundAssessmentEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint not null,
-        masteryScore float(23),
-        packageName varchar(255),
-        researchExperiment smallint not null,
-        timeSpentMs bigint,
-        timestamp datetime,
-        letterSoundId bigint,
-        letterSoundLetters varchar(255),
-        letterSoundSounds varchar(255),
-        application_id bigint,
-        letterSound_id bigint,
-        primary key (id)
     ) engine=InnoDB;
 
     create table LetterSoundContributionEvent (
@@ -1262,16 +1234,6 @@
     alter table LetterSound_Sound 
        add constraint FKtlgjcxa3jtailq62jrgq1hgl6 
        foreign key (LetterSound_id) 
-       references LetterSound (id);
-
-    alter table LetterSoundAssessmentEvent 
-       add constraint FKehf1rjbixnmdjol91didaj4b5 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table LetterSoundAssessmentEvent 
-       add constraint FKr3r908t2wb4g6qrft3uheack6 
-       foreign key (letterSound_id) 
        references LetterSound (id);
 
     alter table LetterSoundContributionEvent 

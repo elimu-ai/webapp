@@ -1,6 +1,5 @@
 package ai.elimu.web.analytics.research.experiments;
 
-import ai.elimu.dao.LetterSoundAssessmentEventDao;
 import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
@@ -9,23 +8,12 @@ import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordAssessmentEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
-import ai.elimu.entity.content.StoryBookParagraph;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.IntStream;
-
-import org.json.JSONObject;
-import org.json.JSONArray;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,7 +26,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Slf4j
 public class ExperimentController {
 
-  private final LetterSoundAssessmentEventDao letterSoundAssessmentEventDao;
   private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
   private final WordAssessmentEventDao wordAssessmentEventDao;
@@ -62,9 +49,6 @@ public class ExperimentController {
     model.addAttribute("researchExperiment", researchExperiment);
 
     
-    model.addAttribute("letterSoundAssessmentEvents_CONTROL", letterSoundAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("letterSoundAssessmentEvents_TREATMENT", letterSoundAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
-
     model.addAttribute("letterSoundLearningEvents_CONTROL", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("letterSoundLearningEvents_TREATMENT", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 

@@ -19,21 +19,6 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>🎼 Letter-sound assessment events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(letterSoundAssessmentEvents_CONTROL) * 100 / (fn:length(letterSoundAssessmentEvents_CONTROL) + fn:length(letterSoundAssessmentEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(letterSoundAssessmentEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(letterSoundAssessmentEvents_TREATMENT) * 100 / (fn:length(letterSoundAssessmentEvents_CONTROL) + fn:length(letterSoundAssessmentEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(letterSoundAssessmentEvents_TREATMENT)}
-                    </td>
-                </tr>
-                <tr>
                     <td>🎼 Letter-sound learning events</td>
                     <td>
                         <div class="progress">
