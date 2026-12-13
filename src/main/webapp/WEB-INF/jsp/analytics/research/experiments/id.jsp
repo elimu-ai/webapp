@@ -51,6 +51,38 @@
                 </tr>
 
                 <tr>
+                    <td>🧮 Numeracy assessment events</td>
+                    <td>
+                        <div class="progress">
+                            <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_CONTROL) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
+                        </div>
+                        ${fn:length(numeracyAssessmentEvents_CONTROL)}
+                    </td>
+                    <td>
+                        <span class="progress">
+                            <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_TREATMENT) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
+                        </span>
+                        ${fn:length(numeracyAssessmentEvents_TREATMENT)}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>🔢 Numeracy learning events</td>
+                    <td>
+                        <div class="progress">
+                            <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_CONTROL) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
+                        </div>
+                        ${fn:length(numeracyLearningEvents_CONTROL)}
+                    </td>
+                    <td>
+                        <span class="progress">
+                            <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_TREATMENT) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
+                        </span>
+                        ${fn:length(numeracyLearningEvents_TREATMENT)}
+                    </td>
+                </tr>
+
+                <tr>
                     <td>🔤 Word learning events</td>
                     <td>
                         <div class="progress">

@@ -2,8 +2,11 @@ package ai.elimu.dao.jpa;
 
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
+import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
+import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import jakarta.persistence.NoResultException;
 import java.util.Calendar;
+import java.util.List;
 import org.springframework.dao.DataAccessException;
 
 public class NumeracyAssessmentEventDaoJpa extends GenericDaoJpa<NumeracyAssessmentEvent> implements NumeracyAssessmentEventDao {
@@ -25,5 +28,18 @@ public class NumeracyAssessmentEventDaoJpa extends GenericDaoJpa<NumeracyAssessm
       logger.info("NumeracyAssessmentEvent (" + timestamp.getTime() + ", " + androidId + ", " + packageName + ") was not found");
       return null;
     }
+  }
+
+  @Override
+  public List<NumeracyAssessmentEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM NumeracyAssessmentEvent event " +
+        "WHERE event.researchExperiment = :researchExperiment " +
+        "AND event.experimentGroup = :experimentGroup " +
+        "ORDER BY event.timestamp", NumeracyAssessmentEvent.class)
+        .setParameter("researchExperiment", researchExperiment)
+        .setParameter("experimentGroup", experimentGroup)
+        .getResultList();
   }
 }
