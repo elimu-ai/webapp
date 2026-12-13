@@ -2,8 +2,11 @@ package ai.elimu.dao.jpa;
 
 import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
+import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
+import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import jakarta.persistence.NoResultException;
 import java.util.Calendar;
+import java.util.List;
 import org.springframework.dao.DataAccessException;
 
 public class NumeracyLearningEventDaoJpa extends GenericDaoJpa<NumeracyLearningEvent> implements NumeracyLearningEventDao {
@@ -25,5 +28,18 @@ public class NumeracyLearningEventDaoJpa extends GenericDaoJpa<NumeracyLearningE
       logger.info("NumeracyLearningEvent (" + timestamp.getTime() + ", " + androidId + ", " + packageName + ") was not found");
       return null;
     }
+  }
+
+  @Override
+  public List<NumeracyLearningEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM NumeracyLearningEvent event " +
+        "WHERE event.researchExperiment = :researchExperiment " +
+        "AND event.experimentGroup = :experimentGroup " +
+        "ORDER BY event.timestamp", NumeracyLearningEvent.class)
+        .setParameter("researchExperiment", researchExperiment)
+        .setParameter("experimentGroup", experimentGroup)
+        .getResultList();
   }
 }
