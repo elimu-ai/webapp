@@ -69,7 +69,6 @@
     <bean id="soundContributionEventDao" class="ai.elimu.dao.jpa.SoundContributionEventDaoJpa" />
     <bean id="storyBookDao" class="ai.elimu.dao.jpa.StoryBookDaoJpa" />
     <bean id="storyBookContributionEventDao" class="ai.elimu.dao.jpa.StoryBookContributionEventDaoJpa" />
-    <bean id="storyBookLearningEventDao" class="ai.elimu.dao.jpa.StoryBookLearningEventDaoJpa" />
     <bean id="storyBookPeerReviewEventDao" class="ai.elimu.dao.jpa.StoryBookPeerReviewEventDaoJpa" />
     <bean id="storyBookChapterDao" class="ai.elimu.dao.jpa.StoryBookChapterDaoJpa" />
     <bean id="storyBookParagraphDao" class="ai.elimu.dao.jpa.StoryBookParagraphDaoJpa" />
