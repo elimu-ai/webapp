@@ -1,6 +1,7 @@
 package ai.elimu.web.analytics.research.experiments;
 
 import ai.elimu.dao.LiteracyAssessmentEventDao;
+import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
@@ -23,6 +24,8 @@ public class ExperimentController {
 
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
 
+  private final LiteracyLearningEventDao literacyLearningEventDao;
+
   private final WordLearningEventDao wordLearningEventDao;
 
   
@@ -39,6 +42,9 @@ public class ExperimentController {
     
     model.addAttribute("literacyAssessmentEvents_CONTROL", literacyAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("literacyAssessmentEvents_TREATMENT", literacyAssessmentEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
+
+    model.addAttribute("literacyLearningEvents_CONTROL", literacyLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
+    model.addAttribute("literacyLearningEvents_TREATMENT", literacyLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     model.addAttribute("wordLearningEvents_CONTROL", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("wordLearningEvents_TREATMENT", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
