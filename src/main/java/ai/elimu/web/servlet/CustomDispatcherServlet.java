@@ -8,7 +8,6 @@ import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.NumberDao;
-import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.SoundDao;
 import ai.elimu.dao.StoryBookChapterDao;
 import ai.elimu.dao.StoryBookDao;
@@ -20,7 +19,6 @@ import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
-import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
@@ -412,7 +410,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         Calendar calendarNow = Calendar.getInstance();
         Calendar week = (Calendar) calendar6MonthsAgo.clone();
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
-        NumberLearningEventDao numberLearningEventDao = (NumberLearningEventDao) webApplicationContext.getBean("numberLearningEventDao");
         StoryBookLearningEventDao storyBookLearningEventDao = (StoryBookLearningEventDao) webApplicationContext.getBean("storyBookLearningEventDao");
         VideoLearningEventDao videoLearningEventDao = (VideoLearningEventDao) webApplicationContext.getBean("videoLearningEventDao");
         int weekCount = 1;
@@ -437,22 +434,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                         wordLearningEvent.setWordId(wordSAAM.getId());
                     }
                     wordLearningEventDao.create(wordLearningEvent);
-                }
-
-                int randomNumberOfNumberLearningEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfNumberLearningEvents; i++) {
-                    NumberLearningEvent numberLearningEvent = new NumberLearningEvent();
-                    numberLearningEvent.setTimestamp(week);
-                    numberLearningEvent.setAndroidId(student.getAndroidId());
-                    numberLearningEvent.setPackageName("ai.elimu.calculator");
-                    if (weekCount > 26/2) {
-                        numberLearningEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        numberLearningEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
-                    numberLearningEvent.setNumberValue(number3.getValue());
-                    numberLearningEvent.setNumberSymbol(number3.getSymbol());
-                    numberLearningEvent.setNumberId(number3.getId());
-                    numberLearningEventDao.create(numberLearningEvent);
                 }
 
                 int randomNumberOfStoryBookLearningEvents = (int) (Math.random() * 10);
