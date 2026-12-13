@@ -14,11 +14,6 @@ public class StudentPage {
         driver.findElement(By.id("studentPage"));
     }
 
-    public String getLetterSoundLearningEventsUrl() {
-        WebElement exportToCsvButton = driver.findElement(By.id("exportLetterSoundLearningEventsToCsvButton"));
-        return exportToCsvButton.getAttribute("href");
-    }
-    
     public String getWordLearningEventsUrl() {
         WebElement exportToCsvButton = driver.findElement(By.id("exportWordLearningEventsToCsvButton"));
         return exportToCsvButton.getAttribute("href");

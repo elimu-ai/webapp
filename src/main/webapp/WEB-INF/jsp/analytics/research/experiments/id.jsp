@@ -19,22 +19,6 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>🎼 Letter-sound learning events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(letterSoundLearningEvents_CONTROL) * 100 / (fn:length(letterSoundLearningEvents_CONTROL) + fn:length(letterSoundLearningEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(letterSoundLearningEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(letterSoundLearningEvents_TREATMENT) * 100 / (fn:length(letterSoundLearningEvents_CONTROL) + fn:length(letterSoundLearningEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(letterSoundLearningEvents_TREATMENT)}
-                    </td>
-                </tr>
-
-                <tr>
                     <td>🔤 Word learning events</td>
                     <td>
                         <div class="progress">

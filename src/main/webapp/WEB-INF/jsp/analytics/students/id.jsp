@@ -30,10 +30,10 @@
             <script>
                 var ctx = document.getElementById('chart');
                 var data = {
-                    labels: ['Letter-sounds', 'Words', 'Numbers', 'Storybooks', 'Videos'],
+                    labels: ['Words', 'Numbers', 'Storybooks', 'Videos'],
                     datasets: [
                         {
-                            data: [${fn:length(letterSoundLearningEvents)}, ${fn:length(wordLearningEvents)}, ${fn:length(numberLearningEvents)}, ${fn:length(storyBookLearningEvents)}, ${fn:length(videoLearningEvents)}],
+                            data: [${fn:length(wordLearningEvents)}, ${fn:length(numberLearningEvents)}, ${fn:length(storyBookLearningEvents)}, ${fn:length(videoLearningEvents)}],
                             label: 'Learning events',
                             backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                             tension: 0.5
@@ -115,79 +115,6 @@
                 </tbody>
             </table>
         </div>
-    </div>
-    <div style="clear: both;"></div>
-    
-    <h5 style="margin-top: 1em;">🎼 Letter-sounds</h5>
-    <div class="card-panel">
-        <a id="exportLetterSoundLearningEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
-           href="<spring:url value='/analytics/students/${student.id}/letter-sound-learning-events.csv' />">
-            Export to CSV<i class="material-icons right">vertical_align_bottom</i>
-        </a>
-        <script>
-            $(function() {
-                $('#exportLetterSoundLearningEventsToCsvButton').click(function() {
-                    console.info('#exportLetterSoundLearningEventsToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
-                });
-            });
-        </script>
-        <h5>Letter-sound learning events (${fn:length(letterSoundLearningEvents)})</h5>
-        <canvas id="letterSoundLearningEventChart"></canvas>
-        <script>
-            const letterSoundLearningEventLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const letterSoundLearningEventData = {
-                labels: letterSoundLearningEventLabels,
-                datasets: [{
-                    data: <c:out value="${letterSoundLearningEventCountList}" />,
-                    label: 'Letter-sound learning events',
-                    backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    tension: 0.5,
-                    fill: true
-                }]
-            };
-            const letterSoundLearningEventConfig = {
-                type: 'line',
-                data: letterSoundLearningEventData,
-                options: {}
-            };
-            var letterSoundLearningEventCtx = document.getElementById('letterSoundLearningEventChart');
-            new Chart(letterSoundLearningEventCtx, letterSoundLearningEventConfig);
-        </script>
-        <table class="bordered highlight">
-            <thead>
-                <th>timestamp</th>
-                <th>package_name</th>
-                <th>letter_sound_letters</th>
-                <th>letter_sound_sounds</th>
-                <th>ℹ️</th>
-            </thead>
-            <tbody>
-                <c:forEach var="i" begin="0" end="4">
-                    <c:set var="letterSoundLearningEvent" value="${letterSoundLearningEvents[fn:length(letterSoundLearningEvents) - 1 - i]}" />
-                    <tr>
-                        <td>
-                            <fmt:formatDate value="${letterSoundLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
-                        </td>
-                        <td>
-                            <code>${letterSoundLearningEvent.packageName}</code>
-                        </td>
-                        <td>
-                            ${letterSoundLearningEvent.letterSoundLetters}
-                        </td>
-                        <td>
-                            ${letterSoundLearningEvent.letterSoundSounds}
-                        </td>
-                        <td>
-                            <code>${letterSoundLearningEvent.additionalData}</code>
-                        </td>
-                    </tr>
-                </c:forEach>
-            </tbody>
-        </table>
     </div>
     <div style="clear: both;"></div>
     

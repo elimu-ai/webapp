@@ -1,6 +1,5 @@
 package ai.elimu.web.analytics.research.experiments;
 
-import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
@@ -25,8 +24,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Slf4j
 public class ExperimentController {
 
-  private final LetterSoundLearningEventDao letterSoundLearningEventDao;
-
   private final WordLearningEventDao wordLearningEventDao;
 
   private final NumberLearningEventDao numberLearningEventDao;
@@ -46,10 +43,6 @@ public class ExperimentController {
     model.addAttribute("researchExperiment", researchExperiment);
 
     
-    model.addAttribute("letterSoundLearningEvents_CONTROL", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("letterSoundLearningEvents_TREATMENT", letterSoundLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
-
-
     model.addAttribute("wordLearningEvents_CONTROL", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("wordLearningEvents_TREATMENT", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 

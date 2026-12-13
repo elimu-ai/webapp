@@ -1,6 +1,5 @@
 package ai.elimu.web.analytics.students;
 
-import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookChapterDao;
 import ai.elimu.dao.StoryBookDao;
@@ -9,7 +8,6 @@ import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordLearningEventDao;
-import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
@@ -41,8 +39,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class StudentController {
 
   private final StudentDao studentDao;
-
-  private final LetterSoundLearningEventDao letterSoundLearningEventDao;
 
   private final WordLearningEventDao wordLearningEventDao;
 
@@ -82,26 +78,6 @@ public class StudentController {
     log.info("weekList: " + weekList);
     model.addAttribute("weekList", weekList);
 
-    // Prepare chart data - LetterSoundLearningEvents
-    List<LetterSoundLearningEvent> letterSoundLearningEvents = letterSoundLearningEventDao.readAll(student.getAndroidId());
-    model.addAttribute("letterSoundLearningEvents", letterSoundLearningEvents);
-    List<Integer> letterSoundLearningEventCountList = new ArrayList<>();
-    if (!letterSoundLearningEvents.isEmpty()) {
-      Map<String, Integer> eventCountByWeekMap = new HashMap<>();
-      for (LetterSoundLearningEvent event : letterSoundLearningEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        eventCountByWeekMap.put(eventWeek, eventCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        letterSoundLearningEventCountList.add(eventCountByWeekMap.getOrDefault(weekAsString, 0));
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("letterSoundLearningEventCountList", letterSoundLearningEventCountList);
-
-    
     // Prepare chart data - WordLearningEvents
     List<WordLearningEvent> wordLearningEvents = wordLearningEventDao.readAll(student.getAndroidId());
     model.addAttribute("wordLearningEvents", wordLearningEvents);

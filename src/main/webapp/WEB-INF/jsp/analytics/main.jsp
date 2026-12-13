@@ -54,11 +54,6 @@
                 </tr>
 
                 <tr>
-                    <td>🎼 Letter-sound learning events</td>
-                    <td>${letterSoundLearningEventCount}</td>
-                </tr>
-
-                <tr>
                     <td>🔤 Word learning events</td>
                     <td>${wordLearningEventCount}</td>
                 </tr>
