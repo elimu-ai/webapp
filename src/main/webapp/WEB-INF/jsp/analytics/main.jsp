@@ -59,10 +59,6 @@
                 </tr>
 
 
-                <tr>
-                    <td>🎬 Video learning events</td>
-                    <td>${videoLearningEventCount}</td>
-                </tr>
             </tbody>
         </table>
     </div>

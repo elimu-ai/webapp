@@ -97,22 +97,6 @@
                         ${fn:length(wordLearningEvents_TREATMENT)}
                     </td>
                 </tr>
-
-                <tr>
-                    <td>🎬 Video learning events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(videoLearningEvents_CONTROL) * 100 / (fn:length(videoLearningEvents_CONTROL) + fn:length(videoLearningEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(videoLearningEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(videoLearningEvents_TREATMENT) * 100 / (fn:length(videoLearningEvents_CONTROL) + fn:length(videoLearningEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(videoLearningEvents_TREATMENT)}
-                    </td>
-                </tr>
             </tbody>
         </table>
     </div>
