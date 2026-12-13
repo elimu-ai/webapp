@@ -4,7 +4,6 @@ import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
-import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordLearningEventDao;
@@ -32,9 +31,6 @@ public class MainAnalyticsController {
 
   private final WordLearningEventDao wordLearningEventDao;
 
-
-  private final StoryBookLearningEventDao storyBookLearningEventDao;
-
   private final VideoLearningEventDao videoLearningEventDao;
 
   @GetMapping
@@ -51,9 +47,6 @@ public class MainAnalyticsController {
     model.addAttribute("numeracyLearningEventCount", numeracyLearningEventDao.readCount());
 
     model.addAttribute("wordLearningEventCount", wordLearningEventDao.readCount());
-
-    
-    model.addAttribute("storyBookLearningEventCount", storyBookLearningEventDao.readCount());
 
     model.addAttribute("videoLearningEventCount", videoLearningEventDao.readCount());
 

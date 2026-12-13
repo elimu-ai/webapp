@@ -58,10 +58,6 @@
                     <td>${wordLearningEventCount}</td>
                 </tr>
 
-                <tr>
-                    <td>📚 Storybook learning events</td>
-                    <td>${storyBookLearningEventCount}</td>
-                </tr>
 
                 <tr>
                     <td>🎬 Video learning events</td>
