@@ -111,14 +111,6 @@
        drop 
        foreign key FKqmngc8gfw52jjv9gf9dey1urk;
 
-    alter table LetterSoundLearningEvent 
-       drop 
-       foreign key FKdm16bp5gb29hsge3thngm1pli;
-
-    alter table LetterSoundLearningEvent 
-       drop 
-       foreign key FKa7y3jjd44ki8l0ia94siviyn7;
-
     alter table LetterSoundPeerReviewEvent 
        drop 
        foreign key FK3wapf4y5anhgnjbqna2qjyie4;
@@ -370,8 +362,6 @@
     drop table if exists LetterSound_Sound;
 
     drop table if exists LetterSoundContributionEvent;
-
-    drop table if exists LetterSoundLearningEvent;
 
     drop table if exists LetterSoundPeerReviewEvent;
 
@@ -651,22 +641,6 @@
         revisionNumber integer,
         timestamp datetime,
         contributor_id bigint,
-        letterSound_id bigint,
-        primary key (id)
-    ) engine=InnoDB;
-
-    create table LetterSoundLearningEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint,
-        packageName varchar(255),
-        researchExperiment smallint,
-        timestamp datetime,
-        letterSoundId bigint,
-        letterSoundLetters varchar(255),
-        letterSoundSounds varchar(255),
-        application_id bigint,
         letterSound_id bigint,
         primary key (id)
     ) engine=InnoDB;
@@ -1188,16 +1162,6 @@
 
     alter table LetterSoundContributionEvent 
        add constraint FKqmngc8gfw52jjv9gf9dey1urk 
-       foreign key (letterSound_id) 
-       references LetterSound (id);
-
-    alter table LetterSoundLearningEvent 
-       add constraint FKdm16bp5gb29hsge3thngm1pli 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table LetterSoundLearningEvent 
-       add constraint FKa7y3jjd44ki8l0ia94siviyn7 
        foreign key (letterSound_id) 
        references LetterSound (id);
 

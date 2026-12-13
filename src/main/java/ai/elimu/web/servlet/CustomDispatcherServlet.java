@@ -6,7 +6,6 @@ import ai.elimu.dao.EmojiDao;
 import ai.elimu.dao.ImageDao;
 import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.LetterSoundDao;
-import ai.elimu.dao.LetterSoundLearningEventDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.NumberDao;
 import ai.elimu.dao.NumberLearningEventDao;
@@ -20,7 +19,6 @@ import ai.elimu.dao.VideoDao;
 import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
-import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
@@ -413,7 +411,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         calendar6MonthsAgo.add(Calendar.MONTH, -6);
         Calendar calendarNow = Calendar.getInstance();
         Calendar week = (Calendar) calendar6MonthsAgo.clone();
-        LetterSoundLearningEventDao letterSoundLearningEventDao = (LetterSoundLearningEventDao) webApplicationContext.getBean("letterSoundLearningEventDao");
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
         NumberLearningEventDao numberLearningEventDao = (NumberLearningEventDao) webApplicationContext.getBean("numberLearningEventDao");
         StoryBookLearningEventDao storyBookLearningEventDao = (StoryBookLearningEventDao) webApplicationContext.getBean("storyBookLearningEventDao");
@@ -422,24 +419,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         while (!week.after(calendarNow)) {
             List<Student> students = studentDao.readAll();
             for (Student student : students) {
-                int randomNumberOfLetterSoundLearningEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfLetterSoundLearningEvents; i++) {
-                    LetterSoundLearningEvent letterSoundLearningEvent = new LetterSoundLearningEvent();
-                    Calendar randomWeekday = (Calendar) week.clone();
-                    randomWeekday.add(Calendar.HOUR_OF_DAY, -(int) (Math.random() * 24 * 7));
-                    letterSoundLearningEvent.setTimestamp(randomWeekday);
-                    letterSoundLearningEvent.setAndroidId(student.getAndroidId());
-                    letterSoundLearningEvent.setPackageName("ai.elimu.herufi");
-                    if (weekCount > 26/2) {
-                        letterSoundLearningEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        letterSoundLearningEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
-                    letterSoundLearningEvent.setLetterSoundLetters(letterSoundM.getLetters().stream().map(Letter::getText).toList());
-                    letterSoundLearningEvent.setLetterSoundSounds(letterSoundM.getSounds().stream().map(Sound::getValueIpa).toList());
-                    letterSoundLearningEvent.setLetterSoundId(letterSoundM.getId());
-                    letterSoundLearningEventDao.create(letterSoundLearningEvent);
-                }
-
                 int randomNumberOfWordLearningEvents = (int) (Math.random() * 10);
                 for (int i = 0; i < randomNumberOfWordLearningEvents; i++) {
                     WordLearningEvent wordLearningEvent = new WordLearningEvent();
