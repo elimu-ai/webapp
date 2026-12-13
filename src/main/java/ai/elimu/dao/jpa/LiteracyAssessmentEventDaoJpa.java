@@ -2,6 +2,8 @@ package ai.elimu.dao.jpa;
 
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
+import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import jakarta.persistence.NoResultException;
 import java.util.Calendar;
@@ -39,6 +41,19 @@ public class LiteracyAssessmentEventDaoJpa extends GenericDaoJpa<LiteracyAssessm
         "ORDER BY event.timestamp", LiteracyAssessmentEvent.class)
         .setParameter("androidId", androidId)
         .setParameter("literacySkill", literacySkill)
+        .getResultList();
+  }
+
+  @Override
+  public List<LiteracyAssessmentEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM LiteracyAssessmentEvent event " +
+        "WHERE event.researchExperiment = :researchExperiment " +
+        "AND event.experimentGroup = :experimentGroup " +
+        "ORDER BY event.timestamp", LiteracyAssessmentEvent.class)
+        .setParameter("researchExperiment", researchExperiment)
+        .setParameter("experimentGroup", experimentGroup)
         .getResultList();
   }
 }

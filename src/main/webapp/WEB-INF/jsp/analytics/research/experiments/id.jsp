@@ -19,6 +19,22 @@
             </thead>
             <tbody>
                 <tr>
+                    <td>📝 Literacy assessment events</td>
+                    <td>
+                        <div class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_CONTROL) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
+                        </div>
+                        ${fn:length(literacyAssessmentEvents_CONTROL)}
+                    </td>
+                    <td>
+                        <span class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_TREATMENT) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
+                        </span>
+                        ${fn:length(literacyAssessmentEvents_TREATMENT)}
+                    </td>
+                </tr>
+
+                <tr>
                     <td>🔤 Word learning events</td>
                     <td>
                         <div class="progress">
