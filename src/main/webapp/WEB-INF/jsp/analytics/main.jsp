@@ -59,11 +59,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔢 Number learning events</td>
-                    <td>${numberLearningEventCount}</td>
-                </tr>
-
-                <tr>
                     <td>📚 Storybook learning events</td>
                     <td>${storyBookLearningEventCount}</td>
                 </tr>
