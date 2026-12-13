@@ -7,8 +7,8 @@
     <div class="card-panel">
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script>
-            Chart.defaults.scales.linear.min = 0.0;
-            Chart.defaults.scales.linear.max = 1.0;
+            Chart.defaults.scales.linear.min = -0.1;
+            Chart.defaults.scales.linear.max = 1.1;
         </script>
         <canvas id="chart"></canvas>
         <script>
