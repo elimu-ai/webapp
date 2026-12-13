@@ -44,6 +44,9 @@ jobs:
       - name: Trigger JitPack build
         run: |
           TAG=$(git describe --tags --abbrev=0)
+          echo "TAG=$TAG"
+          echo "Wait 30 seconds..."
+          sleep 30
           ARTIFACT_URL="https://jitpack.io/ai/elimu/webapp/${TAG}/webapp-${TAG}.pom"
           echo "Triggering JitPack build: $ARTIFACT_URL"
           curl --fail --location --retry 10 --retry-delay 30 --retry-all-errors \
