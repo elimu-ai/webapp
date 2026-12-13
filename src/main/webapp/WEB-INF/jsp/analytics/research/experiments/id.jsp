@@ -19,6 +19,38 @@
             </thead>
             <tbody>
                 <tr>
+                    <td>📝 Literacy assessment events</td>
+                    <td>
+                        <div class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_CONTROL) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
+                        </div>
+                        ${fn:length(literacyAssessmentEvents_CONTROL)}
+                    </td>
+                    <td>
+                        <span class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_TREATMENT) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
+                        </span>
+                        ${fn:length(literacyAssessmentEvents_TREATMENT)}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>📖 Literacy learning events</td>
+                    <td>
+                        <div class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyLearningEvents_CONTROL) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
+                        </div>
+                        ${fn:length(literacyLearningEvents_CONTROL)}
+                    </td>
+                    <td>
+                        <span class="progress">
+                            <div class="determinate" style="width: ${fn:length(literacyLearningEvents_TREATMENT) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
+                        </span>
+                        ${fn:length(literacyLearningEvents_TREATMENT)}
+                    </td>
+                </tr>
+
+                <tr>
                     <td>🔤 Word learning events</td>
                     <td>
                         <div class="progress">

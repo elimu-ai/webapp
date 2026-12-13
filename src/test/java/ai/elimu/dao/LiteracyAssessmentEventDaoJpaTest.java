@@ -69,4 +69,22 @@ public class LiteracyAssessmentEventDaoJpaTest {
     events = literacyAssessmentEventDao.readAll(androidId, LiteracySkill.LETTER_IDENTIFICATION);
     assertEquals(0, events.size());
   }
+
+  @Test
+  public void testReadAllByResearchExperiment() {
+    LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+    event.setTimestamp(Calendar.getInstance());
+    event.setAndroidId("e387e38700000003");
+    event.setPackageName("ai.elimu.soundcards");
+    event.setResearchExperiment(ResearchExperiment.values()[ResearchExperiment.values().length - 1]);
+    event.setExperimentGroup(ExperimentGroup.TREATMENT);
+    event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
+    literacyAssessmentEventDao.create(event);
+
+    List<LiteracyAssessmentEvent> events = literacyAssessmentEventDao.readAll(event.getResearchExperiment(), ExperimentGroup.TREATMENT);
+    assertEquals(1, events.size());
+
+    events = literacyAssessmentEventDao.readAll(event.getResearchExperiment(), ExperimentGroup.CONTROL);
+    assertEquals(0, events.size());
+  }
 }
