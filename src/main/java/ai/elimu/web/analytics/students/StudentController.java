@@ -1,9 +1,7 @@
 package ai.elimu.web.analytics.students;
 
 import ai.elimu.dao.StudentDao;
-import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordLearningEventDao;
-import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
@@ -35,8 +33,6 @@ public class StudentController {
 
   private final WordLearningEventDao wordLearningEventDao;
 
-
-  private final VideoLearningEventDao videoLearningEventDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -83,26 +79,6 @@ public class StudentController {
       }
     }
     model.addAttribute("wordEventCountList", wordEventCountList);
-
-
-    // Prepare chart data - VideoLearningEvents
-    List<VideoLearningEvent> videoLearningEvents = videoLearningEventDao.readAll(student.getAndroidId());
-    model.addAttribute("videoLearningEvents", videoLearningEvents);
-    List<Integer> videoEventCountList = new ArrayList<>();
-    if (!videoLearningEvents.isEmpty()) {
-      Map<String, Integer> eventCountByWeekMap = new HashMap<>();
-      for (VideoLearningEvent event : videoLearningEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        eventCountByWeekMap.put(eventWeek, eventCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        videoEventCountList.add(eventCountByWeekMap.getOrDefault(weekAsString, 0));
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("videoEventCountList", videoEventCountList);
 
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));

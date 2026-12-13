@@ -18,9 +18,4 @@ public class StudentPage {
         WebElement exportToCsvButton = driver.findElement(By.id("exportWordLearningEventsToCsvButton"));
         return exportToCsvButton.getAttribute("href");
     }
-
-    public String getVideoLearningEventsUrl() {
-        WebElement exportToCsvButton = driver.findElement(By.id("exportVideoLearningEventsToCsvButton"));
-        return exportToCsvButton.getAttribute("href");
-    }
 }

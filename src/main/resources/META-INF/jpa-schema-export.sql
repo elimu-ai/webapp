@@ -255,14 +255,6 @@
        drop 
        foreign key FKe87qab0yt7p1gp8yb37v4t82e;
 
-    alter table VideoLearningEvent 
-       drop 
-       foreign key FKoqqhe1r2epyv55g6jo79t251h;
-
-    alter table VideoLearningEvent 
-       drop 
-       foreign key FK38rllate5mtlhi6fdiudffm4c;
-
     alter table Word 
        drop 
        foreign key FKd1ussioi3bpu2tmxm0cim5s5a;
@@ -398,8 +390,6 @@
     drop table if exists Video_Word;
 
     drop table if exists VideoContributionEvent;
-
-    drop table if exists VideoLearningEvent;
 
     drop table if exists Word;
 
@@ -889,21 +879,6 @@
         primary key (id)
     ) engine=InnoDB;
 
-    create table VideoLearningEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint,
-        packageName varchar(255),
-        researchExperiment smallint,
-        timestamp datetime,
-        videoId bigint,
-        videoTitle varchar(255),
-        application_id bigint,
-        video_id bigint,
-        primary key (id)
-    ) engine=InnoDB;
-
     create table Word (
        id bigint not null auto_increment,
         contentStatus varchar(255),
@@ -1291,16 +1266,6 @@
 
     alter table VideoContributionEvent 
        add constraint FKe87qab0yt7p1gp8yb37v4t82e 
-       foreign key (video_id) 
-       references Video (id);
-
-    alter table VideoLearningEvent 
-       add constraint FKoqqhe1r2epyv55g6jo79t251h 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table VideoLearningEvent 
-       add constraint FK38rllate5mtlhi6fdiudffm4c 
        foreign key (video_id) 
        references Video (id);
 

@@ -14,11 +14,9 @@ import ai.elimu.dao.StoryBookDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoDao;
-import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
-import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.application.Application;
@@ -408,7 +406,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         Calendar calendarNow = Calendar.getInstance();
         Calendar week = (Calendar) calendar6MonthsAgo.clone();
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
-        VideoLearningEventDao videoLearningEventDao = (VideoLearningEventDao) webApplicationContext.getBean("videoLearningEventDao");
         int weekCount = 1;
         while (!week.after(calendarNow)) {
             List<Student> students = studentDao.readAll();
@@ -431,21 +428,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                         wordLearningEvent.setWordId(wordSAAM.getId());
                     }
                     wordLearningEventDao.create(wordLearningEvent);
-                }
-
-                int randomNumberOfVideoLearningEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfVideoLearningEvents; i++) {
-                    VideoLearningEvent videoLearningEvent = new VideoLearningEvent();
-                    videoLearningEvent.setTimestamp(week);
-                    videoLearningEvent.setAndroidId(student.getAndroidId());
-                    videoLearningEvent.setPackageName("ai.elimu.filamu");
-                    if (weekCount > 26/2) {
-                        videoLearningEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        videoLearningEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
-                    videoLearningEvent.setVideoTitle(video.getTitle());
-                    videoLearningEvent.setVideoId(video.getId());
-                    videoLearningEventDao.create(videoLearningEvent);
                 }
             }
             week.add(Calendar.WEEK_OF_YEAR, 1);

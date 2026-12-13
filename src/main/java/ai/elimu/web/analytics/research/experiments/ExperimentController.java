@@ -4,7 +4,6 @@ import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
-import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
@@ -35,7 +34,6 @@ public class ExperimentController {
   private final WordLearningEventDao wordLearningEventDao;
 
   
-  private final VideoLearningEventDao videoLearningEventDao;
 
   @GetMapping
   public String handleRequest(@PathVariable ResearchExperiment researchExperiment, Model model) {
@@ -64,8 +62,6 @@ public class ExperimentController {
     
 
 
-    model.addAttribute("videoLearningEvents_CONTROL", videoLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("videoLearningEvents_TREATMENT", videoLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     return "analytics/research/experiments/id";
   }

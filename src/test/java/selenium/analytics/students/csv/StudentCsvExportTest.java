@@ -81,22 +81,4 @@ public class StudentCsvExportTest {
         log.info("getResponse.isSuccess(): " + getResponse.isSuccess());
         assertTrue(getResponse.isSuccess());
     }
-
-    @Test
-    public void testExportCsv_VideoLearningEvents() {
-        log.info("testExportCsv_VideoLearningEvents");
-        
-        StudentListPage studentListPage = new StudentListPage(driver);
-        studentListPage.pressRandomStudent();
-        log.info("driver.getCurrentUrl(): " + driver.getCurrentUrl());
-
-        StudentPage studentPage = new StudentPage(driver);
-        
-        String fileUrl = studentPage.getVideoLearningEventsUrl();
-        log.info("fileUrl: " + fileUrl);
-        HttpResponse<String> getResponse = Unirest.get(fileUrl).asString();
-        log.info("getResponse.getStatus(): " + getResponse.getStatus());
-        log.info("getResponse.isSuccess(): " + getResponse.isSuccess());
-        assertTrue(getResponse.isSuccess());
-    }
 }

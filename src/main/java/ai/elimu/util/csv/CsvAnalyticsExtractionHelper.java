@@ -4,7 +4,6 @@ import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
-import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
@@ -116,77 +115,6 @@ public class CsvAnalyticsExtractionHelper {
         return wordLearningEvents;
     }
     
-    public static List<VideoLearningEvent> extractVideoLearningEvents(File csvFile) {
-        log.info("extractVideoLearningEvents");
-
-        Integer versionCode = AnalyticsHelper.extractVersionCodeFromCsvFilename(csvFile.getName());
-        log.info("versionCode: " + versionCode);
-
-        List<VideoLearningEvent> videoLearningEvents = new ArrayList<>();
-
-        // Iterate each row in the CSV file
-        Path csvFilePath = Paths.get(csvFile.toURI());
-        log.info("csvFilePath: " + csvFilePath);
-        try {
-            Reader reader = Files.newBufferedReader(csvFilePath);
-            CSVFormat csvFormat = CSVFormat.DEFAULT.withFirstRecordAsHeader();
-            log.info("header: " + Arrays.toString(csvFormat.getHeader()));
-            CSVParser csvParser = new CSVParser(reader, csvFormat);
-            for (CSVRecord csvRecord : csvParser) {
-                log.info("csvRecord: " + csvRecord);
-                
-                // Convert from CSV to Java
-
-                VideoLearningEvent videoLearningEvent = new VideoLearningEvent();
-                
-                long timestampInMillis = Long.valueOf(csvRecord.get("timestamp").substring(0, 10)) * 1_000;
-                Calendar timestamp = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-                timestamp.setTimeInMillis(timestampInMillis);
-                videoLearningEvent.setTimestamp(timestamp);
-                
-                String androidId = AnalyticsHelper.extractAndroidIdFromCsvFilename(csvFile.getName());
-                videoLearningEvent.setAndroidId(androidId);
-                
-                String packageName = csvRecord.get("package_name");
-                videoLearningEvent.setPackageName(packageName);
-
-                String additionalData = csvRecord.get("additional_data");
-                if (StringUtils.isNotBlank(additionalData)) {
-                    videoLearningEvent.setAdditionalData(additionalData);
-                }
-
-                if (versionCode >= 3005009) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.5.9
-                    
-                    if (StringUtils.isNotBlank(csvRecord.get("research_experiment"))) {
-                        int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
-                        ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
-                        videoLearningEvent.setResearchExperiment(researchExperiment);
-                    }
-
-                    if (StringUtils.isNotBlank(csvRecord.get("experiment_group"))) {
-                        int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
-                        ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
-                        videoLearningEvent.setExperimentGroup(experimentGroup);
-                    }
-                }
-
-                String videoTitle = csvRecord.get("video_title");
-                videoLearningEvent.setVideoTitle(videoTitle);
-
-                Long videoId = Long.valueOf(csvRecord.get("video_id"));
-                videoLearningEvent.setVideoId(videoId);
-
-                videoLearningEvents.add(videoLearningEvent);
-            }
-            csvParser.close();
-        } catch (IOException ex) {
-            log.error(ex.getMessage());
-        }
-
-        return videoLearningEvents;
-    }
-
     public static List<LiteracyLearningEvent> extractLiteracyLearningEvents(File csvFile) {
         log.info("extractLiteracyLearningEvents");
 
