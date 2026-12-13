@@ -275,14 +275,6 @@
        drop 
        foreign key FKkwqjkxvg3rvmp1kys6fr8blwq;
 
-    alter table WordLearningEvent 
-       drop 
-       foreign key FKb5jjaetgs99whlxywbi0palby;
-
-    alter table WordLearningEvent 
-       drop 
-       foreign key FK221ytgbt7u8eajdics6a5sloe;
-
     alter table WordPeerReviewEvent 
        drop 
        foreign key FKp3i671x4kb823ayc73381gk33;
@@ -396,8 +388,6 @@
     drop table if exists Word_LetterSound;
 
     drop table if exists WordContributionEvent;
-
-    drop table if exists WordLearningEvent;
 
     drop table if exists WordPeerReviewEvent;
 
@@ -909,21 +899,6 @@
         primary key (id)
     ) engine=InnoDB;
 
-    create table WordLearningEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint,
-        packageName varchar(255),
-        researchExperiment smallint,
-        timestamp datetime,
-        wordId bigint,
-        wordText varchar(255),
-        application_id bigint,
-        word_id bigint,
-        primary key (id)
-    ) engine=InnoDB;
-
     create table WordPeerReviewEvent (
        id bigint not null auto_increment,
         approved bit,
@@ -1291,16 +1266,6 @@
 
     alter table WordContributionEvent 
        add constraint FKkwqjkxvg3rvmp1kys6fr8blwq 
-       foreign key (word_id) 
-       references Word (id);
-
-    alter table WordLearningEvent 
-       add constraint FKb5jjaetgs99whlxywbi0palby 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table WordLearningEvent 
-       add constraint FK221ytgbt7u8eajdics6a5sloe 
        foreign key (word_id) 
        references Word (id);
 
