@@ -30,10 +30,10 @@
             <script>
                 var ctx = document.getElementById('chart');
                 var data = {
-                    labels: ['Words', 'Storybooks', 'Videos'],
+                    labels: ['Words', 'Videos'],
                     datasets: [
                         {
-                            data: [${fn:length(wordLearningEvents)}, ${fn:length(storyBookLearningEvents)}, ${fn:length(videoLearningEvents)}],
+                            data: [${fn:length(wordLearningEvents)}, ${fn:length(videoLearningEvents)}],
                             label: 'Learning events',
                             backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                             tension: 0.5
@@ -120,58 +120,6 @@
     
     <h5 style="margin-top: 1em;">🔤 Words</h5>
     <div class="card-panel">
-        <h5>Reading speed (correct words per minute)</h5>
-        <canvas id="readingSpeedChart"></canvas>
-        <script>
-            const readingSpeedLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const readingSpeedData = {
-                labels: readingSpeedLabels,
-                datasets: [{
-                    data: <c:out value="${readingSpeedAvgList_vitabu}" />,
-                    label: 'cwpm (vitabu)',
-                    backgroundColor: 'rgba(77,182,172, 0.8)', // #4db6ac teal lighten-2
-                    borderColor: 'rgba(77,182,172, 0.8)', // #4db6ac teal lighten-2
-                    borderWidth: 4,
-                    tension: 0.5
-                },{
-                    data: Array(readingSpeedLabels.length).fill(5.0),
-                    label: 'LEVEL1',
-                    backgroundColor: 'rgba(149,117,205, 0.1)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.1)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(readingSpeedLabels.length).fill(10.0),
-                    label: 'LEVEL2',
-                    backgroundColor: 'rgba(149,117,205, 0.2)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.2)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(readingSpeedLabels.length).fill(20.0),
-                    label: 'LEVEL3',
-                    backgroundColor: 'rgba(149,117,205, 0.3)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.3)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                },{
-                    data: Array(readingSpeedLabels.length).fill(50.0),
-                    label: 'LEVEL4',
-                    backgroundColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
-                    tension: 0.5
-                }]
-            };
-            const readingSpeedConfig = {
-                type: 'line',
-                data: readingSpeedData,
-                options: {}
-            };
-            var readingSpeedCtx = document.getElementById('readingSpeedChart');
-            new Chart(readingSpeedCtx, readingSpeedConfig);
-        </script>
-
-        <div class="divider" style="margin: 2em 0;"></div>
-
         <a id="exportWordLearningEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
            href="<spring:url value='/analytics/students/${student.id}/word-learning-events.csv' />">
             Export to CSV<i class="material-icons right">vertical_align_bottom</i>
@@ -238,81 +186,6 @@
                         </td>
                         <td>
                             <code>${wordLearningEvent.additionalData}</code>
-                        </td>
-                    </tr>
-                </c:forEach>
-            </tbody>
-        </table>
-    </div>
-    <div style="clear: both;"></div>
-
-    <h5 style="margin-top: 1em;">📚 Storybooks</h5>
-    <div class="card-panel">
-        <a id="exportStoryBookLearningEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
-           href="<spring:url value='/analytics/students/${student.id}/storybook-learning-events.csv' />">
-            Export to CSV<i class="material-icons right">vertical_align_bottom</i>
-        </a>
-        <script>
-            $(function() {
-                $('#exportStoryBookLearningEventsToCsvButton').click(function() {
-                    console.info('#exportStoryBookLearningEventsToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
-                });
-            });
-        </script>
-
-        <h5>Storybook learning events (${fn:length(storyBookLearningEvents)})</h5>
-        <canvas id="storyBookChart"></canvas>
-        <script>
-            const storyBookLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const storyBookData = {
-                labels: storyBookLabels,
-                datasets: [{
-                    data: <c:out value="${storyBookEventCountList}" />,
-                    label: 'Storybook learning events',
-                    backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    tension: 0.5,
-                    fill: true
-                }]
-            };
-            const storyBookConfig = {
-                type: 'line',
-                data: storyBookData,
-                options: {}
-            };
-            var storyBookCtx = document.getElementById('storyBookChart');
-            new Chart(storyBookCtx, storyBookConfig);
-        </script>
-
-        <table class="bordered highlight">
-            <thead>
-                <th>timestamp</th>
-                <th>package_name</th>
-                <th>storybook_title</th>
-                <th>storybook_id</th>
-                <th>ℹ️</th>
-            </thead>
-            <tbody>
-                <c:forEach var="i" begin="0" end="4">
-                    <c:set var="storyBookLearningEvent" value="${storyBookLearningEvents[fn:length(storyBookLearningEvents) - 1 - i]}" />
-                    <tr>
-                        <td>
-                            <fmt:formatDate value="${storyBookLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
-                        </td>
-                        <td>
-                            <code>${storyBookLearningEvent.packageName}</code>
-                        </td>
-                        <td>
-                            "${storyBookLearningEvent.storyBookTitle}"
-                        </td>
-                        <td>
-                            ${storyBookLearningEvent.storyBookId}
-                        </td>
-                        <td>
-                            <code>${storyBookLearningEvent.additionalData}</code>
                         </td>
                     </tr>
                 </c:forEach>

@@ -11,7 +11,6 @@ import ai.elimu.dao.NumberDao;
 import ai.elimu.dao.SoundDao;
 import ai.elimu.dao.StoryBookChapterDao;
 import ai.elimu.dao.StoryBookDao;
-import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoDao;
@@ -19,7 +18,6 @@ import ai.elimu.dao.VideoLearningEventDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
-import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
@@ -410,7 +408,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         Calendar calendarNow = Calendar.getInstance();
         Calendar week = (Calendar) calendar6MonthsAgo.clone();
         WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
-        StoryBookLearningEventDao storyBookLearningEventDao = (StoryBookLearningEventDao) webApplicationContext.getBean("storyBookLearningEventDao");
         VideoLearningEventDao videoLearningEventDao = (VideoLearningEventDao) webApplicationContext.getBean("videoLearningEventDao");
         int weekCount = 1;
         while (!week.after(calendarNow)) {
@@ -434,29 +431,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                         wordLearningEvent.setWordId(wordSAAM.getId());
                     }
                     wordLearningEventDao.create(wordLearningEvent);
-                }
-
-                int randomNumberOfStoryBookLearningEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfStoryBookLearningEvents; i++) {
-                    StoryBookLearningEvent storyBookLearningEvent = new StoryBookLearningEvent();
-                    storyBookLearningEvent.setTimestamp(week);
-                    storyBookLearningEvent.setAndroidId(student.getAndroidId());
-                    storyBookLearningEvent.setPackageName("ai.elimu.vitabu");
-                    if (weekCount > 26/2) {
-                        storyBookLearningEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        storyBookLearningEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
-                    JSONObject additionalData = new JSONObject();
-                    if (storyBookLearningEvent.getExperimentGroup() == ExperimentGroup.CONTROL) {
-                        additionalData.put("seconds_spent_per_chapter", "[" + (int) (Math.pow(0.98, weekCount) * Math.random() * 30) + ", " + (int) (Math.pow(0.98, weekCount) * Math.random() * 60) + "]");
-                    } else {
-                        additionalData.put("seconds_spent_per_chapter", "[" + (int) (Math.pow(0.96, weekCount) * Math.random() * 30) + ", " + (int) (Math.pow(0.96, weekCount) * Math.random() * 60) + "]");
-                    }
-                    storyBookLearningEvent.setAdditionalData(additionalData.toString());
-                    storyBookLearningEvent.setStoryBookTitle(storyBook.getTitle());
-                    storyBookLearningEvent.setStoryBookId(storyBook.getId());
-                    storyBookLearningEvent.setStoryBook(storyBook);
-                    storyBookLearningEventDao.create(storyBookLearningEvent);
                 }
 
                 int randomNumberOfVideoLearningEvents = (int) (Math.random() * 10);

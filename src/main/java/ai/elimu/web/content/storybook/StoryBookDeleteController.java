@@ -3,10 +3,8 @@ package ai.elimu.web.content.storybook;
 import ai.elimu.dao.StoryBookChapterDao;
 import ai.elimu.dao.StoryBookContributionEventDao;
 import ai.elimu.dao.StoryBookDao;
-import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StoryBookPeerReviewEventDao;
-import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.content.StoryBook;
 import ai.elimu.entity.content.StoryBookChapter;
 import ai.elimu.entity.content.StoryBookParagraph;
@@ -37,8 +35,6 @@ public class StoryBookDeleteController {
     private final StoryBookParagraphDao storyBookParagraphDao;
     private final StoryBookContributionEventDao storyBookContributionEventDao;
     private final StoryBookPeerReviewEventDao storyBookPeerReviewEventDao;
-
-    private final StoryBookLearningEventDao storyBookLearningEventDao;
 
     private final StoryBooksJsonService storyBooksJsonService;
 
@@ -82,14 +78,6 @@ public class StoryBookDeleteController {
         log.info("storyBookChapters.size(): " + storyBookChapters.size());
         for (StoryBookChapter storyBookChapter : storyBookChapters) {
             storyBookChapterDao.delete(storyBookChapter);
-        }
-
-        // Remove from storybook learning events
-        List<StoryBookLearningEvent> storyBookLearningEvents = storyBookLearningEventDao.readAll(storyBook);
-        log.info("storyBookLearningEvents.size(): " + storyBookLearningEvents.size());
-        for (StoryBookLearningEvent storyBookLearningEvent : storyBookLearningEvents) {
-            storyBookLearningEvent.setStoryBook(null);
-            storyBookLearningEventDao.update(storyBookLearningEvent);
         }
 
         // Delete storybook

@@ -4,7 +4,6 @@ import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
-import ai.elimu.entity.analytics.StoryBookLearningEvent;
 import ai.elimu.entity.analytics.VideoLearningEvent;
 import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
@@ -116,95 +115,6 @@ public class CsvAnalyticsExtractionHelper {
 
         return wordLearningEvents;
     }
-    
-    public static List<StoryBookLearningEvent> extractStoryBookLearningEvents(File csvFile) {
-        log.info("extractStoryBookLearningEvents");
-
-        Integer versionCode = AnalyticsHelper.extractVersionCodeFromCsvFilename(csvFile.getName());
-        log.info("versionCode: " + versionCode);
-
-        List<StoryBookLearningEvent> storyBookLearningEvents = new ArrayList<>();
-
-        // Iterate each row in the CSV file
-        Path csvFilePath = Paths.get(csvFile.toURI());
-        log.info("csvFilePath: " + csvFilePath);
-        try {
-            Reader reader = Files.newBufferedReader(csvFilePath);
-            CSVFormat csvFormat = CSVFormat.DEFAULT.withFirstRecordAsHeader();
-            log.info("header: " + Arrays.toString(csvFormat.getHeader()));
-            CSVParser csvParser = new CSVParser(reader, csvFormat);
-            for (CSVRecord csvRecord : csvParser) {
-                log.info("csvRecord: " + csvRecord);
-                
-                // Convert from CSV to Java
-
-                StoryBookLearningEvent storyBookLearningEvent = new StoryBookLearningEvent();
-                
-                String timestampColumnName = null;
-                if (versionCode < 3004000) {
-                    timestampColumnName = "time";
-                } else {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.4.0
-                    timestampColumnName = "timestamp";
-                }
-                long timestampInMillis = Long.valueOf(csvRecord.get(timestampColumnName).substring(0, 10)) * 1_000;
-                Calendar timestamp = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-                timestamp.setTimeInMillis(timestampInMillis);
-                storyBookLearningEvent.setTimestamp(timestamp);
-                
-                String androidId = AnalyticsHelper.extractAndroidIdFromCsvFilename(csvFile.getName());
-                storyBookLearningEvent.setAndroidId(androidId);
-                
-                String packageName = csvRecord.get("package_name");
-                storyBookLearningEvent.setPackageName(packageName);
-
-                if (versionCode >= 3006000) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.6.0
-                    String additionalData = csvRecord.get("additional_data");
-                    if (StringUtils.isNotBlank(additionalData)) {
-                        storyBookLearningEvent.setAdditionalData(additionalData);
-                    }
-                }
-
-                if (versionCode >= 3005009) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.5.9
-                    
-                    if (StringUtils.isNotBlank(csvRecord.get("research_experiment"))) {
-                        int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
-                        ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
-                        storyBookLearningEvent.setResearchExperiment(researchExperiment);
-                    }
-
-                    if (StringUtils.isNotBlank(csvRecord.get("experiment_group"))) {
-                        int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
-                        ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
-                        storyBookLearningEvent.setExperimentGroup(experimentGroup);
-                    }
-                }
-
-                if (versionCode < 3003000) {
-                    storyBookLearningEvent.setStoryBookTitle("");
-                } else {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.3.0
-                    String storyBookTitle = csvRecord.get("storybook_title");
-                    storyBookLearningEvent.setStoryBookTitle(storyBookTitle);
-                }
-
-                if (StringUtils.isNotBlank(csvRecord.get("storybook_id"))) {
-                    Long storyBookId = Long.valueOf(csvRecord.get("storybook_id"));
-                    storyBookLearningEvent.setStoryBookId(storyBookId);
-                }
-
-                storyBookLearningEvents.add(storyBookLearningEvent);
-            }
-            csvParser.close();
-        } catch (IOException ex) {
-            log.error(ex.getMessage());
-        }
-
-        return storyBookLearningEvents;
-    }
-
     
     public static List<VideoLearningEvent> extractVideoLearningEvents(File csvFile) {
         log.info("extractVideoLearningEvents");

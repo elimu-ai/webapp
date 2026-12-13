@@ -191,14 +191,6 @@
        drop 
        foreign key FKpuk0ynailkg93eiaf62tn2phy;
 
-    alter table StoryBookLearningEvent 
-       drop 
-       foreign key FK8f7cr6xa4n3kgrmffy7crtcrn;
-
-    alter table StoryBookLearningEvent 
-       drop 
-       foreign key FKi731lr5iofppbd0lod4pjoufr;
-
     alter table StoryBookParagraph 
        drop 
        foreign key FKdna2npdcgkq74v2306anb4f6s;
@@ -384,8 +376,6 @@
     drop table if exists StoryBookChapter;
 
     drop table if exists StoryBookContributionEvent;
-
-    drop table if exists StoryBookLearningEvent;
 
     drop table if exists StoryBookParagraph;
 
@@ -811,21 +801,6 @@
         primary key (id)
     ) engine=InnoDB;
 
-    create table StoryBookLearningEvent (
-       id bigint not null auto_increment,
-        additionalData varchar(1024),
-        androidId varchar(255),
-        experimentGroup smallint,
-        packageName varchar(255),
-        researchExperiment smallint,
-        timestamp datetime,
-        storyBookId bigint,
-        storyBookTitle varchar(255),
-        application_id bigint,
-        storyBook_id bigint,
-        primary key (id)
-    ) engine=InnoDB;
-
     create table StoryBookParagraph (
        id bigint not null auto_increment,
         originalText varchar(1024),
@@ -1236,16 +1211,6 @@
 
     alter table StoryBookContributionEvent 
        add constraint FKpuk0ynailkg93eiaf62tn2phy 
-       foreign key (storyBook_id) 
-       references StoryBook (id);
-
-    alter table StoryBookLearningEvent 
-       add constraint FK8f7cr6xa4n3kgrmffy7crtcrn 
-       foreign key (application_id) 
-       references Application (id);
-
-    alter table StoryBookLearningEvent 
-       add constraint FKi731lr5iofppbd0lod4pjoufr 
        foreign key (storyBook_id) 
        references StoryBook (id);
 
