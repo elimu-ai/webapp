@@ -35,22 +35,6 @@
                 </tr>
 
                 <tr>
-                    <td>🔢 Number learning events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(numberLearningEvents_CONTROL) * 100 / (fn:length(numberLearningEvents_CONTROL) + fn:length(numberLearningEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(numberLearningEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(numberLearningEvents_TREATMENT) * 100 / (fn:length(numberLearningEvents_CONTROL) + fn:length(numberLearningEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(numberLearningEvents_TREATMENT)}
-                    </td>
-                </tr>
-
-                <tr>
                     <td>📚 Storybook learning events</td>
                     <td>
                         <div class="progress">

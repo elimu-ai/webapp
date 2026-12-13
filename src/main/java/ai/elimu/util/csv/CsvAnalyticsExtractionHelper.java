@@ -2,7 +2,6 @@ package ai.elimu.util.csv;
 
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
-import ai.elimu.entity.analytics.NumberLearningEvent;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.entity.analytics.StoryBookLearningEvent;
@@ -118,84 +117,6 @@ public class CsvAnalyticsExtractionHelper {
         return wordLearningEvents;
     }
     
-    public static List<NumberLearningEvent> extractNumberLearningEvents(File csvFile) {
-        log.info("extractNumberLearningEvents");
-
-        Integer versionCode = AnalyticsHelper.extractVersionCodeFromCsvFilename(csvFile.getName());
-        log.info("versionCode: " + versionCode);
-
-        List<NumberLearningEvent> numberLearningEvents = new ArrayList<>();
-
-        // Iterate each row in the CSV file
-        Path csvFilePath = Paths.get(csvFile.toURI());
-        log.info("csvFilePath: " + csvFilePath);
-        try {
-            Reader reader = Files.newBufferedReader(csvFilePath);
-            CSVFormat csvFormat = CSVFormat.DEFAULT.withFirstRecordAsHeader();
-            log.info("header: " + Arrays.toString(csvFormat.getHeader()));
-            CSVParser csvParser = new CSVParser(reader, csvFormat);
-            for (CSVRecord csvRecord : csvParser) {
-                log.info("csvRecord: " + csvRecord);
-                
-                // Convert from CSV to Java
-
-                NumberLearningEvent numberLearningEvent = new NumberLearningEvent();
-                
-                long timestampInMillis = Long.valueOf(csvRecord.get("timestamp").substring(0, 10)) * 1_000;
-                Calendar timestamp = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-                timestamp.setTimeInMillis(timestampInMillis);
-                numberLearningEvent.setTimestamp(timestamp);
-                
-                String androidId = AnalyticsHelper.extractAndroidIdFromCsvFilename(csvFile.getName());
-                numberLearningEvent.setAndroidId(androidId);
-                
-                String packageName = csvRecord.get("package_name");
-                numberLearningEvent.setPackageName(packageName);
-
-                String additionalData = csvRecord.get("additional_data");
-                if (StringUtils.isNotBlank(additionalData)) {
-                    numberLearningEvent.setAdditionalData(additionalData);
-                }
-
-                if (versionCode >= 3005009) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.5.9
-                    
-                    if (StringUtils.isNotBlank(csvRecord.get("research_experiment"))) {
-                        int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
-                        ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
-                        numberLearningEvent.setResearchExperiment(researchExperiment);
-                    }
-
-                    if (StringUtils.isNotBlank(csvRecord.get("experiment_group"))) {
-                        int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
-                        ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
-                        numberLearningEvent.setExperimentGroup(experimentGroup);
-                    }
-                }
-
-                Integer numberValue = Integer.valueOf(csvRecord.get("number_value"));
-                numberLearningEvent.setNumberValue(numberValue);
-
-                if (StringUtils.isNotBlank(csvRecord.get("number_symbol"))) {
-                    String numberSymbol = csvRecord.get("number_symbol");
-                    numberLearningEvent.setNumberSymbol(numberSymbol);
-                }
-
-                if (StringUtils.isNotBlank(csvRecord.get("number_id"))) {
-                    Long numberId = Long.valueOf(csvRecord.get("number_id"));
-                    numberLearningEvent.setNumberId(numberId);
-                }
-
-                numberLearningEvents.add(numberLearningEvent);
-            }
-            csvParser.close();
-        } catch (IOException ex) {
-            log.error(ex.getMessage());
-        }
-
-        return numberLearningEvents;
-    }
-
     public static List<StoryBookLearningEvent> extractStoryBookLearningEvents(File csvFile) {
         log.info("extractStoryBookLearningEvents");
 

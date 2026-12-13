@@ -1,6 +1,5 @@
 package ai.elimu.web.analytics.research.experiments;
 
-import ai.elimu.dao.NumberLearningEventDao;
 import ai.elimu.dao.StoryBookLearningEventDao;
 import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.VideoLearningEventDao;
@@ -26,7 +25,6 @@ public class ExperimentController {
 
   private final WordLearningEventDao wordLearningEventDao;
 
-  private final NumberLearningEventDao numberLearningEventDao;
 
   private final StoryBookLearningEventDao storyBookLearningEventDao;
   
@@ -48,8 +46,6 @@ public class ExperimentController {
 
     
 
-    model.addAttribute("numberLearningEvents_CONTROL", numberLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("numberLearningEvents_TREATMENT", numberLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     List<StoryBookLearningEvent> storyBookLearningEvents_CONTROL = storyBookLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL);
     model.addAttribute("storyBookLearningEvents_CONTROL", storyBookLearningEvents_CONTROL);
