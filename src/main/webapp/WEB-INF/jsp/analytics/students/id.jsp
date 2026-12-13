@@ -20,10 +20,6 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-    <script>
-        Chart.defaults.scales.linear.beginAtZero = true;
-    </script>
     <div style="clear: both;"></div>
 
     <div class="col s6">
@@ -92,81 +88,4 @@
         </div>
     </div>
     <div style="clear: both;"></div>
-    
-    <h5 style="margin-top: 1em;">🔤 Words</h5>
-    <div class="card-panel">
-        <a id="exportWordLearningEventsToCsvButton" class="right btn waves-effect waves-light grey-text white" 
-           href="<spring:url value='/analytics/students/${student.id}/word-learning-events.csv' />">
-            Export to CSV<i class="material-icons right">vertical_align_bottom</i>
-        </a>
-        <script>
-            $(function() {
-                $('#exportWordLearningEventsToCsvButton').click(function() {
-                    console.info('#exportWordLearningEventsToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
-                });
-            });
-        </script>
-        <h5>Word learning events (${fn:length(wordLearningEvents)})</h5>
-        <canvas id="wordChart"></canvas>
-        <script>
-            const wordLabels = [
-                <c:forEach var="week" items="${weekList}">'${week}',</c:forEach>
-            ];
-            const wordData = {
-                labels: wordLabels,
-                datasets: [{
-                    data: <c:out value="${wordEventCountList}" />,
-                    label: 'Word learning events',
-                    backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
-                    tension: 0.5,
-                    fill: true
-                }]
-            };
-            const wordConfig = {
-                type: 'line',
-                data: wordData,
-                options: {}
-            };
-            var wordCtx = document.getElementById('wordChart');
-            new Chart(wordCtx, wordConfig);
-        </script>
-        <table class="bordered highlight">
-            <thead>
-                <th>timestamp</th>
-                <th>package_name</th>
-                <th>word_text</th>
-                <th>word_id</th>
-                <th>ℹ️</th>
-            </thead>
-            <tbody>
-                <c:forEach var="i" begin="0" end="4">
-                    <c:set var="wordLearningEvent" value="${wordLearningEvents[fn:length(wordLearningEvents) - 1 - i]}" />
-                    <tr>
-                        <td>
-                            <fmt:formatDate value="${wordLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
-                        </td>
-                        <td>
-                            <code>${wordLearningEvent.packageName}</code>
-                        </td>
-                        <td>
-                            "${wordLearningEvent.wordText}"
-                        </td>
-                        <td>
-                            <%--
-                            ${wordLearningEvent.wordId}
-                            TODO: https://github.com/elimu-ai/webapp/issues/2113
-                            --%>
-                        </td>
-                        <td>
-                            <code>${wordLearningEvent.additionalData}</code>
-                        </td>
-                    </tr>
-                </c:forEach>
-            </tbody>
-        </table>
-    </div>
-    <div style="clear: both;"></div>
-
 </content:section>
