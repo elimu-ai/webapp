@@ -82,21 +82,6 @@
                     </td>
                 </tr>
 
-                <tr>
-                    <td>🔤 Word learning events</td>
-                    <td>
-                        <div class="progress">
-                            <div class="determinate" style="width: ${fn:length(wordLearningEvents_CONTROL) * 100 / (fn:length(wordLearningEvents_CONTROL) + fn:length(wordLearningEvents_TREATMENT))}%"></div>
-                        </div>
-                        ${fn:length(wordLearningEvents_CONTROL)}
-                    </td>
-                    <td>
-                        <span class="progress">
-                            <div class="determinate" style="width: ${fn:length(wordLearningEvents_TREATMENT) * 100 / (fn:length(wordLearningEvents_CONTROL) + fn:length(wordLearningEvents_TREATMENT))}%"></div>
-                        </span>
-                        ${fn:length(wordLearningEvents_TREATMENT)}
-                    </td>
-                </tr>
             </tbody>
         </table>
     </div>

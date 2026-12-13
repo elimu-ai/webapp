@@ -1,21 +1,12 @@
 package ai.elimu.web.analytics.students;
 
 import ai.elimu.dao.StudentDao;
-import ai.elimu.dao.WordLearningEventDao;
-import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -31,8 +22,6 @@ public class StudentController {
 
   private final StudentDao studentDao;
 
-  private final WordLearningEventDao wordLearningEventDao;
-
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -44,41 +33,6 @@ public class StudentController {
 
     model.addAttribute("literacySkills", LiteracySkill.values());
     model.addAttribute("numeracySkills", NumeracySkill.values());
-
-
-    // Generate a list of weeks from 6 months ago until now
-    List<String> weekList = new ArrayList<>();
-    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-ww");
-    Calendar calendar6MonthsAgo = Calendar.getInstance();
-    calendar6MonthsAgo.add(Calendar.MONTH, -6);
-    Calendar calendarNow = Calendar.getInstance();
-    Calendar week = (Calendar) calendar6MonthsAgo.clone();
-    while (!week.after(calendarNow)) {
-      String weekAsString = simpleDateFormat.format(week.getTime());
-      weekList.add(weekAsString);
-      week.add(Calendar.WEEK_OF_YEAR, 1);
-    }
-    log.info("weekList: " + weekList);
-    model.addAttribute("weekList", weekList);
-
-    // Prepare chart data - WordLearningEvents
-    List<WordLearningEvent> wordLearningEvents = wordLearningEventDao.readAll(student.getAndroidId());
-    model.addAttribute("wordLearningEvents", wordLearningEvents);
-    List<Integer> wordEventCountList = new ArrayList<>();
-    if (!wordLearningEvents.isEmpty()) {
-      Map<String, Integer> eventCountByWeekMap = new HashMap<>();
-      for (WordLearningEvent event : wordLearningEvents) {
-        String eventWeek = simpleDateFormat.format(event.getTimestamp().getTime());
-        eventCountByWeekMap.put(eventWeek, eventCountByWeekMap.getOrDefault(eventWeek, 0) + 1);
-      }
-      week = (Calendar) calendar6MonthsAgo.clone();
-      while (!week.after(calendarNow)) {
-        String weekAsString = simpleDateFormat.format(week.getTime());
-        wordEventCountList.add(eventCountByWeekMap.getOrDefault(weekAsString, 0));
-        week.add(Calendar.WEEK_OF_YEAR, 1);
-      }
-    }
-    model.addAttribute("wordEventCountList", wordEventCountList);
 
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));

@@ -4,7 +4,6 @@ import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
-import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import lombok.RequiredArgsConstructor;
@@ -31,8 +30,6 @@ public class ExperimentController {
 
   private final NumeracyLearningEventDao numeracyLearningEventDao;
 
-  private final WordLearningEventDao wordLearningEventDao;
-
   
 
   @GetMapping
@@ -55,9 +52,6 @@ public class ExperimentController {
 
     model.addAttribute("numeracyLearningEvents_CONTROL", numeracyLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
     model.addAttribute("numeracyLearningEvents_TREATMENT", numeracyLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
-
-    model.addAttribute("wordLearningEvents_CONTROL", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.CONTROL));
-    model.addAttribute("wordLearningEvents_TREATMENT", wordLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     
 

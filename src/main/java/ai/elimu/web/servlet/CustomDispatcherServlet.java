@@ -15,9 +15,7 @@ import ai.elimu.dao.StoryBookParagraphDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.dao.VideoDao;
 import ai.elimu.dao.WordDao;
-import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
-import ai.elimu.entity.analytics.WordLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.application.Application;
 import ai.elimu.entity.content.Emoji;
@@ -398,40 +396,6 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             }
             day.add(Calendar.DAY_OF_YEAR, 1);
             dayCount++;
-        }
-
-        // Generate weekly events from 6 months ago until now
-        Calendar calendar6MonthsAgo = Calendar.getInstance();
-        calendar6MonthsAgo.add(Calendar.MONTH, -6);
-        Calendar calendarNow = Calendar.getInstance();
-        Calendar week = (Calendar) calendar6MonthsAgo.clone();
-        WordLearningEventDao wordLearningEventDao = (WordLearningEventDao) webApplicationContext.getBean("wordLearningEventDao");
-        int weekCount = 1;
-        while (!week.after(calendarNow)) {
-            List<Student> students = studentDao.readAll();
-            for (Student student : students) {
-                int randomNumberOfWordLearningEvents = (int) (Math.random() * 10);
-                for (int i = 0; i < randomNumberOfWordLearningEvents; i++) {
-                    WordLearningEvent wordLearningEvent = new WordLearningEvent();
-                    wordLearningEvent.setTimestamp(week);
-                    wordLearningEvent.setAndroidId(student.getAndroidId());
-                    wordLearningEvent.setPackageName("ai.elimu.maneno");
-                    if (weekCount > 26/2) {
-                        wordLearningEvent.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
-                        wordLearningEvent.setExperimentGroup(ExperimentGroup.values()[(int) (Math.random() * 2)]);
-                    }
-                    if (Math.random() > 0.5) {
-                        wordLearningEvent.setWordText(wordMAA.getText());
-                        wordLearningEvent.setWordId(wordMAA.getId());
-                    } else {
-                        wordLearningEvent.setWordText(wordSAAM.getText());
-                        wordLearningEvent.setWordId(wordSAAM.getId());
-                    }
-                    wordLearningEventDao.create(wordLearningEvent);
-                }
-            }
-            week.add(Calendar.WEEK_OF_YEAR, 1);
-            weekCount++;
         }
     }
 }

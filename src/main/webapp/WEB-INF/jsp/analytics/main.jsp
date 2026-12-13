@@ -53,11 +53,6 @@
                     <td>${numeracyLearningEventCount}</td>
                 </tr>
 
-                <tr>
-                    <td>🔤 Word learning events</td>
-                    <td>${wordLearningEventCount}</td>
-                </tr>
-
 
             </tbody>
         </table>

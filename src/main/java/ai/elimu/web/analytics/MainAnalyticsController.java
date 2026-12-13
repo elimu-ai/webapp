@@ -5,7 +5,6 @@ import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
-import ai.elimu.dao.WordLearningEventDao;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,8 +27,6 @@ public class MainAnalyticsController {
   private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
   private final NumeracyLearningEventDao numeracyLearningEventDao;
 
-  private final WordLearningEventDao wordLearningEventDao;
-
 
   @GetMapping
   public String handleRequest(Model model) {
@@ -43,8 +40,6 @@ public class MainAnalyticsController {
 
     model.addAttribute("numeracyAssessmentEventCount", numeracyAssessmentEventDao.readCount());
     model.addAttribute("numeracyLearningEventCount", numeracyLearningEventDao.readCount());
-
-    model.addAttribute("wordLearningEventCount", wordLearningEventDao.readCount());
 
 
     return "analytics/main";
