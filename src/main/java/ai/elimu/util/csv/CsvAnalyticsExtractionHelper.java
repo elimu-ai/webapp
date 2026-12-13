@@ -1,6 +1,5 @@
 package ai.elimu.util.csv;
 
-import ai.elimu.entity.analytics.LetterSoundLearningEvent;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumberLearningEvent;
@@ -37,104 +36,6 @@ import org.apache.commons.lang.StringUtils;
  */
 @Slf4j
 public class CsvAnalyticsExtractionHelper {
-    
-    public static List<LetterSoundLearningEvent> extractLetterSoundLearningEvents(File csvFile) {
-        log.info("extractLetterSoundLearningEvents");
-
-        Integer versionCode = AnalyticsHelper.extractVersionCodeFromCsvFilename(csvFile.getName());
-        log.info("versionCode: " + versionCode);
-
-        List<LetterSoundLearningEvent> letterSoundLearningEvents = new ArrayList<>();
-
-        // Iterate each row in the CSV file
-        Path csvFilePath = Paths.get(csvFile.toURI());
-        log.info("csvFilePath: " + csvFilePath);
-        try {
-            Reader reader = Files.newBufferedReader(csvFilePath);
-            CSVFormat csvFormat = CSVFormat.DEFAULT.withFirstRecordAsHeader();
-            log.info("header: " + Arrays.toString(csvFormat.getHeader()));
-            CSVParser csvParser = new CSVParser(reader, csvFormat);
-            for (CSVRecord csvRecord : csvParser) {
-                log.info("csvRecord: " + csvRecord);
-                
-                // Convert from CSV to Java
-
-                LetterSoundLearningEvent letterSoundLearningEvent = new LetterSoundLearningEvent();
-                
-                String timestampColumnName = null;
-                if (versionCode < 3004000) {
-                    timestampColumnName = "time";
-                } else {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.4.0
-                    timestampColumnName = "timestamp";
-                }
-                long timestampInMillis = Long.valueOf(csvRecord.get(timestampColumnName).substring(0, 10)) * 1_000;
-                Calendar timestamp = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
-                timestamp.setTimeInMillis(timestampInMillis);
-                letterSoundLearningEvent.setTimestamp(timestamp);
-                
-                String androidId = AnalyticsHelper.extractAndroidIdFromCsvFilename(csvFile.getName());
-                letterSoundLearningEvent.setAndroidId(androidId);
-                
-                String packageName = csvRecord.get("package_name");
-                letterSoundLearningEvent.setPackageName(packageName);
-
-                if (versionCode >= 3006000) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.6.0
-                    String additionalData = csvRecord.get("additional_data");
-                    if (StringUtils.isNotBlank(additionalData)) {
-                        letterSoundLearningEvent.setAdditionalData(additionalData);
-                    }
-                }
-
-                if (versionCode >= 3005009) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/3.5.9
-
-                    if (StringUtils.isNotBlank(csvRecord.get("research_experiment"))) {
-                        int researchExperimentOrdinal = Integer.valueOf(csvRecord.get("research_experiment"));
-                        ResearchExperiment researchExperiment = ResearchExperiment.values()[researchExperimentOrdinal];
-                        letterSoundLearningEvent.setResearchExperiment(researchExperiment);
-                    }
-
-                    if (StringUtils.isNotBlank(csvRecord.get("experiment_group"))) {
-                        int experimentGroupOrdinal = Integer.valueOf(csvRecord.get("experiment_group"));
-                        ExperimentGroup experimentGroup = ExperimentGroup.values()[experimentGroupOrdinal];
-                        letterSoundLearningEvent.setExperimentGroup(experimentGroup);
-                    }
-                }
-
-                if (versionCode >= 4001000) {
-                    // https://github.com/elimu-ai/analytics/releases/tag/4.1.0
-
-                    // Convert letters from String to String list. E.g. "[ห, ล]" --> ["ห", "ล"]
-                    String letterSoundLettersAsString = csvRecord.get("letter_sound_letters");
-                    String[] letterSoundLettersAsArray = letterSoundLettersAsString.substring(1, letterSoundLettersAsString.length() - 1).split(", ");
-                    List<String> letterSoundLetters = Arrays.asList(letterSoundLettersAsArray);
-                    letterSoundLearningEvent.setLetterSoundLetters(letterSoundLetters);
-
-                    // Convert sounds from String to String list. E.g. "[a, w]" --> ["a", "w"]
-                    String letterSoundSoundsAsString = csvRecord.get("letter_sound_sounds");
-                    String[] letterSoundSoundsAsArray = letterSoundSoundsAsString.substring(1, letterSoundSoundsAsString.length() - 1).split(", ");
-                    List<String> letterSoundSounds = Arrays.asList(letterSoundSoundsAsArray);
-                    letterSoundLearningEvent.setLetterSoundSounds(letterSoundSounds);
-                } else {
-                    letterSoundLearningEvent.setLetterSoundLetters(new ArrayList<>());
-                    letterSoundLearningEvent.setLetterSoundSounds(new ArrayList<>());
-                }
-
-                Long letterSoundId = Long.valueOf(csvRecord.get("letter_sound_id"));
-                letterSoundLearningEvent.setLetterSoundId(letterSoundId);
-
-                letterSoundLearningEvents.add(letterSoundLearningEvent);
-            }
-            csvParser.close();
-        } catch (IOException ex) {
-            log.error(ex.getMessage());
-        }
-
-        return letterSoundLearningEvents;
-    }
-
     
     public static List<WordLearningEvent> extractWordLearningEvents(File csvFile) {
         log.info("extractWordLearningEvents");
