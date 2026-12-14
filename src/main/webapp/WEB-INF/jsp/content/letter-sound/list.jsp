@@ -69,6 +69,6 @@
     </div>
     
     <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/letter-sound/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-delay="50" data-tooltip="Add sound-to-letter correspondence"><i class="material-icons">add</i></a>
+        <a id="createButton" href="<spring:url value='/content/letter-sound/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add sound-to-letter correspondence"><i class="material-icons">add</i></a>
     </div>
 </content:section>

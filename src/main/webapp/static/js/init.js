@@ -4,6 +4,7 @@
     $('.sidenav').sidenav();
     
     $('select').formSelect();
+    $('.tooltipped').tooltip({enterDelay: 50});
     
 //    var $toastContent = $('#errorPanel').html();
 //    M.toast({html: $toastContent, displayLength: 5000});
