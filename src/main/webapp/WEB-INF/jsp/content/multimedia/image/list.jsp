@@ -12,7 +12,7 @@
             $(function() {
                 $('#exportToCsvButton').click(function() {
                     console.info('#exportToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
+                    M.toast({html: 'Preparing CSV file. Please wait...', classes: 'rounded'});
                 });
             });
         </script>
@@ -69,6 +69,6 @@
     </div>
     
     <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/multimedia/image/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-delay="50" data-tooltip="Add image"><i class="material-icons">add</i></a>
+        <a id="createButton" href="<spring:url value='/content/multimedia/image/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add image"><i class="material-icons">add</i></a>
     </div>
 </content:section>

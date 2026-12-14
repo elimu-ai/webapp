@@ -31,7 +31,7 @@
             $(function() {
                 $('#exportStudentsToCsvButton').click(function() {
                     console.info('#exportStudentsToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
+                    M.toast({html: 'Preparing CSV file. Please wait...', classes: 'rounded'});
                 });
             });
         </script>

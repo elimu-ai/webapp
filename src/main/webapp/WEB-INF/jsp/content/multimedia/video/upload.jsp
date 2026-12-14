@@ -28,7 +28,7 @@
                         function submitForm() {
                             // Not using .show(), as the overlay needs "display: flex" to center the spinner
                             $bytes.parents('form').submit();
-                            Materialize.toast('Processing video. Please wait...', 4000, 'rounded');
+                            M.toast({html: 'Processing video. Please wait...', classes: 'rounded'});
                         }
 
                         $bytes.on('change', submitForm);

@@ -35,7 +35,7 @@
             $(function() {
                 $('form').on('submit', function() {
                     console.info('form on submit');
-                    Materialize.toast('Processing APK. Please wait...', 4000, 'rounded');
+                    M.toast({html: 'Processing APK. Please wait...', classes: 'rounded'});
                 });
             });
         </script>

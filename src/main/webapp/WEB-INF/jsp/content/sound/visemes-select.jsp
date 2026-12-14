@@ -1,6 +1,6 @@
 <%-- One dropdown per mouth position. Their order is preserved, and empty ones are ignored. --%>
 <c:forEach var="index" begin="0" end="2">
-    <div class="input-field col s12 m4">
+    <div class="input-field col s12 m4 visemeSelectField">
         <select id="visemes${index}" name="visemes" class="icons visemeSelect">
             <option value="">-- Select --</option>
             <c:forEach var="viseme" items="${visemes}">

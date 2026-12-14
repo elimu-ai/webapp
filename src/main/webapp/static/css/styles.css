@@ -119,7 +119,12 @@ footer.page-footer .footer-copyright {
     padding-top: 20px;
 }
 
-.side-nav .grey-text {
+/* The menu button of the /content and /application pages sits in a narrow column */
+nav .sidenav-trigger.show-on-large {
+    margin: 0;
+}
+
+.sidenav .grey-text {
     margin-left: 1rem;
 }
 
@@ -253,7 +258,7 @@ a,
     color: #673ab7;
 }
 
-[type="checkbox"]:checked + label:before {
+[type="checkbox"]:checked + span:not(.lever):before {
   border-right: 2px solid #9575cd;
   border-bottom: 2px solid #9575cd;
 }
@@ -310,19 +315,20 @@ main .card-panel img.visemePreview {
 main img.visemePreview,
 main img.visemeThumbnail,
 main .visemeCard img,
-main .select-wrapper.visemeSelect .dropdown-content img {
+main .visemeSelectField .select-wrapper .dropdown-content img {
     border: 0;
     box-shadow: none;
 }
 /* Keep the long viseme names on one line next to their drawings */
-.select-wrapper.visemeSelect .dropdown-content li > img + span {
+.visemeSelectField .select-wrapper .dropdown-content li > img + span {
     padding-left: 0;
     padding-right: 4px;
     font-size: 12px;
     overflow-wrap: anywhere;
 }
-.select-wrapper.visemeSelect .dropdown-content li > img {
+.visemeSelectField .select-wrapper .dropdown-content li > img {
     width: 48px;
+    float: left;
     height: 36px;
     margin: 7px 8px;
 }

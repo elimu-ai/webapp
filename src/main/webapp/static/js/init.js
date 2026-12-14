@@ -1,13 +1,15 @@
 (function($){
   $(function(){
 
-    $('.button-collapse').sideNav();
-    $('#navButton').sideNav();
+    $('.sidenav').sidenav();
     
-    $('select').material_select();
+    $('select').formSelect();
+    $('.tooltipped').tooltip({enterDelay: 50});
+    $('.fixed-action-btn').floatingActionButton();
+    $('.tabs').tabs();
     
 //    var $toastContent = $('#errorPanel').html();
-//    Materialize.toast($toastContent, 5000);
+//    M.toast({html: $toastContent, displayLength: 5000});
     
     $('form').submit(function() {
         console.info('form submit');

@@ -23,12 +23,12 @@
 
                 <%-- CSS --%>
                 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/css/materialize.min.css" />
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
                 <link rel="stylesheet" href="<spring:url value='/static/css/styles.css' />" />
                 
                 <%-- JavaScripts --%>
                 <script src="<spring:url value='/static/js/jquery-3.6.0.min.js' />"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/0.100.2/js/materialize.min.js"></script>
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
                 <script src="<spring:url value='/static/js/init.js' />"></script>
                 <script src="<spring:url value='/static/js/difflib-0.2.4.min.js' />"></script>
                 <%@ include file="/WEB-INF/jsp/error/javascript-error.jsp" %>
@@ -60,7 +60,7 @@
                             <ul class="right hide-on-med-and-down">
                                 <li><a href="<spring:url value='/sign-on' />">Sign on</a></li>
                             </ul>
-                            <ul id="nav-mobile" class="side-nav">
+                            <ul id="nav-mobile" class="sidenav">
                                 <c:choose>
                                     <c:when test="${empty contributor.providerIdWeb3}">
                                         <li>
@@ -110,7 +110,7 @@
                             </ul>
                         </c:if>
                         <c:if test="${not empty contributor}">
-                            <ul id="nav-mobile" class="side-nav">
+                            <ul id="nav-mobile" class="sidenav">
                                 <li>
                                     <a class="btn tokenButtonSideNav" href="<spring:url value='/sign-on/web3' />">
                                         <svg style="width: 24px; height: 24px; top: 6px; position: relative; right: 5px;" viewBox="0 0 784.37 1277.39" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xodm="http://www.corel.com/coreldraw/odm/2003">
@@ -196,7 +196,7 @@
                             </c:choose>
                         </ul>
                         
-                        <a href="#" data-activates="nav-mobile" class="button-collapse"><i class="material-icons">menu</i></a>
+                        <a href="#" data-target="nav-mobile" class="sidenav-trigger"><i class="material-icons">menu</i></a>
                     </div>
                 </nav>
 

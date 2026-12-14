@@ -181,11 +181,15 @@
             
             <input type="hidden" name="wordContributionEventId" value="${wordContributionEvents[0].id}" />
             
-            <input type="radio" id="approved_true" name="approved" value="true" />
-            <label for="approved_true">Yes (approve)</label><br />
+            <label>
+                <input type="radio" id="approved_true" name="approved" value="true" />
+                <span>Yes (approve)</span>
+            </label><br />
 
-            <input type="radio" id="approved_false" name="approved" value="false" />
-            <label for="approved_false">No (request changes)</label><br />
+            <label>
+                <input type="radio" id="approved_false" name="approved" value="false" />
+                <span>No (request changes)</span>
+            </label><br />
             
             <script>
                 $(function() {
