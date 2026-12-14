@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" />
         <link rel="stylesheet" href="<spring:url value='/static/css/styles.css' />" />
         <link rel="stylesheet" href="<spring:url value='/static/css/content/styles.css' />" />
+        <link rel="stylesheet" href="<spring:url value='/static/css/dark.css' />" media="(prefers-color-scheme: dark)" />
         
         <%-- JavaScripts --%>
         <script src="<spring:url value='/static/js/jquery-3.6.0.min.js' />"></script>

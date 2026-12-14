@@ -1,0 +1,203 @@
+/* Dark theme, applied when the operating system or browser is set to dark mode.
+ *
+ * The layouts load this file after all other stylesheets, with
+ * media="(prefers-color-scheme: dark)". Materialize declares its color classes with
+ * !important, so overrides of those classes need it too.
+ */
+
+:root {
+    color-scheme: dark;
+}
+
+body {
+    background-color: #121212;
+    background-image: none;
+    color: rgba(255,255,255, 0.87);
+}
+
+nav,
+nav.deep-purple.lighten-1,
+nav .tabs.deep-purple.lighten-1,
+footer.page-footer.deep-purple.lighten-1 {
+    background-color: #4a148c !important; /* purple darken-4 */
+}
+#index-banner {
+    filter: brightness(0.7);
+}
+
+a,
+.dropdown-content li > a,
+.dropdown-content li > span,
+.input-field .prefix.active,
+.collection a.collection-item {
+    color: #b39ddb; /* deep-purple lighten-3 */
+}
+code {
+    background-color: rgba(255,255,255, 0.1);
+}
+
+/* Surfaces */
+.card,
+.card-panel,
+.collection .collection-item,
+.sidenav,
+.dropdown-content {
+    background-color: #1e1e1e;
+}
+.card-panel.deep-purple.lighten-5,
+.deep-purple.lighten-5,
+.collection-item.deep-purple.lighten-4 {
+    background-color: #2a2438 !important;
+}
+.card-panel.amber.lighten-5,
+.card-panel.amber.lighten-3 {
+    background-color: #3d3216 !important;
+}
+.card-panel.red.lighten-3 {
+    background-color: #4e2424 !important;
+}
+.collection-item.green.lighten-4 {
+    background-color: #1b3a20 !important;
+}
+.collection-item.blue.lighten-4 {
+    background-color: #17324d !important;
+}
+.btn.white,
+.btn-large.white {
+    background-color: #2c2c2c !important;
+}
+.card.image .card-image,
+.card.storyBook .card-image,
+.card.video .card-image {
+    background-color: #2a2438 !important; /* overrides the inline style on storybook covers */
+}
+
+/* Borders and separators */
+.collection,
+.collection .collection-item,
+.card .card-action,
+table tr,
+.divider,
+.sidenav .divider,
+.dropdown-content li.divider {
+    border-color: #383838;
+}
+.divider,
+.sidenav .divider,
+.dropdown-content li.divider {
+    background-color: #383838;
+}
+table.striped > tbody > tr:nth-child(odd),
+table.highlight > tbody > tr:hover,
+.dropdown-content li:hover,
+.dropdown-content li.selected {
+    background-color: rgba(255,255,255, 0.08);
+}
+
+/* Navigation drawer */
+.sidenav li > a,
+.sidenav li > a > i.material-icons { /* must be as specific as Materialize's icon rule */
+    color: rgba(255,255,255, 0.87);
+}
+.sidenav li > a.btn {
+    color: #fff;
+}
+
+/* Chips */
+.chip,
+main .chip {
+    background-color: rgba(179,157,219, 0.15);
+    border-color: rgba(179,157,219, 0.35);
+    color: rgba(255,255,255, 0.87);
+}
+
+/* Form fields */
+input:not([type]),
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=time],
+input[type=date],
+input[type=datetime],
+input[type=datetime-local],
+input[type=tel],
+input[type=number],
+input[type=search],
+textarea,
+textarea.materialize-textarea,
+.select-wrapper input.select-dropdown {
+    color: rgba(255,255,255, 0.87);
+}
+.select-wrapper .caret {
+    fill: rgba(255,255,255, 0.87);
+}
+.select-wrapper input.select-dropdown:disabled,
+.dropdown-content li.disabled > span,
+.dropdown-content li.optgroup > span {
+    color: rgba(255,255,255, 0.4);
+}
+[type="radio"]:not(:checked) + span:before,
+[type="checkbox"]:not(:checked) + span:not(.lever):before {
+    border-color: #b0b0b0;
+}
+#formLoadingOverlay,
+#loadingOverlay {
+    background: rgba(18,18,18, 0.8) !important;
+}
+/* File drop zones, which are styled inline */
+[style*="border: 2px dashed"] {
+    background: #1e1e1e !important;
+    border-color: #555 !important;
+}
+
+/* Drawings and transparent images often use black lines, so keep a light backdrop */
+main img,
+main video {
+    background-color: rgba(255,255,255, 0.8);
+}
+main img.visemePreview,
+main img.visemeThumbnail,
+main .visemeCard img,
+main .visemeSelectField .select-wrapper .dropdown-content img {
+    background-color: #ddd;
+}
+/* Review statuses and text diffs */
+.wordTextStatus,
+.peerReviewStatusContainer {
+    color: #bdbdbd;
+    background-color: #2c2c2c;
+}
+.peerReviewEvent[data-approved="true"],
+.wordTextStatus[data-status="true"],
+.peerReviewStatusContainer[data-status="APPROVED"],
+.diff-addition {
+    background-color: #12332f;
+    color: #80cbc4; /* teal lighten-3 */
+}
+.peerReviewEvent[data-approved="false"],
+.wordTextStatus[data-status="false"],
+.peerReviewStatusContainer[data-status="NOT_APPROVED"],
+.diff-deletion {
+    background-color: #44231a;
+    color: #ffab91; /* deep-orange lighten-3 */
+}
+.diff-highlight {
+    background-color: #4a3b0f;
+}
+
+/* The logos on the sign-on buttons are black or dark grey */
+#signOnPage .btn-large svg path {
+    fill: #fff;
+}
+#signOnPage .btn-large svg polygon {
+    filter: invert(1); /* keeps the shading of the Ethereum logo */
+}
+
+/* The highlighted column on the front page */
+#welcomePage .col.white {
+    background-color: #1e1e1e !important;
+}
+#welcomePage .col.white .deep-purple-text {
+    color: #b39ddb !important; /* deep-purple lighten-3 */
+}
