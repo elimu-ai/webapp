@@ -41,7 +41,7 @@
         <nav class="deep-purple lighten-1">
             <div class="row nav-wrapper">
                 <div class="col s1">
-                    <ul id="nav-mobile" class="side-nav">
+                    <ul id="nav-mobile" class="sidenav">
                         <li>
                             <a href="<spring:url value='/content' />">
                                 <img style="max-width: 100%; vertical-align: middle; max-height: 60%;" src="<spring:url value='/static/img/logo-text-256x78.png' />" alt="elimu.ai" />
@@ -114,7 +114,7 @@
                         <li><a href="<spring:url value='/content/storybook/list' />"><i class="material-icons left">book</i>Storybooks</a></li>
                         <li><a href="<spring:url value='/content/multimedia/video/list' />"><i class="material-icons left">movie</i>Videos</a></li>
                     </ul>
-                    <a id="navButton" href="<spring:url value='/content' />" data-activates="nav-mobile" class="waves-effect waves-light"><i class="material-icons">dehaze</i></a>
+                    <a id="navButton" href="<spring:url value='/content' />" data-target="nav-mobile" class="sidenav-trigger show-on-large waves-effect waves-light"><i class="material-icons">dehaze</i></a>
                 </div>
                 <div class="col s5">
                     <a href="<spring:url value='/content' />" class="breadcrumb">Educational content</a>

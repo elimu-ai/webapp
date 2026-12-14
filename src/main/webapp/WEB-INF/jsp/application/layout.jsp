@@ -41,7 +41,7 @@
         <nav class="deep-purple lighten-1">
             <div class="row nav-wrapper">
                 <div class="col s1">
-                    <ul id="nav-mobile" class="side-nav">
+                    <ul id="nav-mobile" class="sidenav">
                         <li>
                             <a href="<spring:url value='/application' />">
                                 <img style="max-width: 100%; vertical-align: middle; max-height: 60%;" src="<spring:url value='/static/img/logo-text-256x78.png' />" alt="elimu.ai" />
@@ -52,7 +52,7 @@
                         <li class="grey-text"><b>Applications</b></li>
                         <li><a href="<spring:url value='/application/list' />"><i class="material-icons left">android</i>Applications</a></li>
                     </ul>
-                    <a id="navButton" href="<spring:url value='/application' />" data-activates="nav-mobile" class="waves-effect waves-light"><i class="material-icons">dehaze</i></a>
+                    <a id="navButton" href="<spring:url value='/application' />" data-target="nav-mobile" class="sidenav-trigger show-on-large waves-effect waves-light"><i class="material-icons">dehaze</i></a>
                 </div>
                 <div class="col s5">
                     <c:if test="${!fn:contains(pageContext.request.requestURI, '/jsp/application/main.jsp')}">

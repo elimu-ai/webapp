@@ -1,8 +1,7 @@
 (function($){
   $(function(){
 
-    $('.button-collapse').sideNav();
-    $('#navButton').sideNav();
+    $('.sidenav').sidenav();
     
     $('select').material_select();
     
