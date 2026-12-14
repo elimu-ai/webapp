@@ -96,7 +96,7 @@ table.highlight > tbody > tr:hover,
 
 /* Navigation drawer */
 .sidenav li > a,
-.sidenav li > a > .material-icons {
+.sidenav li > a > i.material-icons { /* must be as specific as Materialize's icon rule */
     color: rgba(255,255,255, 0.87);
 }
 .sidenav li > a.btn {
