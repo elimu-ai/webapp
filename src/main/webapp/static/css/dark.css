@@ -19,7 +19,7 @@ nav,
 nav.deep-purple.lighten-1,
 nav .tabs.deep-purple.lighten-1,
 footer.page-footer.deep-purple.lighten-1 {
-    background-color: #311b92 !important; /* deep-purple darken-4 */
+    background-color: #4a148c !important; /* purple darken-4 */
 }
 #index-banner {
     filter: brightness(0.7);
