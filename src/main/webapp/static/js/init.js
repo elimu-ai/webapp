@@ -6,6 +6,7 @@
     $('select').formSelect();
     $('.tooltipped').tooltip({enterDelay: 50});
     $('.fixed-action-btn').floatingActionButton();
+    $('.tabs').tabs();
     
 //    var $toastContent = $('#errorPanel').html();
 //    M.toast({html: $toastContent, displayLength: 5000});
