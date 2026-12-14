@@ -193,3 +193,11 @@ main .visemeSelectField .select-wrapper .dropdown-content img {
 #signOnPage .btn-large svg polygon {
     filter: invert(1); /* keeps the shading of the Ethereum logo */
 }
+
+/* The highlighted column on the front page */
+#welcomePage .col.white {
+    background-color: #1e1e1e !important;
+}
+#welcomePage .col.white .deep-purple-text {
+    color: #b39ddb !important; /* deep-purple lighten-3 */
+}
