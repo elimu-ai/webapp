@@ -12,7 +12,7 @@
             $(function() {
                 $('#exportToCsvButton').click(function() {
                     console.info('#exportToCsvButton click');
-                    Materialize.toast('Preparing CSV file. Please wait...', 4000, 'rounded');
+                    M.toast({html: 'Preparing CSV file. Please wait...', classes: 'rounded'});
                 });
             });
         </script>

@@ -6,7 +6,7 @@
     $('select').formSelect();
     
 //    var $toastContent = $('#errorPanel').html();
-//    Materialize.toast($toastContent, 5000);
+//    M.toast({html: $toastContent, displayLength: 5000});
     
     $('form').submit(function() {
         console.info('form submit');

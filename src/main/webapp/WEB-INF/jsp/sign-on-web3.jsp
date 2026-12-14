@@ -67,7 +67,7 @@
                                 });
                         } catch(error) {
                             console.error('error: ' + error);
-                            Materialize.toast('An error occurred', 4000, 'rounded');
+                            M.toast({html: 'An error occurred', classes: 'rounded'});
                         }
                     });
                 });
