@@ -191,3 +191,11 @@ main canvas {
 .diff-highlight {
     background-color: #4a3b0f;
 }
+
+/* The logos on the sign-on buttons are black or dark grey */
+#signOnPage .btn-large svg path {
+    fill: #fff;
+}
+#signOnPage .btn-large svg polygon {
+    filter: invert(1); /* keeps the shading of the Ethereum logo */
+}
