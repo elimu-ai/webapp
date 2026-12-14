@@ -3,7 +3,7 @@
 
     $('.sidenav').sidenav();
     
-    $('select').material_select();
+    $('select').formSelect();
     
 //    var $toastContent = $('#errorPanel').html();
 //    Materialize.toast($toastContent, 5000);
