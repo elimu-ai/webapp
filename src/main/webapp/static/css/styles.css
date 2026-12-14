@@ -119,6 +119,11 @@ footer.page-footer .footer-copyright {
     padding-top: 20px;
 }
 
+/* The menu button of the /content and /application pages sits in a narrow column */
+nav .sidenav-trigger.show-on-large {
+    margin: 0;
+}
+
 .sidenav .grey-text {
     margin-left: 1rem;
 }
