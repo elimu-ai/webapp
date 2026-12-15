@@ -65,6 +65,26 @@ public class NumeracyAssessmentEventDaoJpaTest {
   }
 
   @Test
+  public void testReadAllByNumeracySkill() {
+    String androidId = "e387e38700000004";
+
+    NumeracyAssessmentEvent event = new NumeracyAssessmentEvent();
+    event.setTimestamp(Calendar.getInstance());
+    event.setAndroidId(androidId);
+    event.setPackageName("ai.elimu.hesabu");
+    event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+    event.setExperimentGroup(ExperimentGroup.values()[0]);
+    event.setNumeracySkill(NumeracySkill.ORAL_COUNTING);
+    numeracyAssessmentEventDao.create(event);
+
+    List<NumeracyAssessmentEvent> events = numeracyAssessmentEventDao.readAll(androidId, NumeracySkill.ORAL_COUNTING);
+    assertEquals(1, events.size());
+
+    events = numeracyAssessmentEventDao.readAll(androidId, NumeracySkill.NUMBER_IDENTIFICATION);
+    assertEquals(0, events.size());
+  }
+
+  @Test
   public void testReadAllByResearchExperiment() {
     NumeracyAssessmentEvent event = new NumeracyAssessmentEvent();
     event.setTimestamp(Calendar.getInstance());
