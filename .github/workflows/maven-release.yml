@@ -49,5 +49,7 @@ jobs:
           sleep 30
           ARTIFACT_URL="https://jitpack.io/ai/elimu/webapp/${TAG}/webapp-${TAG}.pom"
           echo "Triggering JitPack build: $ARTIFACT_URL"
-          curl --fail --location --retry 10 --retry-delay 60 --retry-all-errors \
-            --max-time 600 "$ARTIFACT_URL"
+          # A single request starts the build. Do not retry (JitPack rate limits) or wait
+          # for the build: curl exit code 28 (timed out) is expected while JitPack builds.
+          curl --fail --silent --show-error --max-time 30 --output /dev/null "$ARTIFACT_URL" \
+            || [ $? -eq 28 ]
