@@ -7,30 +7,51 @@
         <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
     </p>
 
-    <h5>Skill mastery over time</h5>
+    <h5>Mastery per sound over time</h5>
     <div class="card-panel">
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
-        <canvas id="skillMasteryChart"></canvas>
+        <canvas id="soundMasteryChart"></canvas>
         <script>
-            new Chart(document.getElementById('skillMasteryChart'), {
+            const labels = [
+                <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+            ];
+            new Chart(document.getElementById('soundMasteryChart'), {
                 type: 'line',
                 data: {
-                    labels: [
-                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
-                    ],
-                    datasets: [{
-                        data: <c:out value="${averageMasteryScoreList}" />,
-                        label: 'Average mastery score per day',
-                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                        borderColor: 'rgba(100,181,246, 0.5)' // #64b5f6 blue lighten-2
-                    }]
+                    labels: labels,
+                    datasets: [
+                    <c:forEach var="dataset" items="${datasets}">
+                        {
+                            label: '${dataset.key}',
+                            data: ${dataset.value},
+                            backgroundColor: 'rgba(0,0,0, 0.2)',
+                            borderColor: 'rgba(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)}, 0.5)',
+                            borderWidth: 4,
+                            tension: 0.5
+                        },
+                    </c:forEach>
+                        {
+                            label: 'Mastery threshold',
+                            data: Array(labels.length).fill(0.8),
+                            backgroundColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
+                            borderColor: 'rgba(149,117,205, 0.4)' // #9575cd deep-purple lighten-2
+                        }
+                    ]
                 },
                 options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
                     scales: {
                         y: {
                             min: 0,
-                            max: 1
+                            max: 1,
+                            ticks: {
+                                format: { style: 'percent' }
+                            }
                         }
                     }
                 }
