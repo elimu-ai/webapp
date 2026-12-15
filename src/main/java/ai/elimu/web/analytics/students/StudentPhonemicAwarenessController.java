@@ -1,19 +1,28 @@
 package ai.elimu.web.analytics.students;
 
 import ai.elimu.dao.LiteracyAssessmentEventDao;
+import ai.elimu.dao.SoundDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.students.Student;
+import ai.elimu.entity.content.Sound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
+import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
+import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
+import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.TreeMap;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,6 +37,7 @@ public class StudentPhonemicAwarenessController {
 
   private final StudentDao studentDao;
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
+  private final SoundDao soundDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -38,24 +48,79 @@ public class StudentPhonemicAwarenessController {
     List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.PHONEMIC_AWARENESS);
     model.addAttribute("literacyAssessmentEvents", literacyAssessmentEvents);
 
-    // Prepare chart data - average mastery score per day. The events are already ordered by timestamp.
+    // Generate a list of days from 30 days ago until now
+    List<String> dayList = new ArrayList<>();
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
-    Map<String, List<Float>> masteryScoresByDayMap = new LinkedHashMap<>();
+    Calendar calendar30DaysAgo = Calendar.getInstance();
+    calendar30DaysAgo.add(Calendar.DAY_OF_YEAR, -30);
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendar30DaysAgo.clone();
+    while (!day.after(calendarNow)) {
+      dayList.add(simpleDateFormat.format(day.getTime()));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("dayList", dayList);
+
+    // Group the events by sound. The events are already ordered by timestamp.
+    Map<Long, List<LiteracyAssessmentEvent>> eventsBySoundIdMap = new TreeMap<>();
     for (LiteracyAssessmentEvent event : literacyAssessmentEvents) {
-      if (event.getMasteryScore() != null) {
-        String eventDay = simpleDateFormat.format(event.getTimestamp().getTime());
-        masteryScoresByDayMap.computeIfAbsent(eventDay, day -> new ArrayList<>()).add(event.getMasteryScore());
+      Long soundId = extractSoundId(event.getAdditionalData());
+      if ((soundId != null) && (event.getMasteryScore() != null)) {
+        eventsBySoundIdMap.computeIfAbsent(soundId, id -> new ArrayList<>()).add(event);
       }
     }
-    List<Double> averageMasteryScoreList = masteryScoresByDayMap.values().stream()
-        .map(masteryScores -> masteryScores.stream().collect(Collectors.averagingDouble(Float::doubleValue)))
-        .collect(Collectors.toList());
-    model.addAttribute("dayList", masteryScoresByDayMap.keySet());
-    model.addAttribute("averageMasteryScoreList", averageMasteryScoreList);
+
+    // Prepare one dataset per sound, with mastery per day
+    Map<String, List<Float>> datasets = new LinkedHashMap<>();
+    eventsBySoundIdMap.forEach((soundId, soundEvents) -> {
+      List<Float> masteryPerDayList = new ArrayList<>();
+      Calendar lastDayOfEvents = (Calendar) calendar30DaysAgo.clone();
+      while (!lastDayOfEvents.after(calendarNow)) {
+        // Lookup assessment events up until this day
+        List<AssessmentEventGson> assessmentEventGsons = new ArrayList<>();
+        for (LiteracyAssessmentEvent event : soundEvents) {
+          if (event.getTimestamp().before(lastDayOfEvents)) {
+            AssessmentEventGson assessmentEventGson = new LiteracyAssessmentEventGson();
+            assessmentEventGson.setTimestamp(event.getTimestamp());
+            assessmentEventGson.setMasteryScore(event.getMasteryScore());
+            assessmentEventGsons.add(assessmentEventGson);
+          }
+        }
+        // The events are queried oldest first, but SpacedRepetitionHelper expects the newest first
+        Collections.reverse(assessmentEventGsons);
+        masteryPerDayList.add(SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents));
+
+        lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
+      }
+      datasets.put(getLabel(soundId), masteryPerDayList);
+    });
+    model.addAttribute("datasets", datasets);
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
 
     return "analytics/students/phonemic-awareness";
+  }
+
+  /**
+   * E.g. "/ʃ/"
+   */
+  private String getLabel(Long soundId) {
+    Sound sound = soundDao.read(soundId);
+    if (sound == null) {
+      return "Sound #" + soundId;
+    }
+    return "/" + sound.getValueIpa() + "/";
+  }
+
+  private static Long extractSoundId(String additionalData) {
+    if (additionalData == null) {
+      return null;
+    }
+    try {
+      return new JSONObject(additionalData).getLong("sound_id");
+    } catch (JSONException e) {
+      return null;
+    }
   }
 }
