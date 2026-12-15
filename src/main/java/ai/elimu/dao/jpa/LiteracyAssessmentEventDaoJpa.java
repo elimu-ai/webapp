@@ -38,7 +38,7 @@ public class LiteracyAssessmentEventDaoJpa extends GenericDaoJpa<LiteracyAssessm
         "FROM LiteracyAssessmentEvent event " +
         "WHERE event.androidId = :androidId " +
         "AND event.literacySkill = :literacySkill " +
-        "ORDER BY event.timestamp", LiteracyAssessmentEvent.class)
+        "ORDER BY event.timestamp DESC", LiteracyAssessmentEvent.class)
         .setParameter("androidId", androidId)
         .setParameter("literacySkill", literacySkill)
         .getResultList();

@@ -14,7 +14,6 @@ import ai.elimu.util.AnalyticsHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +60,7 @@ public class StudentPhonemicAwarenessController {
     }
     model.addAttribute("dayList", dayList);
 
-    // Group the events by sound. The events are already ordered by timestamp.
+    // Group the events by sound. The events are already ordered by timestamp, newest first.
     Map<Long, List<LiteracyAssessmentEvent>> eventsBySoundIdMap = new TreeMap<>();
     for (LiteracyAssessmentEvent event : literacyAssessmentEvents) {
       Long soundId = extractSoundId(event.getAdditionalData());
@@ -86,8 +85,6 @@ public class StudentPhonemicAwarenessController {
             assessmentEventGsons.add(assessmentEventGson);
           }
         }
-        // The events are queried oldest first, but SpacedRepetitionHelper expects the newest first
-        Collections.reverse(assessmentEventGsons);
         masteryPerDayList.add(SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents));
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
