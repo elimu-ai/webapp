@@ -38,7 +38,7 @@ public class NumeracyAssessmentEventDaoJpa extends GenericDaoJpa<NumeracyAssessm
         "FROM NumeracyAssessmentEvent event " +
         "WHERE event.androidId = :androidId " +
         "AND event.numeracySkill = :numeracySkill " +
-        "ORDER BY event.timestamp", NumeracyAssessmentEvent.class)
+        "ORDER BY event.timestamp DESC", NumeracyAssessmentEvent.class)
         .setParameter("androidId", androidId)
         .setParameter("numeracySkill", numeracySkill)
         .getResultList();

@@ -13,7 +13,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +60,7 @@ public class StudentOralCountingController {
     }
     model.addAttribute("dayList", dayList);
 
-    // Group the events by number sequence, shortest first. The events are already ordered by timestamp.
+    // Group the events by number sequence, shortest first. The events are already ordered by timestamp, newest first.
     Map<List<Integer>, List<NumeracyAssessmentEvent>> eventsByNumberValuesMap = new TreeMap<>(
         (first, second) -> first.size() != second.size()
             ? Integer.compare(first.size(), second.size())
@@ -89,8 +88,6 @@ public class StudentOralCountingController {
             assessmentEventGsons.add(assessmentEventGson);
           }
         }
-        // The events are queried oldest first, but SpacedRepetitionHelper expects the newest first
-        Collections.reverse(assessmentEventGsons);
         masteryPerDayList.add(SpacedRepetitionHelper.getRecallProbability(assessmentEventGsons, lastDayOfEvents));
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
