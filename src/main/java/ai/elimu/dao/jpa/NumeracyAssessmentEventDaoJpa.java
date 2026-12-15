@@ -4,6 +4,7 @@ import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
+import ai.elimu.model.v2.enums.content.NumeracySkill;
 import jakarta.persistence.NoResultException;
 import java.util.Calendar;
 import java.util.List;
@@ -28,6 +29,19 @@ public class NumeracyAssessmentEventDaoJpa extends GenericDaoJpa<NumeracyAssessm
       logger.info("NumeracyAssessmentEvent (" + timestamp.getTime() + ", " + androidId + ", " + packageName + ") was not found");
       return null;
     }
+  }
+
+  @Override
+  public List<NumeracyAssessmentEvent> readAll(String androidId, NumeracySkill numeracySkill) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM NumeracyAssessmentEvent event " +
+        "WHERE event.androidId = :androidId " +
+        "AND event.numeracySkill = :numeracySkill " +
+        "ORDER BY event.timestamp", NumeracyAssessmentEvent.class)
+        .setParameter("androidId", androidId)
+        .setParameter("numeracySkill", numeracySkill)
+        .getResultList();
   }
 
   @Override

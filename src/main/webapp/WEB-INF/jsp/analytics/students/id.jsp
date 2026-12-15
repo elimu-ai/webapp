@@ -71,7 +71,14 @@
                     <c:forEach var="numeracySkill" items="${numeracySkills}">
                         <tr>
                             <td>
-                                ${numeracySkill}
+                                <c:choose>
+                                    <c:when test="${numeracySkill == 'ORAL_COUNTING'}">
+                                        <a href="<spring:url value='/analytics/students/${student.id}/${numeracySkill}' />">${numeracySkill}</a>
+                                    </c:when>
+                                    <c:otherwise>
+                                        ${numeracySkill}
+                                    </c:otherwise>
+                                </c:choose>
                             </td>
                             <td>
                                 0%
