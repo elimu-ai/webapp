@@ -3,6 +3,10 @@
 </content:title>
 
 <content:section cssId="studentLetterIdentificationPage">
+    <p>
+        <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
+    </p>
+    
     <h5>LETTER_IDENTIFICATION assessment events (${fn:length(literacyAssessmentEvents)})</h5>
     <div class="card-panel">
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
