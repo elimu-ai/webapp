@@ -12,6 +12,7 @@ import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
+import ai.elimu.util.AnalyticsHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -99,6 +100,9 @@ public class StudentLetterIdentificationController {
       masteryPerDayList.add(0.2); // Placeholder value - replace with actual mastery data
     }
     model.addAttribute("masteryPerDayList", masteryPerDayList);
+
+    student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
+    model.addAttribute("student", student);
 
     return "analytics/students/LETTER_IDENTIFICATION";
   }
