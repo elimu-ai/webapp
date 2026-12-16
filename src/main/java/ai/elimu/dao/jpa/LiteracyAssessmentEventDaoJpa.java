@@ -45,6 +45,17 @@ public class LiteracyAssessmentEventDaoJpa extends GenericDaoJpa<LiteracyAssessm
   }
 
   @Override
+  public List<LiteracyAssessmentEvent> readAll(String androidId) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM LiteracyAssessmentEvent event " +
+        "WHERE event.androidId = :androidId " +
+        "ORDER BY event.timestamp, event.id", LiteracyAssessmentEvent.class)
+        .setParameter("androidId", androidId)
+        .getResultList();
+  }
+
+  @Override
   public List<LiteracyAssessmentEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException {
     return em.createQuery(
         "SELECT event " +

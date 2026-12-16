@@ -14,5 +14,7 @@ public interface LiteracyAssessmentEventDao extends GenericDao<LiteracyAssessmen
 
   List<LiteracyAssessmentEvent> readAll(String androidId, LiteracySkill literacySkill) throws DataAccessException;
 
+  List<LiteracyAssessmentEvent> readAll(String androidId) throws DataAccessException;
+
   List<LiteracyAssessmentEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException;
 }
