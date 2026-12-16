@@ -42,6 +42,13 @@
                         legend: {
                             display: false
                         }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                format: { style: 'percent' }
+                            }
+                        }
                     }
                 }
             };
