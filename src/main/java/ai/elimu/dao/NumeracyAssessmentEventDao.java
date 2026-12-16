@@ -14,5 +14,7 @@ public interface NumeracyAssessmentEventDao extends GenericDao<NumeracyAssessmen
 
   List<NumeracyAssessmentEvent> readAll(String androidId, NumeracySkill numeracySkill) throws DataAccessException;
 
+  List<NumeracyAssessmentEvent> readAll(String androidId) throws DataAccessException;
+
   List<NumeracyAssessmentEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException;
 }

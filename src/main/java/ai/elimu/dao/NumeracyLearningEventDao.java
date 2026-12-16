@@ -11,5 +11,7 @@ public interface NumeracyLearningEventDao extends GenericDao<NumeracyLearningEve
 
   NumeracyLearningEvent read(Calendar timestamp, String androidId, String packageName) throws DataAccessException;
 
+  List<NumeracyLearningEvent> readAll(String androidId) throws DataAccessException;
+
   List<NumeracyLearningEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException;
 }

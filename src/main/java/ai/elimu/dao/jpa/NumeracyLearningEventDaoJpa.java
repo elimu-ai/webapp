@@ -31,6 +31,17 @@ public class NumeracyLearningEventDaoJpa extends GenericDaoJpa<NumeracyLearningE
   }
 
   @Override
+  public List<NumeracyLearningEvent> readAll(String androidId) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM NumeracyLearningEvent event " +
+        "WHERE event.androidId = :androidId " +
+        "ORDER BY event.timestamp, event.id", NumeracyLearningEvent.class)
+        .setParameter("androidId", androidId)
+        .getResultList();
+  }
+
+  @Override
   public List<NumeracyLearningEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException {
     return em.createQuery(
         "SELECT event " +
