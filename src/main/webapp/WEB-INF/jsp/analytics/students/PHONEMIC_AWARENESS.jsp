@@ -78,7 +78,14 @@
                             v${literacyAssessmentEvent.packageVersion}
                         </td>
                         <td>
-                            ${literacyAssessmentEvent.masteryScore}
+                            <c:choose>
+                                <c:when test="${literacyAssessmentEvent.masteryScore != null && literacyAssessmentEvent.masteryScore < 0.5}">
+                                    <span data-badge-caption="${literacyAssessmentEvent.masteryScore}" class="new badge orange darken-2"></span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span data-badge-caption="${literacyAssessmentEvent.masteryScore}" class="new badge blue lighten-2"></span>
+                                </c:otherwise>
+                            </c:choose>
                         </td>
                         <td>
                             ${literacyAssessmentEvent.timeSpentMs}

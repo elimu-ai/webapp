@@ -78,7 +78,14 @@
                             v${numeracyAssessmentEvent.packageVersion}
                         </td>
                         <td>
-                            ${numeracyAssessmentEvent.masteryScore}
+                            <c:choose>
+                                <c:when test="${numeracyAssessmentEvent.masteryScore != null && numeracyAssessmentEvent.masteryScore < 0.5}">
+                                    <span data-badge-caption="${numeracyAssessmentEvent.masteryScore}" class="new badge orange darken-2"></span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span data-badge-caption="${numeracyAssessmentEvent.masteryScore}" class="new badge blue lighten-2"></span>
+                                </c:otherwise>
+                            </c:choose>
                         </td>
                         <td>
                             ${numeracyAssessmentEvent.timeSpentMs}
