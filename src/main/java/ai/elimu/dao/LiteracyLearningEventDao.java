@@ -11,5 +11,7 @@ public interface LiteracyLearningEventDao extends GenericDao<LiteracyLearningEve
 
   LiteracyLearningEvent read(Calendar timestamp, String androidId, String packageName) throws DataAccessException;
 
+  List<LiteracyLearningEvent> readAll(String androidId) throws DataAccessException;
+
   List<LiteracyLearningEvent> readAll(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) throws DataAccessException;
 }
