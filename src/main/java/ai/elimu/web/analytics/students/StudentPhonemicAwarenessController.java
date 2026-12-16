@@ -96,7 +96,7 @@ public class StudentPhonemicAwarenessController {
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
 
-    return "analytics/students/phonemic-awareness";
+    return "analytics/students/PHONEMIC_AWARENESS";
   }
 
   /**
