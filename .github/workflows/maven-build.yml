@@ -19,7 +19,11 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: ${{ matrix.java }}
-        cache: maven
+    - uses: actions/cache@v6
+      with:
+        path: ~/.m2/repository
+        key: maven-regression-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+        restore-keys: maven-regression-${{ runner.os }}-
     - run: mvn clean
     - run: mvn compile
     - run: mvn package -P Jspc
