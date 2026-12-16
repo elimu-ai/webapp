@@ -40,7 +40,17 @@ public abstract class AssessmentEvent extends BaseEntity {
   private String packageName;
 
   /**
-   * This field will only be populated if a corresponding {@link Application} can be 
+   * The {@code versionCode} of the app (see {@link #packageName}) that reported the event.
+   * E.g. {@code 1002003}.
+   * <p>
+   * Will be {@code null} for events that were stored before this field was introduced.
+   * <p>
+   * See https://developer.android.com/reference/android/content/pm/PackageInfo#versionCode
+   */
+  private Integer versionCode;
+
+  /**
+   * This field will only be populated if a corresponding {@link Application} can be
    * found in the database for the {@link #packageName}.
    */
   @ManyToOne
