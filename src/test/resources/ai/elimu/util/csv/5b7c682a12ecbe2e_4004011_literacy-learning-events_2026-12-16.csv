@@ -1,3 +1,3 @@
-id,timestamp,package_name,version_code,additional_data,research_experiment,experiment_group,literacy_skill
+id,timestamp,package_name,package_version,additional_data,research_experiment,experiment_group,literacy_skill
 1,1796108400,ai.elimu.herufi,1002003,,0,1,3
-2,1796108460,ai.elimu.maneno,0,"{'word_id':1}",0,1,7
+2,1796108460,ai.elimu.maneno,2000067,"{'word_id':1}",0,1,7

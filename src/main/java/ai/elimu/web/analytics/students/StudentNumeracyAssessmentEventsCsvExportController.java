@@ -51,7 +51,7 @@ public class StudentNumeracyAssessmentEventsCsvExportController {
             "id",
             "timestamp",
             "package_name",
-            "version_code",
+            "package_version",
             "mastery_score",
             "time_spent_ms",
             "additional_data",

@@ -60,7 +60,7 @@ public class StudentLiteracyLearningEventsCsvExportControllerTest {
     MockHttpServletResponse response = get(student.getId());
     assertEquals(HttpStatus.OK.value(), response.getStatus());
     assertEquals(
-        "id,timestamp,package_name,version_code,additional_data,research_experiment,experiment_group,literacy_skill\r\n"
+        "id,timestamp,package_name,package_version,additional_data,research_experiment,experiment_group,literacy_skill\r\n"
             + event.getId() + ",1700000000000,ai.elimu.test,1002003,"
             + "\"{'a': 1, 'b': 2}\"," + event.getResearchExperiment() + ",TREATMENT,LETTER_IDENTIFICATION\r\n",
         response.getContentAsString()
