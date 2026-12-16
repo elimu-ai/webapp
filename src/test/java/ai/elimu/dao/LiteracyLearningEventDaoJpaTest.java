@@ -40,12 +40,14 @@ public class LiteracyLearningEventDaoJpaTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName(packageName);
+    event.setVersionCode(1002003);
     event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
     literacyLearningEventDao.create(event);
 
     existingEvent = literacyLearningEventDao.read(timestamp, androidId, packageName);
     assertNotNull(existingEvent);
     assertEquals(LiteracySkill.PHONEMIC_AWARENESS, existingEvent.getLiteracySkill());
+    assertEquals(1002003, existingEvent.getVersionCode());
   }
 
   @Test
