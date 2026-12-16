@@ -57,6 +57,9 @@ import java.util.Calendar;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import ai.elimu.web.servlet.LetterSoundLearningSimulator.LearnerType;
 
 import jakarta.persistence.Entity;
 import lombok.extern.slf4j.Slf4j;
@@ -162,7 +165,49 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         contributor.setRoles(new HashSet<>(Arrays.asList(Role.CONTRIBUTOR)));
         webApplicationContext.getBean(ContributorDao.class).create(contributor);
 
-        new HindiContentPopulator().populate(webApplicationContext);
+        List<LetterSound> letterSounds = new HindiContentPopulator().populate(webApplicationContext);
+
+        List<LetterSoundLearningSimulator.Candidate> candidates = letterSounds.stream()
+                .map(letterSound -> new LetterSoundLearningSimulator.Candidate(
+                        letterSound.getId(),
+                        letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining()),
+                        letterSound.getSounds().stream().map(Sound::getValueIpa).collect(Collectors.joining()),
+                        letterSound.getUsageCount()
+                ))
+                .toList();
+
+        StudentDao studentDao = webApplicationContext.getBean(StudentDao.class);
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
+        Calendar now = Calendar.getInstance();
+        for (LearnerType learnerType : LearnerType.values()) {
+            int studentNumber = learnerType.ordinal() + 1;
+            Student student = new Student();
+            student.setAndroidId("e387e3870000000" + studentNumber);
+            studentDao.create(student);
+
+            List<LetterSoundLearningSimulator.Answer> answers =
+                    new LetterSoundLearningSimulator(candidates, learnerType, studentNumber).simulate(now);
+            log.info("Student #" + student.getId() + " (" + learnerType + "): storing " + answers.size() + " assessment events");
+            for (LetterSoundLearningSimulator.Answer answer : answers) {
+                LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+                event.setTimestamp(answer.timestamp());
+                event.setAndroidId(student.getAndroidId());
+                event.setPackageName("ai.elimu.herufi");
+                event.setMasteryScore(answer.masteryScore());
+                event.setTimeSpentMs(answer.timeSpentMs());
+                event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+                event.setExperimentGroup(ExperimentGroup.values()[learnerType.ordinal() % 2]);
+                event.setLiteracySkill(LiteracySkill.LETTER_IDENTIFICATION);
+                JSONObject additionalData = new JSONObject();
+                additionalData.put("letter_sound_id", String.valueOf(answer.correct().id()));
+                additionalData.put("selected_letters", answer.selected().letters());
+                additionalData.put("offered_letters", answer.offered().stream()
+                        .map(LetterSoundLearningSimulator.Candidate::letters)
+                        .toList());
+                event.setAdditionalData(additionalData.toString());
+                literacyAssessmentEventDao.create(event);
+            }
+        }
     }
 
     /**
