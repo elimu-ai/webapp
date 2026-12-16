@@ -14,12 +14,12 @@
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
-        <canvas id="numberSequenceMasteryChart"></canvas>
+        <canvas id="chart"></canvas>
         <script>
             const labels = [
                 <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
             ];
-            new Chart(document.getElementById('numberSequenceMasteryChart'), {
+            new Chart(document.getElementById('chart'), {
                 type: 'line',
                 data: {
                     labels: labels,
