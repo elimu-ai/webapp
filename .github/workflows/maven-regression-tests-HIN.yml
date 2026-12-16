@@ -15,7 +15,11 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: 17
-          cache: maven
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-regression-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+          restore-keys: maven-regression-${{ runner.os }}-
       - run: mvn verify -P regression-test-rest -D base.url=http://hin.elimu.ai
 
   test_ui:
@@ -27,5 +31,9 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: 17
-          cache: maven
+      - uses: actions/cache@v6
+        with:
+          path: ~/.m2/repository
+          key: maven-regression-${{ runner.os }}-${{ hashFiles('pom.xml') }}
+          restore-keys: maven-regression-${{ runner.os }}-
       - run: mvn verify -P regression-test-ui -D base.url=http://hin.elimu.ai -D headless=true
