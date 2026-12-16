@@ -1,5 +1,5 @@
 <content:title>
-    🎓 Student #${student.id} - ORAL_COUNTING
+    Student #${student.id} - 🔢 ORAL_COUNTING
 </content:title>
 
 <content:section cssId="studentOralCountingPage">
@@ -7,8 +7,11 @@
         <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
     </p>
 
-    <h5>Mastery per number sequence over time</h5>
+    <h4>🔢 ORAL_COUNTING</h4>
+
     <div class="card-panel">
+        <h5>Mastery per number sequence</h5>
+
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
         <canvas id="numberSequenceMasteryChart"></canvas>
@@ -52,8 +55,9 @@
         </script>
     </div>
 
-    <h5>Numeracy assessment events (${fn:length(numeracyAssessmentEvents)})</h5>
     <div class="card-panel">
+        <h5>Assessment events (${fn:length(numeracyAssessmentEvents)})</h5>
+
         <table class="bordered highlight">
             <thead>
                 <th><code>timestamp</code></th>

@@ -1,5 +1,5 @@
 <content:title>
-    🎓 Student #${student.id} - PHONEMIC_AWARENESS
+    Student #${student.id} - 🎼 PHONEMIC_AWARENESS
 </content:title>
 
 <content:section cssId="studentPhonemicAwarenessPage">
@@ -7,8 +7,11 @@
         <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
     </p>
 
-    <h5>Mastery per sound over time</h5>
+    <h4>🎼 PHONEMIC_AWARENESS</h4>
+
     <div class="card-panel">
+        <h5>Mastery per sound</h5>
+
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
         <canvas id="soundMasteryChart"></canvas>
@@ -57,8 +60,9 @@
         </script>
     </div>
 
-    <h5>Literacy assessment events (${fn:length(literacyAssessmentEvents)})</h5>
     <div class="card-panel">
+        <h5>Assessment events (${fn:length(literacyAssessmentEvents)})</h5>
+
         <table class="bordered highlight">
             <thead>
                 <th><code>timestamp</code></th>

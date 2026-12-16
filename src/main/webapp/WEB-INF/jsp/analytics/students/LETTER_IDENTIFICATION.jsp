@@ -1,14 +1,17 @@
 <content:title>
-    🎓 Student #${student.id} - LETTER_IDENTIFICATION
+    Student #${student.id} - 🔡 LETTER_IDENTIFICATION
 </content:title>
 
 <content:section cssId="studentLetterIdentificationPage">
     <p>
         <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
     </p>
-    
-    <h5>LETTER_IDENTIFICATION assessment events (${fn:length(literacyAssessmentEvents)})</h5>
+
+    <h4>🔡 LETTER_IDENTIFICATION</h4>
+
     <div class="card-panel">
+        <h5>Mastery per sound-to-letter correspondence</h5>
+
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
         <canvas id="chart"></canvas>
@@ -61,6 +64,8 @@
         </script>
 
         <div class="divider" style="margin: 2em 0;"></div>
+
+        <h5>Assessment events (${fn:length(literacyAssessmentEvents)})</h5>
 
         <table class="bordered highlight">
             <thead>
