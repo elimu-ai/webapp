@@ -75,6 +75,7 @@
                         </td>
                         <td>
                             <code><c:out value="${literacyAssessmentEvent.packageName}" /></code>
+                            v${literacyAssessmentEvent.packageVersion}
                         </td>
                         <td>
                             ${literacyAssessmentEvent.masteryScore}
