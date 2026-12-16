@@ -66,7 +66,7 @@ public class StudentLiteracyAssessmentEventsCsvExportController {
           literacyAssessmentEvent.getId(),
           literacyAssessmentEvent.getTimestamp().getTimeInMillis(),
           literacyAssessmentEvent.getPackageName(),
-          literacyAssessmentEvent.getVersionCode(),
+          literacyAssessmentEvent.getPackageVersion(),
           literacyAssessmentEvent.getMasteryScore(),
           literacyAssessmentEvent.getTimeSpentMs(),
           literacyAssessmentEvent.getAdditionalData(),

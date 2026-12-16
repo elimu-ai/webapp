@@ -87,7 +87,7 @@ public class StudentNumeracyAssessmentEventsCsvExportControllerTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName("ai.elimu.test");
-    event.setVersionCode(1002003);
+    event.setPackageVersion(1002003);
     event.setMasteryScore(0.5f);
     event.setTimeSpentMs(15000L);
     event.setAdditionalData("{'a': 1, 'b': 2}");

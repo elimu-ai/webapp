@@ -64,7 +64,7 @@ public class CsvAnalyticsExtractionHelper {
                 String packageName = csvRecord.get("package_name");
                 literacyLearningEvent.setPackageName(packageName);
 
-                literacyLearningEvent.setVersionCode(extractVersionCode(csvRecord));
+                literacyLearningEvent.setPackageVersion(extractVersionCode(csvRecord));
 
                 String additionalData = csvRecord.get("additional_data");
                 if (StringUtils.isNotBlank(additionalData)) {
@@ -124,7 +124,7 @@ public class CsvAnalyticsExtractionHelper {
                 String packageName = csvRecord.get("package_name");
                 numeracyLearningEvent.setPackageName(packageName);
 
-                numeracyLearningEvent.setVersionCode(extractVersionCode(csvRecord));
+                numeracyLearningEvent.setPackageVersion(extractVersionCode(csvRecord));
 
                 String additionalData = csvRecord.get("additional_data");
                 if (StringUtils.isNotBlank(additionalData)) {
@@ -184,7 +184,7 @@ public class CsvAnalyticsExtractionHelper {
                 String packageName = csvRecord.get("package_name");
                 literacyAssessmentEvent.setPackageName(packageName);
 
-                literacyAssessmentEvent.setVersionCode(extractVersionCode(csvRecord));
+                literacyAssessmentEvent.setPackageVersion(extractVersionCode(csvRecord));
 
                 Float masteryScore = Float.valueOf(csvRecord.get("mastery_score"));
                 literacyAssessmentEvent.setMasteryScore(masteryScore);
@@ -250,7 +250,7 @@ public class CsvAnalyticsExtractionHelper {
                 String packageName = csvRecord.get("package_name");
                 numeracyAssessmentEvent.setPackageName(packageName);
 
-                numeracyAssessmentEvent.setVersionCode(extractVersionCode(csvRecord));
+                numeracyAssessmentEvent.setPackageVersion(extractVersionCode(csvRecord));
 
                 Float masteryScore = Float.valueOf(csvRecord.get("mastery_score"));
                 numeracyAssessmentEvent.setMasteryScore(masteryScore);

@@ -43,7 +43,7 @@ public class CsvAnalyticsExtractionHelperTest {
         assertNull(literacyLearningEvent.getAdditionalData());
         assertEquals(ResearchExperiment.EXP_0_WORD_EMOJIS, literacyLearningEvent.getResearchExperiment());
         assertEquals(ExperimentGroup.TREATMENT, literacyLearningEvent.getExperimentGroup());
-        assertNull(literacyLearningEvent.getVersionCode()); // No `version_code` column before version 4004011
+        assertNull(literacyLearningEvent.getPackageVersion()); // No `version_code` column before version 4004011
         assertEquals(LiteracySkill.PHONEMIC_AWARENESS, literacyLearningEvent.getLiteracySkill());
 
         literacyLearningEvent = literacyLearningEvents.get(1);
@@ -69,13 +69,13 @@ public class CsvAnalyticsExtractionHelperTest {
 
         LiteracyLearningEvent literacyLearningEvent = literacyLearningEvents.get(0);
         assertEquals("ai.elimu.herufi", literacyLearningEvent.getPackageName());
-        assertEquals(1002003, literacyLearningEvent.getVersionCode());
+        assertEquals(1002003, literacyLearningEvent.getPackageVersion());
         assertNull(literacyLearningEvent.getAdditionalData());
         assertEquals(LiteracySkill.PHONEMIC_AWARENESS, literacyLearningEvent.getLiteracySkill());
 
         literacyLearningEvent = literacyLearningEvents.get(1);
         assertEquals("ai.elimu.maneno", literacyLearningEvent.getPackageName());
-        assertEquals(0, literacyLearningEvent.getVersionCode());
+        assertEquals(0, literacyLearningEvent.getPackageVersion());
         assertEquals("{'word_id':1}", literacyLearningEvent.getAdditionalData());
         assertEquals(LiteracySkill.FAMILIAR_WORD_READING, literacyLearningEvent.getLiteracySkill());
     }

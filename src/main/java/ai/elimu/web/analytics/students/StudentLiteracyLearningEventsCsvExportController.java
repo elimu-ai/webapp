@@ -64,7 +64,7 @@ public class StudentLiteracyLearningEventsCsvExportController {
           literacyLearningEvent.getId(),
           literacyLearningEvent.getTimestamp().getTimeInMillis(),
           literacyLearningEvent.getPackageName(),
-          literacyLearningEvent.getVersionCode(),
+          literacyLearningEvent.getPackageVersion(),
           literacyLearningEvent.getAdditionalData(),
           literacyLearningEvent.getResearchExperiment(),
           literacyLearningEvent.getExperimentGroup(),
