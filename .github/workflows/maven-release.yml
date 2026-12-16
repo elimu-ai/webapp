@@ -45,8 +45,8 @@ jobs:
         run: |
           TAG=$(git describe --tags --abbrev=0)
           echo "TAG=$TAG"
-          echo "Wait 30 seconds..."
-          sleep 30
+          echo "Wait 60 seconds..."
+          sleep 60
           ARTIFACT_URL="https://jitpack.io/ai/elimu/webapp/${TAG}/webapp-${TAG}.pom"
           echo "Triggering JitPack build: $ARTIFACT_URL"
           # A single request starts the build. Do not retry (JitPack rate limits) or wait
