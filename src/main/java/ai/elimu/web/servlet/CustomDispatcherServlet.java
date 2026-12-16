@@ -32,6 +32,7 @@ import ai.elimu.entity.content.multimedia.Video;
 import ai.elimu.entity.contributor.Contributor;
 import ai.elimu.entity.enums.Role;
 import ai.elimu.model.v2.enums.Environment;
+import ai.elimu.model.v2.enums.Language;
 import ai.elimu.model.v2.enums.admin.ApplicationStatus;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
@@ -88,7 +89,11 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         
         if (EnvironmentContextLoaderListener.env == Environment.DEV) {
             createJpaSchemaExport();
-            populateDatabase(webApplicationContext);
+            if (Language.HIN.name().equals(ConfigHelper.getProperty("content.language"))) {
+                populateHindiDatabase(webApplicationContext);
+            } else {
+                populateDatabase(webApplicationContext);
+            }
         }
 
         return webApplicationContext;
@@ -143,6 +148,21 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         schemaExport.setDelimiter(";");
         schemaExport.setFormat(true);
         schemaExport.create(EnumSet.of(TargetType.SCRIPT), metadata);
+    }
+
+    /**
+     * Populate the database with Hindi content, for running the webapp on localhost with
+     * {@code content.language=HIN}.
+     */
+    private void populateHindiDatabase(WebApplicationContext webApplicationContext) {
+        log.info("populateHindiDatabase");
+
+        Contributor contributor = new Contributor();
+        contributor.setEmail("dev@elimu.ai");
+        contributor.setRoles(new HashSet<>(Arrays.asList(Role.CONTRIBUTOR)));
+        webApplicationContext.getBean(ContributorDao.class).create(contributor);
+
+        new HindiContentPopulator().populate(webApplicationContext);
     }
 
     /**
