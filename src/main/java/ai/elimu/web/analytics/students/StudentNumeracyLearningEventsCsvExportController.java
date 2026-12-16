@@ -64,7 +64,7 @@ public class StudentNumeracyLearningEventsCsvExportController {
           numeracyLearningEvent.getId(),
           numeracyLearningEvent.getTimestamp().getTimeInMillis(),
           numeracyLearningEvent.getPackageName(),
-          numeracyLearningEvent.getVersionCode(),
+          numeracyLearningEvent.getPackageVersion(),
           numeracyLearningEvent.getAdditionalData(),
           numeracyLearningEvent.getResearchExperiment(),
           numeracyLearningEvent.getExperimentGroup(),

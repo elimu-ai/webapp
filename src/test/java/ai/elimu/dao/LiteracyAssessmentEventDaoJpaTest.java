@@ -40,7 +40,7 @@ public class LiteracyAssessmentEventDaoJpaTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName(packageName);
-    event.setVersionCode(1002003);
+    event.setPackageVersion(1002003);
     event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
     event.setExperimentGroup(ExperimentGroup.values()[0]);
     event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
@@ -49,7 +49,7 @@ public class LiteracyAssessmentEventDaoJpaTest {
     existingEvent = literacyAssessmentEventDao.read(timestamp, androidId, packageName);
     assertNotNull(existingEvent);
     assertEquals(LiteracySkill.PHONEMIC_AWARENESS, existingEvent.getLiteracySkill());
-    assertEquals(1002003, existingEvent.getVersionCode());
+    assertEquals(1002003, existingEvent.getPackageVersion());
   }
 
   @Test

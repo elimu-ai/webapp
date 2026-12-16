@@ -66,7 +66,7 @@ public class StudentNumeracyAssessmentEventsCsvExportController {
           numeracyAssessmentEvent.getId(),
           numeracyAssessmentEvent.getTimestamp().getTimeInMillis(),
           numeracyAssessmentEvent.getPackageName(),
-          numeracyAssessmentEvent.getVersionCode(),
+          numeracyAssessmentEvent.getPackageVersion(),
           numeracyAssessmentEvent.getMasteryScore(),
           numeracyAssessmentEvent.getTimeSpentMs(),
           numeracyAssessmentEvent.getAdditionalData(),

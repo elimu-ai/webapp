@@ -87,7 +87,7 @@ public class StudentNumeracyLearningEventsCsvExportControllerTest {
     event.setTimestamp(timestamp);
     event.setAndroidId(androidId);
     event.setPackageName("ai.elimu.test");
-    event.setVersionCode(1002003);
+    event.setPackageVersion(1002003);
     event.setAdditionalData("{'a': 1, 'b': 2}");
     event.setResearchExperiment(ResearchExperiment.values()[0]);
     event.setExperimentGroup(ExperimentGroup.TREATMENT);

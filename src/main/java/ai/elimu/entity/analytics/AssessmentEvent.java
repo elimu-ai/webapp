@@ -47,7 +47,7 @@ public abstract class AssessmentEvent extends BaseEntity {
    * <p>
    * See https://developer.android.com/reference/android/content/pm/PackageInfo#versionCode
    */
-  private Integer versionCode;
+  private Integer packageVersion;
 
   /**
    * This field will only be populated if a corresponding {@link Application} can be
