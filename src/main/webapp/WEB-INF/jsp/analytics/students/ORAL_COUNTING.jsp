@@ -88,7 +88,7 @@
                             </c:choose>
                         </td>
                         <td>
-                            ${numeracyAssessmentEvent.timeSpentMs}
+                            <fmt:formatNumber value="${numeracyAssessmentEvent.timeSpentMs}" />
                         </td>
                         <td>
                             <code><c:out value="${numeracyAssessmentEvent.additionalData}" /></code>
