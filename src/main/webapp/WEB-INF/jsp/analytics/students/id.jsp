@@ -194,14 +194,14 @@
             data: {
                 labels: [<c:forEach var="day" items="${dayList}">'${day}',</c:forEach>],
                 datasets: [{
-                    label: 'masteryScore 0',
+                    label: 'Incorrect',
                     data: ${masteryScore0CountPerDayList},
                     backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
                     borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
                     borderWidth: 2,
                     fill: 'origin'
                 }, {
-                    label: 'masteryScore 1',
+                    label: 'Correct',
                     data: ${masteryScore1CountPerDayList},
                     backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                     borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
