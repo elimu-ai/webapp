@@ -19,6 +19,33 @@
             </thead>
             <tbody>
                 <tr>
+                    <td>🎓 Students</td>
+                    <c:set var="studentCount_TOTAL" value="${studentCount_CONTROL + studentCount_TREATMENT}" />
+                    <td>
+                        <c:choose>
+                            <c:when test="${studentCount_TOTAL > 0}">
+                                <div class="progress">
+                                    <div class="determinate" style="width: ${studentCount_CONTROL * 100 / studentCount_TOTAL}%"></div>
+                                </div>
+                                ${studentCount_CONTROL} (<fmt:formatNumber value="${studentCount_CONTROL / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                            </c:when>
+                            <c:otherwise>0</c:otherwise>
+                        </c:choose>
+                    </td>
+                    <td>
+                        <c:choose>
+                            <c:when test="${studentCount_TOTAL > 0}">
+                                <div class="progress">
+                                    <div class="determinate" style="width: ${studentCount_TREATMENT * 100 / studentCount_TOTAL}%"></div>
+                                </div>
+                                ${studentCount_TREATMENT} (<fmt:formatNumber value="${studentCount_TREATMENT / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                            </c:when>
+                            <c:otherwise>0</c:otherwise>
+                        </c:choose>
+                    </td>
+                </tr>
+
+                <tr>
                     <td>📚☑️ Literacy assessment events</td>
                     <td>
                         <div class="progress">
