@@ -1,13 +1,9 @@
 <content:title>
-    Student #${student.id} - 🎼 PHONEMIC_AWARENESS
+    🎼 PHONEMIC_AWARENESS
 </content:title>
 
 <content:section cssId="studentPhonemicAwarenessPage">
-    <p>
-        <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
-    </p>
-
-    <h4>🎼 PHONEMIC_AWARENESS</h4>
+    <h4><content:gettitle /></h4>
 
     <div class="card-panel">
         <h5>Mastery per sound</h5>

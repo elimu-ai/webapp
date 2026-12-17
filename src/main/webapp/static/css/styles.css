@@ -191,19 +191,6 @@ nav .sidenav-trigger.show-on-large {
     background-color: #9575cd;
 }
 
-.btn.tokenButton {
-    border-radius: 32px;
-    background: linear-gradient(135deg, #b39ddb 0%, #9575cd 100%); /* deep-purple lighten-3 --> #9575cd deep-purple lighten-2 */
-}
-.nav-wrapper .btn.tokenButton {
-    background: linear-gradient(135deg, rgba(255,255,255, .4) 0%, rgba(255,255,255, .2) 100%);
-}
-
-.btn.tokenButtonSideNav, .btn.signOnBtn {
-    border-radius: 32px;
-    background: linear-gradient(135deg, #b39ddb 0%, #9575cd 100%); /* deep-purple lighten-3 --> #9575cd deep-purple lighten-2 */
-}
-
 .collection {
     border-radius: 8px;
 }
@@ -293,18 +280,8 @@ form {
 }
 
 @media screen and (max-width:1000px) {
-    .btn.tokenButton {
-        display: none;
-    }
-
     .contributor-name-wrapper {
         width: 30px;
-    }
-}
-
-@media screen and (min-width:1000px) {
-    .btn.tokenButtonSideNav {
-        display: none;
     }
 }
 

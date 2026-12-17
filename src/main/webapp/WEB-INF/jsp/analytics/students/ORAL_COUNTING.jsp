@@ -1,13 +1,9 @@
 <content:title>
-    Student #${student.id} - 🔢 ORAL_COUNTING
+    🔢 ORAL_COUNTING
 </content:title>
 
 <content:section cssId="studentOralCountingPage">
-    <p>
-        <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
-    </p>
-
-    <h4>🔢 ORAL_COUNTING</h4>
+    <h4><content:gettitle /></h4>
 
     <div class="card-panel">
         <h5>Mastery per number sequence</h5>
