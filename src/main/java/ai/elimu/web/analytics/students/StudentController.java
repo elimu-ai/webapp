@@ -1,10 +1,18 @@
 package ai.elimu.web.analytics.students;
 
+import ai.elimu.dao.LetterSoundDao;
+import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.StudentDao;
+import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.students.Student;
+import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
+import ai.elimu.util.LetterSoundMasteryHelper;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,7 +29,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class StudentController {
 
   private final StudentDao studentDao;
-
+  private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
+  private final LetterSoundDao letterSoundDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -34,6 +43,11 @@ public class StudentController {
     model.addAttribute("literacySkills", LiteracySkill.values());
     model.addAttribute("numeracySkills", NumeracySkill.values());
 
+    List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
+    List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
+    model.addAttribute("masteryPercentages", Map.of(
+        LiteracySkill.LETTER_IDENTIFICATION.name(),
+        LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance())));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
