@@ -9,6 +9,14 @@
 
     <h4>🔡 LETTER_IDENTIFICATION</h4>
 
+    <div class="card-panel center">
+        <p class="grey-text">Current mastery</p>
+        <h2 class="blue-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
+        <div class="progress">
+            <div class="determinate" style="width: ${masteryPercentage}%"></div>
+        </div>
+    </div>
+
     <div class="card-panel">
         <h5>Overall mastery</h5>
 

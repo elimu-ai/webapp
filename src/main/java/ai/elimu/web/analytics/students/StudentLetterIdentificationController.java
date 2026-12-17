@@ -107,6 +107,7 @@ public class StudentLetterIdentificationController {
       timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
     }
     model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
+    model.addAttribute("masteryPercentage", LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
