@@ -179,4 +179,52 @@
         </div>
     </div>
     <div style="clear: both;"></div>
+
+    <div class="col s12">
+        <h5 style="margin-top: 1em;">Literacy assessment events per day</h5>
+        <div class="card-panel">
+            <div style="position: relative; height: 22em;">
+                <canvas id="literacyAssessmentEventsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script>
+        new Chart(document.getElementById('literacyAssessmentEventsChart'), {
+            type: 'line',
+            data: {
+                labels: [<c:forEach var="day" items="${dayList}">'${day}',</c:forEach>],
+                datasets: [{
+                    label: 'masteryScore 0',
+                    data: ${masteryScore0CountPerDayList},
+                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
+                    borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
+                    borderWidth: 2,
+                    fill: 'origin'
+                }, {
+                    label: 'masteryScore 1',
+                    data: ${masteryScore1CountPerDayList},
+                    backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
+                    borderWidth: 2,
+                    fill: '-1'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                scales: {
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 </content:section>
