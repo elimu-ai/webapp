@@ -18,6 +18,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -64,9 +67,25 @@ public class ExperimentController {
     model.addAttribute("numeracyLearningEvents_TREATMENT", numeracyLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     
+    model.addAttribute("studentCount_CONTROL", countStudents(researchExperiment, ExperimentGroup.CONTROL));
+    model.addAttribute("studentCount_TREATMENT", countStudents(researchExperiment, ExperimentGroup.TREATMENT));
+
     addMasteryPerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
+  }
+
+  /**
+   * Counts the unique students (Android IDs) that have reported any type of event in the given experiment group.
+   */
+  private int countStudents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    Set<String> androidIds = Stream.of(
+        literacyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream().map(event -> event.getAndroidId()),
+        literacyLearningEventDao.readAll(researchExperiment, experimentGroup).stream().map(event -> event.getAndroidId()),
+        numeracyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream().map(event -> event.getAndroidId()),
+        numeracyLearningEventDao.readAll(researchExperiment, experimentGroup).stream().map(event -> event.getAndroidId())
+    ).flatMap(stream -> stream).collect(Collectors.toSet());
+    return androidIds.size();
   }
 
   /**
