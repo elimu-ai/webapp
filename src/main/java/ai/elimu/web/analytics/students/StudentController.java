@@ -2,14 +2,17 @@ package ai.elimu.web.analytics.students;
 
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
+import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
 import ai.elimu.util.AssessmentEventCountHelper;
+import ai.elimu.util.LearningEventCountHelper;
 import ai.elimu.util.LetterSoundMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -33,6 +36,7 @@ public class StudentController {
 
   private final StudentDao studentDao;
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
+  private final LiteracyLearningEventDao literacyLearningEventDao;
   private final LetterSoundDao letterSoundDao;
 
   @GetMapping
@@ -67,6 +71,9 @@ public class StudentController {
     List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
     model.addAttribute("masteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 0));
     model.addAttribute("masteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 1));
+
+    List<LiteracyLearningEvent> literacyLearningEvents = literacyLearningEventDao.readAll(student.getAndroidId());
+    model.addAttribute("literacyLearningEventCountPerDayList", LearningEventCountHelper.getEventCountPerDay(literacyLearningEvents, dayList));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);

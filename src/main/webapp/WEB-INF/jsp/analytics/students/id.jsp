@@ -227,4 +227,49 @@
             }
         });
     </script>
+
+    <div class="col s12">
+        <h5 style="margin-top: 1em;">Literacy learning events per day</h5>
+        <div class="card-panel">
+            <div style="position: relative; height: 22em;">
+                <canvas id="literacyLearningEventsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script>
+        new Chart(document.getElementById('literacyLearningEventsChart'), {
+            type: 'line',
+            data: {
+                labels: [<c:forEach var="day" items="${dayList}">'${day}',</c:forEach>],
+                datasets: [{
+                    label: 'Learning events',
+                    data: ${literacyLearningEventCountPerDayList},
+                    backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
+                    borderWidth: 2,
+                    fill: 'origin'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 </content:section>
