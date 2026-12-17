@@ -65,6 +65,40 @@
 
         <div class="divider" style="margin: 2em 0;"></div>
 
+        <h5>Correct letter-sounds per minute (clspm)</h5>
+
+        <canvas id="clspmChart"></canvas>
+        <script>
+            new Chart(document.getElementById('clspmChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'clspm',
+                        data: ${clspmPerDayList},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        spanGaps: true
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <div class="divider" style="margin: 2em 0;"></div>
+
         <h5>Assessment events (${fn:length(literacyAssessmentEvents)})</h5>
 
         <table class="bordered highlight">

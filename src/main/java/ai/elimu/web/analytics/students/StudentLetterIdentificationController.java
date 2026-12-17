@@ -13,6 +13,7 @@ import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
+import ai.elimu.util.LetterSoundSpeedHelper;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -64,6 +65,8 @@ public class StudentLetterIdentificationController {
     }
     log.info("dayList: " + dayList);
     model.addAttribute("dayList", dayList);
+
+    model.addAttribute("clspmPerDayList", LetterSoundSpeedHelper.getCorrectLetterSoundsPerMinute(literacyAssessmentEvents, dayList));
 
     // Prepare one dataset per letter-sound, with mastery per day
     Map<String, List<Float>> datasets = new HashMap<>();
