@@ -1,14 +1,22 @@
 package ai.elimu.web.analytics.research.experiments;
 
+import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
+import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
+import ai.elimu.model.v2.enums.content.LiteracySkill;
+import ai.elimu.util.ExperimentMasteryHelper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -29,6 +37,8 @@ public class ExperimentController {
   private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
 
   private final NumeracyLearningEventDao numeracyLearningEventDao;
+
+  private final LetterSoundDao letterSoundDao;
 
   
 
@@ -54,9 +64,40 @@ public class ExperimentController {
     model.addAttribute("numeracyLearningEvents_TREATMENT", numeracyLearningEventDao.readAll(researchExperiment, ExperimentGroup.TREATMENT));
 
     
-
-
+    addMasteryPerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
+  }
+
+  /**
+   * Adds the average LETTER_IDENTIFICATION mastery of each experiment group, per day from 30 days ago until now.
+   */
+  private void addMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
+    List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
+    List<LiteracyAssessmentEvent> events_CONTROL = readLetterIdentificationEvents(researchExperiment, ExperimentGroup.CONTROL);
+    List<LiteracyAssessmentEvent> events_TREATMENT = readLetterIdentificationEvents(researchExperiment, ExperimentGroup.TREATMENT);
+
+    List<String> dayList = new ArrayList<>();
+    List<Integer> masteryPerDayList_CONTROL = new ArrayList<>();
+    List<Integer> masteryPerDayList_TREATMENT = new ArrayList<>();
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendarNow.clone();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    while (!day.after(calendarNow)) {
+      dayList.add(simpleDateFormat.format(day.getTime()));
+      masteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageMasteryPercentage(events_CONTROL, letterSoundIds, day));
+      masteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageMasteryPercentage(events_TREATMENT, letterSoundIds, day));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("dayList", dayList);
+    model.addAttribute("masteryPerDayList_CONTROL", masteryPerDayList_CONTROL);
+    model.addAttribute("masteryPerDayList_TREATMENT", masteryPerDayList_TREATMENT);
+  }
+
+  private List<LiteracyAssessmentEvent> readLetterIdentificationEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    return literacyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.LETTER_IDENTIFICATION)
+        .toList();
   }
 }
