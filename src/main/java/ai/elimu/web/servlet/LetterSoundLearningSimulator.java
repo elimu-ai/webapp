@@ -30,9 +30,9 @@ class LetterSoundLearningSimulator {
   private static final int DAYS = 30;
 
   enum LearnerType {
-    AVERAGE(10, 0.30, 0.85),
-    FAST(12, 0.60, 0.95),
-    SLOW(6, 0.15, 0.70);
+    AVERAGE(10, 0.30, 0.85, 1.0),
+    FAST(12, 0.60, 0.95, 1 / 1.5),
+    SLOW(6, 0.15, 0.70, 1.5);
 
     /** The typical number of rounds played on a day of practice. */
     final int roundsPerDay;
@@ -40,11 +40,15 @@ class LetterSoundLearningSimulator {
     final double learningRate;
     /** The probability that the student practices on any given day. */
     final double attendance;
+    /** How long the student takes to answer a question, relative to the average student. */
+    final double responseTimeMultiplier;
 
-    LearnerType(int roundsPerDay, double learningRate, double attendance) {
+    LearnerType(int roundsPerDay, double learningRate, double attendance,
+        double responseTimeMultiplier) {
       this.roundsPerDay = roundsPerDay;
       this.learningRate = learningRate;
       this.attendance = attendance;
+      this.responseTimeMultiplier = responseTimeMultiplier;
     }
   }
 
@@ -107,7 +111,7 @@ class LetterSoundLearningSimulator {
       if (distractor == null) {
         continue;
       }
-      long timeSpentMs = 2_000 + random.nextInt(6_000);
+      long timeSpentMs = Math.round((2_000 + random.nextInt(6_000)) * learnerType.responseTimeMultiplier);
       clock.add(Calendar.MILLISECOND, (int) timeSpentMs);
 
       List<AssessmentEventGson> events = history.computeIfAbsent(correct.id(), id -> new ArrayList<>());

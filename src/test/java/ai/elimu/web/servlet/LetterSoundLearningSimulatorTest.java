@@ -56,6 +56,19 @@ public class LetterSoundLearningSimulatorTest {
     }
   }
 
+  private double averageTimeSpentMs(LearnerType learnerType) {
+    return simulate(learnerType, Calendar.getInstance()).stream()
+        .mapToLong(Answer::timeSpentMs)
+        .average()
+        .orElseThrow();
+  }
+
+  @Test
+  public void fasterLearnersRespondFaster() {
+    assertTrue(averageTimeSpentMs(LearnerType.FAST) < averageTimeSpentMs(LearnerType.AVERAGE));
+    assertTrue(averageTimeSpentMs(LearnerType.AVERAGE) < averageTimeSpentMs(LearnerType.SLOW));
+  }
+
   @Test
   public void fasterLearnersAreIntroducedToMoreLetterSounds() {
     assertTrue(countLetterSounds(LearnerType.FAST) > countLetterSounds(LearnerType.AVERAGE));
