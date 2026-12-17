@@ -1,13 +1,9 @@
 <content:title>
-    Student #${student.id} - 🔡 LETTER_IDENTIFICATION
+    🔡 LETTER_IDENTIFICATION
 </content:title>
 
 <content:section cssId="studentLetterIdentificationPage">
-    <p>
-        <a href="<spring:url value='/analytics/students/${student.id}' />">&larr; Student #${student.id}</a>
-    </p>
-
-    <h4>🔡 LETTER_IDENTIFICATION</h4>
+    <h4><content:gettitle /></h4>
 
     <div class="card-panel center">
         <p class="grey-text">Current mastery</p>
