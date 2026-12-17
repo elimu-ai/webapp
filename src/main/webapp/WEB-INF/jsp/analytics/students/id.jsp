@@ -20,6 +20,89 @@
             </div>
         </div>
     </div>
+    <div class="col s12 m7 l8">
+        <div class="row">
+            <div class="col s12">
+                <div class="card-panel">
+                    <h5 class="center" style="margin-top: 0;">Literacy skills</h5>
+                    <div style="position: relative; height: 22em;">
+                        <canvas id="literacySkillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12">
+                <div class="card-panel">
+                    <h5 class="center" style="margin-top: 0;">Numeracy skills</h5>
+                    <div style="position: relative; height: 22em;">
+                        <canvas id="numeracySkillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+        <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
+        <script>
+            function createSkillsChart(canvasId, skills, masteryPercentages, rgb) {
+                new Chart(document.getElementById(canvasId), {
+                    type: 'radar',
+                    data: {
+                        // Split on underscores, so that long skill names wrap onto multiple lines
+                        labels: skills.map((skill) => skill.split('_')),
+                        datasets: [{
+                            data: masteryPercentages,
+                            backgroundColor: 'rgba(' + rgb + ', 0.2)',
+                            borderColor: 'rgba(' + rgb + ', 0.8)',
+                            pointBackgroundColor: 'rgba(' + rgb + ', 0.8)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: (items) => skills[items[0].dataIndex],
+                                    label: (context) => context.parsed.r + '%'
+                                }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                min: 0,
+                                max: 100,
+                                ticks: {
+                                    stepSize: 25,
+                                    callback: (value) => value + '%'
+                                },
+                                pointLabels: {
+                                    font: {
+                                        size: 9
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            createSkillsChart(
+                'literacySkillsChart',
+                [<c:forEach var="literacySkill" items="${literacySkills}">'${literacySkill}',</c:forEach>],
+                [<c:forEach var="literacySkill" items="${literacySkills}">${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]},</c:forEach>],
+                '100,181,246' // #64b5f6 blue lighten-2
+            );
+            createSkillsChart(
+                'numeracySkillsChart',
+                [<c:forEach var="numeracySkill" items="${numeracySkills}">'${numeracySkill}',</c:forEach>],
+                [<c:forEach var="numeracySkill" items="${numeracySkills}">0,</c:forEach>],
+                '255,167,38' // #ffa726 orange lighten-1
+            );
+        </script>
+    </div>
     <div style="clear: both;"></div>
 
     <div class="col s6">
