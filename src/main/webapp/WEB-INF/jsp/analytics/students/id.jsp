@@ -44,12 +44,13 @@
                                     </c:otherwise>
                                 </c:choose>
                             </td>
+                            <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
                             <td>
-                                0%
+                                ${masteryPercentage}%
                             </td>
                             <td>
                                 <div class="progress">
-                                    <div class="determinate" style="width: 0%"></div>
+                                    <div class="determinate" style="width: ${masteryPercentage}%"></div>
                                 </div>
                             </td>
                         </tr>

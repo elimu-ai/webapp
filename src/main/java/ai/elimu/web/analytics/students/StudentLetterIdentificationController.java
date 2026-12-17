@@ -13,6 +13,7 @@ import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
+import ai.elimu.util.LetterSoundMasteryHelper;
 import ai.elimu.util.LetterSoundSpeedHelper;
 
 import java.text.SimpleDateFormat;
@@ -98,11 +99,15 @@ public class StudentLetterIdentificationController {
     }
     model.addAttribute("datasets", datasets);
 
-    List<Double> masteryPerDayList = new ArrayList<>();
-    for (int i = 0; i < dayList.size(); i++) {
-      masteryPerDayList.add(0.2); // Placeholder value - replace with actual mastery data
+    List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
+    List<Integer> overallMasteryPerDayList = new ArrayList<>();
+    Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
+    while (!timeOfMastery.after(calendarNow)) {
+      overallMasteryPerDayList.add(LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, timeOfMastery));
+      timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
     }
-    model.addAttribute("masteryPerDayList", masteryPerDayList);
+    model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
+    model.addAttribute("masteryPercentage", LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
