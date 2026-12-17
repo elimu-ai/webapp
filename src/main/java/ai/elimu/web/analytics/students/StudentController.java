@@ -9,7 +9,10 @@ import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
+import ai.elimu.util.AssessmentEventCountHelper;
 import ai.elimu.util.LetterSoundMasteryHelper;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +51,22 @@ public class StudentController {
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
         LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance())));
+
+    // Generate a list of days from 30 days ago until now
+    List<String> dayList = new ArrayList<>();
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    Calendar day = Calendar.getInstance();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    Calendar calendarNow = Calendar.getInstance();
+    while (!day.after(calendarNow)) {
+      dayList.add(simpleDateFormat.format(day.getTime()));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("dayList", dayList);
+
+    List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
+    model.addAttribute("masteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 0));
+    model.addAttribute("masteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 1));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
