@@ -85,4 +85,56 @@
             </tbody>
         </table>
     </div>
+
+    <div class="card-panel">
+        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
+        <p class="grey-text">Average of all students in each group</p>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+        <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
+        <canvas id="overallMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('overallMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${masteryPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.5
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${masteryPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.5
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
 </content:section>
