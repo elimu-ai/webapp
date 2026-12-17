@@ -24,7 +24,7 @@
         <div class="row">
             <div class="col s12">
                 <div class="card-panel">
-                    <h5 class="center" style="margin-top: 0;">Literacy skills</h5>
+                    <h5 class="center" style="margin-top: 0;">📚 Literacy skills</h5>
                     <div style="position: relative; height: 22em;">
                         <canvas id="literacySkillsChart"></canvas>
                     </div>
@@ -32,7 +32,7 @@
             </div>
             <div class="col s12">
                 <div class="card-panel">
-                    <h5 class="center" style="margin-top: 0;">Numeracy skills</h5>
+                    <h5 class="center" style="margin-top: 0;">🎲 Numeracy skills</h5>
                     <div style="position: relative; height: 22em;">
                         <canvas id="numeracySkillsChart"></canvas>
                     </div>
@@ -106,7 +106,7 @@
     <div style="clear: both;"></div>
 
     <div class="col s6">
-        <h5 style="margin-top: 1em;">Literacy skills</h5>
+        <h5 style="margin-top: 1em;">📚 Literacy skills</h5>
         <div class="card-panel">
             <table class="bordered highlight">
                 <thead>
@@ -143,7 +143,7 @@
         </div>
     </div>
     <div class="col s6">
-        <h5 style="margin-top: 1em;">Numeracy skills</h5>
+        <h5 style="margin-top: 1em;">🎲 Numeracy skills</h5>
         <div class="card-panel">
             <table class="bordered highlight">
                 <thead>
@@ -181,7 +181,7 @@
     <div style="clear: both;"></div>
 
     <div class="col s12">
-        <h5 style="margin-top: 1em;">Literacy assessment events per day</h5>
+        <h5 style="margin-top: 1em;">📚☑️ Literacy assessment events per day</h5>
         <div class="card-panel">
             <div style="position: relative; height: 22em;">
                 <canvas id="literacyAssessmentEventsChart"></canvas>
@@ -206,6 +206,7 @@
                     backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                     borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
                     borderWidth: 2,
+                    tension: 0.5,
                     fill: '-1'
                 }]
             },
@@ -229,7 +230,7 @@
     </script>
 
     <div class="col s12">
-        <h5 style="margin-top: 1em;">Literacy learning events per day</h5>
+        <h5 style="margin-top: 1em;">📚🧠 Literacy learning events per day</h5>
         <div class="card-panel">
             <div style="position: relative; height: 22em;">
                 <canvas id="literacyLearningEventsChart"></canvas>
@@ -247,6 +248,7 @@
                     backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                     borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
                     borderWidth: 2,
+                    tension: 0.5,
                     fill: 'origin'
                 }]
             },

@@ -36,24 +36,22 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>📖 Literacy assessment events</td>
+                    <td>📚☑️ Literacy assessment events</td>
                     <td>${literacyAssessmentEventCount}</td>
                 </tr>
                 <tr>
-                    <td>📖 Literacy learning events</td>
+                    <td>📚🧠 Literacy learning events</td>
                     <td>${literacyLearningEventCount}</td>
                 </tr>
 
                 <tr>
-                    <td>🧮 Numeracy assessment events</td>
+                    <td>🎲☑️ Numeracy assessment events</td>
                     <td>${numeracyAssessmentEventCount}</td>
                 </tr>
                 <tr>
-                    <td>🧮 Numeracy learning events</td>
+                    <td>🎲🧠 Numeracy learning events</td>
                     <td>${numeracyLearningEventCount}</td>
                 </tr>
-
-
             </tbody>
         </table>
     </div>

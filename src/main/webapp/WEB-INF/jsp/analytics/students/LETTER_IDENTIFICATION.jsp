@@ -11,14 +11,14 @@
 
     <div class="card-panel center">
         <p class="grey-text">Current mastery</p>
-        <h2 class="blue-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
+        <h2 class="deep-purple-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
         <div class="progress">
             <div class="determinate" style="width: ${masteryPercentage}%"></div>
         </div>
     </div>
 
     <div class="card-panel">
-        <h5>Overall mastery</h5>
+        <h5>Mastery over time</h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
@@ -36,7 +36,8 @@
                         data: ${overallMasteryPerDayList},
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                        borderWidth: 4
+                        borderWidth: 4,
+                        tension: 0.5
                     }]
                 },
                 options: {
@@ -129,6 +130,7 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
+                        tension: 0.5,
                         spanGaps: true
                     }]
                 },

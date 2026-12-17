@@ -19,7 +19,7 @@
             </thead>
             <tbody>
                 <tr>
-                    <td>📝 Literacy assessment events</td>
+                    <td>📚☑️ Literacy assessment events</td>
                     <td>
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_CONTROL) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
@@ -35,7 +35,7 @@
                 </tr>
 
                 <tr>
-                    <td>📖 Literacy learning events</td>
+                    <td>📚🧠 Literacy learning events</td>
                     <td>
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyLearningEvents_CONTROL) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
@@ -51,7 +51,7 @@
                 </tr>
 
                 <tr>
-                    <td>🧮 Numeracy assessment events</td>
+                    <td>🎲☑️ Numeracy assessment events</td>
                     <td>
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_CONTROL) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
@@ -67,7 +67,7 @@
                 </tr>
 
                 <tr>
-                    <td>🔢 Numeracy learning events</td>
+                    <td>🎲🧠 Numeracy learning events</td>
                     <td>
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_CONTROL) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
