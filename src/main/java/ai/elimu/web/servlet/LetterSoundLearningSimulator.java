@@ -111,10 +111,11 @@ class LetterSoundLearningSimulator {
       if (distractor == null) {
         continue;
       }
-      long timeSpentMs = Math.round((2_000 + random.nextInt(6_000)) * learnerType.responseTimeMultiplier);
+      List<AssessmentEventGson> events = history.computeIfAbsent(correct.id(), id -> new ArrayList<>());
+      long timeSpentMs = Math.round((2_000 + random.nextInt(6_000))
+          * learnerType.responseTimeMultiplier * practiceMultiplier(events.size()));
       clock.add(Calendar.MILLISECOND, (int) timeSpentMs);
 
-      List<AssessmentEventGson> events = history.computeIfAbsent(correct.id(), id -> new ArrayList<>());
       // With two options, a student who doesn't know the letter-sound is right half of the time
       double probabilityOfCorrect = 1 - 0.5 * Math.exp(-learnerType.learningRate * events.size());
       boolean isCorrect = random.nextDouble() < probabilityOfCorrect;
@@ -131,6 +132,14 @@ class LetterSoundLearningSimulator {
         queue.add(correct);
       }
     }
+  }
+
+  /**
+   * Responses get faster with practice: from 120% of the base response time the first time a
+   * letter-sound is presented, down towards 40% as it becomes automatic.
+   */
+  private double practiceMultiplier(int timesPresented) {
+    return 0.4 + 0.8 * Math.exp(-learnerType.learningRate * timesPresented);
   }
 
   private List<Candidate> unlocked(Calendar time) {

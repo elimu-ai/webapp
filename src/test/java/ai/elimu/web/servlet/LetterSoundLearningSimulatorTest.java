@@ -7,8 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import ai.elimu.web.servlet.LetterSoundLearningSimulator.Answer;
 import ai.elimu.web.servlet.LetterSoundLearningSimulator.Candidate;
 import ai.elimu.web.servlet.LetterSoundLearningSimulator.LearnerType;
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -67,6 +70,30 @@ public class LetterSoundLearningSimulatorTest {
   public void fasterLearnersRespondFaster() {
     assertTrue(averageTimeSpentMs(LearnerType.FAST) < averageTimeSpentMs(LearnerType.AVERAGE));
     assertTrue(averageTimeSpentMs(LearnerType.AVERAGE) < averageTimeSpentMs(LearnerType.SLOW));
+  }
+
+  @Test
+  public void responsesGetFasterWithPractice() {
+    for (LearnerType learnerType : LearnerType.values()) {
+      List<Answer> answers = simulate(learnerType, Calendar.getInstance());
+      // The first time each letter-sound is presented, compared to the 10th time and onwards
+      Map<Long, Integer> timesPresented = new HashMap<>();
+      List<Long> unpracticed = new ArrayList<>();
+      List<Long> practiced = new ArrayList<>();
+      for (Answer answer : answers) {
+        int count = timesPresented.merge(answer.correct().id(), 1, Integer::sum);
+        if (count == 1) {
+          unpracticed.add(answer.timeSpentMs());
+        } else if (count >= 10) {
+          practiced.add(answer.timeSpentMs());
+        }
+      }
+      assertTrue(average(practiced) < average(unpracticed), learnerType.name());
+    }
+  }
+
+  private double average(List<Long> values) {
+    return values.stream().mapToLong(Long::longValue).average().orElseThrow();
   }
 
   @Test
