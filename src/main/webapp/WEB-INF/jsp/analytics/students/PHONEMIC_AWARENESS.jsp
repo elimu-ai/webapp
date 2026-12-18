@@ -5,6 +5,14 @@
 <content:section cssId="studentPhonemicAwarenessPage">
     <h4><content:gettitle /></h4>
 
+    <div class="card-panel center">
+        <p class="grey-text">Current mastery</p>
+        <h2 class="deep-purple-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
+        <div class="progress">
+            <div class="determinate" style="width: ${masteryPercentage}%"></div>
+        </div>
+    </div>
+
     <div class="card-panel">
         <h5>Mastery per sound</h5>
 
