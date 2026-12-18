@@ -54,7 +54,8 @@
                             backgroundColor: 'rgba(' + rgb + ', 0.2)',
                             borderColor: 'rgba(' + rgb + ', 0.8)',
                             pointBackgroundColor: 'rgba(' + rgb + ', 0.8)',
-                            borderWidth: 2
+                            borderWidth: 2,
+                            tension: 0.5
                         }]
                     },
                     options: {

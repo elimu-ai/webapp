@@ -153,6 +153,7 @@
                     },
                     scales: {
                         y: {
+                            beginAtZero: true,
                             min: 0,
                             max: 100,
                             ticks: {
@@ -203,6 +204,7 @@
                     },
                     scales: {
                         y: {
+                            beginAtZero: true,
                             min: 0,
                             max: 100,
                             ticks: {

@@ -49,8 +49,7 @@
                     },
                     scales: {
                         y: {
-                            min: 0,
-                            max: 100,
+                            beginAtZero: true,
                             ticks: {
                                 callback: (value) => value + '%'
                             }
