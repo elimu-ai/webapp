@@ -114,7 +114,13 @@
     </div>
 
     <div class="card-panel">
-        <h5>🎼 PHONEMIC_AWARENESS - Overall mastery</h5>
+        <h5>
+            <c:set var="learningGainPercentage">
+                ${((phonemicAwarenessMasteryPerDayList_TREATMENT[fn:length(phonemicAwarenessMasteryPerDayList_TREATMENT) - 1] / phonemicAwarenessMasteryPerDayList_CONTROL[fn:length(phonemicAwarenessMasteryPerDayList_CONTROL) - 1]) - 1) * 100}
+            </c:set>
+            <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${learningGainPercentage}" maxFractionDigits="0" />%</b></span>
+            🎼 PHONEMIC_AWARENESS - Overall mastery
+        </h5>
         <p class="grey-text">Average of all students in each group</p>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
@@ -165,7 +171,13 @@
     </div>
 
     <div class="card-panel">
-        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
+        <h5>
+            <c:set var="learningGainPercentage">
+                ${((masteryPerDayList_TREATMENT[fn:length(masteryPerDayList_TREATMENT) - 1] / masteryPerDayList_CONTROL[fn:length(masteryPerDayList_CONTROL) - 1]) - 1) * 100}
+            </c:set>
+            <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${learningGainPercentage}" maxFractionDigits="0" />%</b></span>
+            🔡 LETTER_IDENTIFICATION - Overall mastery
+        </h5>
         <p class="grey-text">Average of all students in each group</p>
 
         <canvas id="overallMasteryChart"></canvas>
