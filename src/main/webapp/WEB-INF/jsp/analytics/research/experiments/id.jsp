@@ -174,7 +174,7 @@
 
     <div class="card-panel">
         <h5>
-            <c:if test="${(not empty phonemicAwarenessMasteryPerDayList_TREATMENT) && (not empty phonemicAwarenessMasteryPerDayList_CONTROL)}">
+            <c:if test="${(not empty masteryPerDayList_TREATMENT) && (not empty masteryPerDayList_CONTROL)}">
                 <c:set var="percentagePointGain">
                     ${(masteryPerDayList_TREATMENT[fn:length(masteryPerDayList_TREATMENT) - 1] - masteryPerDayList_CONTROL[fn:length(masteryPerDayList_CONTROL) - 1])}
                 </c:set>
