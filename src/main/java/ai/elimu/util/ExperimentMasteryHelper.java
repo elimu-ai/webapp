@@ -35,4 +35,29 @@ public class ExperimentMasteryHelper {
     }
     return sum / eventsPerStudent.size();
   }
+
+  /**
+   * Calculates the average overall phonemic awareness mastery of the students in a research
+   * experiment group at a given point in time (see {@link SoundMasteryHelper#getMasteryPercentage}).
+   *
+   * @param assessmentEvents The PHONEMIC_AWARENESS assessment events of all the students in the group, in any order
+   * @param soundIds The IDs of all the sounds in the database
+   * @param time The point in time to calculate the average mastery for. Students without any
+   *             events before this time count as 0%.
+   * @return The average mastery as a whole percentage (0-100), rounded down, or {@code null} if
+   *         there are no students in the group
+   */
+  public static Integer getAverageSoundMasteryPercentage(List<LiteracyAssessmentEvent> assessmentEvents, Collection<Long> soundIds, Calendar time) {
+    Map<String, List<LiteracyAssessmentEvent>> eventsPerStudent = assessmentEvents.stream()
+        .collect(Collectors.groupingBy(LiteracyAssessmentEvent::getAndroidId));
+    if (eventsPerStudent.isEmpty()) {
+      return null;
+    }
+
+    int sum = 0;
+    for (List<LiteracyAssessmentEvent> studentEvents : eventsPerStudent.values()) {
+      sum += SoundMasteryHelper.getMasteryPercentage(studentEvents, soundIds, time);
+    }
+    return sum / eventsPerStudent.size();
+  }
 }
