@@ -199,6 +199,7 @@
                     backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
                     borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
                     borderWidth: 2,
+                    tension: 0.5,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
