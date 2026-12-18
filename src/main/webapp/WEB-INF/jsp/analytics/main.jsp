@@ -37,20 +37,20 @@
             <tbody>
                 <tr>
                     <td>📚☑️ Literacy assessment events</td>
-                    <td>${literacyAssessmentEventCount}</td>
+                    <td><fmt:formatNumber value="${literacyAssessmentEventCount}" /></td>
                 </tr>
                 <tr>
                     <td>📚🧠 Literacy learning events</td>
-                    <td>${literacyLearningEventCount}</td>
+                    <td><fmt:formatNumber value="${literacyLearningEventCount}" /></td>
                 </tr>
 
                 <tr>
                     <td>🎲☑️ Numeracy assessment events</td>
-                    <td>${numeracyAssessmentEventCount}</td>
+                    <td><fmt:formatNumber value="${numeracyAssessmentEventCount}" /></td>
                 </tr>
                 <tr>
                     <td>🎲🧠 Numeracy learning events</td>
-                    <td>${numeracyLearningEventCount}</td>
+                    <td><fmt:formatNumber value="${numeracyLearningEventCount}" /></td>
                 </tr>
             </tbody>
         </table>

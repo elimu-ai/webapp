@@ -27,7 +27,7 @@
                                 <div class="progress">
                                     <div class="determinate" style="width: ${studentCount_CONTROL * 100 / studentCount_TOTAL}%"></div>
                                 </div>
-                                ${studentCount_CONTROL} (<fmt:formatNumber value="${studentCount_CONTROL / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                                <fmt:formatNumber value="${studentCount_CONTROL}" /> (<fmt:formatNumber value="${studentCount_CONTROL / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
                             </c:when>
                             <c:otherwise>0</c:otherwise>
                         </c:choose>
@@ -38,7 +38,7 @@
                                 <div class="progress">
                                     <div class="determinate" style="width: ${studentCount_TREATMENT * 100 / studentCount_TOTAL}%"></div>
                                 </div>
-                                ${studentCount_TREATMENT} (<fmt:formatNumber value="${studentCount_TREATMENT / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                                <fmt:formatNumber value="${studentCount_TREATMENT}" /> (<fmt:formatNumber value="${studentCount_TREATMENT / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
                             </c:when>
                             <c:otherwise>0</c:otherwise>
                         </c:choose>
@@ -51,13 +51,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_CONTROL) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(literacyAssessmentEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(literacyAssessmentEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_TREATMENT) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(literacyAssessmentEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(literacyAssessmentEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -67,13 +67,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyLearningEvents_CONTROL) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(literacyLearningEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(literacyLearningEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyLearningEvents_TREATMENT) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(literacyLearningEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(literacyLearningEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -83,13 +83,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_CONTROL) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(numeracyAssessmentEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(numeracyAssessmentEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_TREATMENT) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(numeracyAssessmentEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(numeracyAssessmentEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -99,13 +99,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_CONTROL) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(numeracyLearningEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(numeracyLearningEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_TREATMENT) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(numeracyLearningEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(numeracyLearningEvents_TREATMENT)}" />
                     </td>
                 </tr>
 

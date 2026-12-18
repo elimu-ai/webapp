@@ -14,7 +14,7 @@
     </div>
 
     <div class="card-panel">
-        <h5>Mastery over time</h5>
+        <h5>Overall mastery</h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
