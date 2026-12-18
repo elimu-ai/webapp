@@ -207,6 +207,49 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                 event.setAdditionalData(additionalData.toString());
                 literacyAssessmentEventDao.create(event);
             }
+
+            populatePhonemicAwarenessEvents(webApplicationContext, student, learnerType, now);
+        }
+    }
+
+    /**
+     * Generate PHONEMIC_AWARENESS assessment events for a student, as if reported by the sound-cards app
+     * (https://github.com/elimu-ai/sound-cards).
+     * <p>
+     * The events are simulated in the same way as the letter-sound events: Each round assesses the most
+     * frequent sounds that are not yet memorized, with two options per question.
+     */
+    private void populatePhonemicAwarenessEvents(WebApplicationContext webApplicationContext, Student student, LearnerType learnerType, Calendar now) {
+        // The sounds are identified by their IPA value (instead of the letters used for letter-sounds)
+        List<LetterSoundLearningSimulator.Candidate> candidates = webApplicationContext.getBean(SoundDao.class).readAll().stream()
+                .map(sound -> new LetterSoundLearningSimulator.Candidate(
+                        sound.getId(),
+                        sound.getValueIpa(),
+                        sound.getValueIpa(),
+                        sound.getUsageCount()
+                ))
+                .toList();
+
+        int studentNumber = learnerType.ordinal() + 1;
+        List<LetterSoundLearningSimulator.Answer> answers =
+                new LetterSoundLearningSimulator(candidates, learnerType, 100 + studentNumber).simulate(now);
+        log.info("Student #" + student.getId() + " (" + learnerType + "): storing " + answers.size() + " PHONEMIC_AWARENESS assessment events");
+
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
+        for (LetterSoundLearningSimulator.Answer answer : answers) {
+            LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+            event.setTimestamp(answer.timestamp());
+            event.setAndroidId(student.getAndroidId());
+            event.setPackageName("ai.elimu.soundcards");
+            event.setMasteryScore(answer.masteryScore());
+            event.setTimeSpentMs(answer.timeSpentMs());
+            event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+            event.setExperimentGroup(ExperimentGroup.values()[learnerType.ordinal() % 2]);
+            event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
+            JSONObject additionalData = new JSONObject();
+            additionalData.put("sound_id", answer.correct().id());
+            event.setAdditionalData(additionalData.toString());
+            literacyAssessmentEventDao.create(event);
         }
     }
 
