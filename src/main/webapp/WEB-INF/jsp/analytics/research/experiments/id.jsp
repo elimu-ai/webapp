@@ -115,10 +115,12 @@
 
     <div class="card-panel">
         <h5>
-            <c:set var="learningGainPercentage">
-                ${((phonemicAwarenessMasteryPerDayList_TREATMENT[fn:length(phonemicAwarenessMasteryPerDayList_TREATMENT) - 1] / phonemicAwarenessMasteryPerDayList_CONTROL[fn:length(phonemicAwarenessMasteryPerDayList_CONTROL) - 1]) - 1) * 100}
-            </c:set>
-            <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${learningGainPercentage}" maxFractionDigits="0" />%</b></span>
+            <c:if test="${(not empty phonemicAwarenessMasteryPerDayList_TREATMENT) && (not empty phonemicAwarenessMasteryPerDayList_CONTROL)}">
+                <c:set var="percentagePointGain">
+                    ${(phonemicAwarenessMasteryPerDayList_TREATMENT[fn:length(phonemicAwarenessMasteryPerDayList_TREATMENT) - 1] - phonemicAwarenessMasteryPerDayList_CONTROL[fn:length(phonemicAwarenessMasteryPerDayList_CONTROL) - 1])}
+                </c:set>
+                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+            </c:if>
             🎼 PHONEMIC_AWARENESS - Overall mastery
         </h5>
         <p class="grey-text">Average of all students in each group</p>
@@ -172,10 +174,12 @@
 
     <div class="card-panel">
         <h5>
-            <c:set var="learningGainPercentage">
-                ${((masteryPerDayList_TREATMENT[fn:length(masteryPerDayList_TREATMENT) - 1] / masteryPerDayList_CONTROL[fn:length(masteryPerDayList_CONTROL) - 1]) - 1) * 100}
-            </c:set>
-            <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${learningGainPercentage}" maxFractionDigits="0" />%</b></span>
+            <c:if test="${(not empty phonemicAwarenessMasteryPerDayList_TREATMENT) && (not empty phonemicAwarenessMasteryPerDayList_CONTROL)}">
+                <c:set var="percentagePointGain">
+                    ${(masteryPerDayList_TREATMENT[fn:length(masteryPerDayList_TREATMENT) - 1] - masteryPerDayList_CONTROL[fn:length(masteryPerDayList_CONTROL) - 1])}
+                </c:set>
+                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+            </c:if>
             🔡 LETTER_IDENTIFICATION - Overall mastery
         </h5>
         <p class="grey-text">Average of all students in each group</p>
