@@ -80,7 +80,7 @@
                         <li><a href="<spring:url value='/analytics/students' />"><i class="material-icons left">school</i>Students</a></li>
                         <li><a href="<spring:url value='/analytics/research/experiments' />"><i class="material-icons left">biotech</i>Experiments</a></li>
                     </ul>
-                    <a id="navButton" href="<spring:url value='/application' />" data-target="nav-mobile" class="sidenav-trigger show-on-large waves-effect waves-light"><i class="material-icons">dehaze</i></a>
+                    <a id="navButton" href="#" data-target="nav-mobile" class="sidenav-trigger show-on-large waves-effect waves-light"><i class="material-icons">dehaze</i></a>
                 </div>
                 <div class="col s8">
                     <c:if test="${fn:contains(pageContext.request.requestURI, '/jsp/analytics/')}">
