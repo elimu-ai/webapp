@@ -114,14 +114,14 @@
     </div>
 
     <div class="card-panel">
-        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
+        <h5>🎼 PHONEMIC_AWARENESS - Overall mastery</h5>
         <p class="grey-text">Average of all students in each group</p>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
-        <canvas id="overallMasteryChart"></canvas>
+        <canvas id="phonemicAwarenessMasteryChart"></canvas>
         <script>
-            new Chart(document.getElementById('overallMasteryChart'), {
+            new Chart(document.getElementById('phonemicAwarenessMasteryChart'), {
                 type: 'line',
                 data: {
                     labels: [
@@ -129,14 +129,14 @@
                     ],
                     datasets: [{
                         label: 'CONTROL',
-                        data: ${masteryPerDayList_CONTROL},
+                        data: ${phonemicAwarenessMasteryPerDayList_CONTROL},
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
                         tension: 0.4
                     }, {
                         label: 'TREATMENT',
-                        data: ${masteryPerDayList_TREATMENT},
+                        data: ${phonemicAwarenessMasteryPerDayList_TREATMENT},
                         backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderWidth: 4,
@@ -165,12 +165,12 @@
     </div>
 
     <div class="card-panel">
-        <h5>🎼 PHONEMIC_AWARENESS - Overall mastery</h5>
+        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
         <p class="grey-text">Average of all students in each group</p>
 
-        <canvas id="phonemicAwarenessMasteryChart"></canvas>
+        <canvas id="overallMasteryChart"></canvas>
         <script>
-            new Chart(document.getElementById('phonemicAwarenessMasteryChart'), {
+            new Chart(document.getElementById('overallMasteryChart'), {
                 type: 'line',
                 data: {
                     labels: [
@@ -178,14 +178,14 @@
                     ],
                     datasets: [{
                         label: 'CONTROL',
-                        data: ${phonemicAwarenessMasteryPerDayList_CONTROL},
+                        data: ${masteryPerDayList_CONTROL},
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
                         tension: 0.4
                     }, {
                         label: 'TREATMENT',
-                        data: ${phonemicAwarenessMasteryPerDayList_TREATMENT},
+                        data: ${masteryPerDayList_TREATMENT},
                         backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderWidth: 4,
