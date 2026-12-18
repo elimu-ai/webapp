@@ -41,6 +41,8 @@
                 options: {
                     scales: {
                         y: {
+                            beginAtZero: true,
+                            max: 100,
                             ticks: {
                                 format: { style: 'percent' }
                             }

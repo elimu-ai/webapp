@@ -94,40 +94,39 @@
                     </div>
                 </main>
 
-                <c:if test="${!fn:contains(pageContext.request.requestURI, '/jsp/content/')}">
-                    <footer class="page-footer deep-purple lighten-1">
-                      <div class="container">
+                <footer class="page-footer deep-purple lighten-1">
+                    <div class="container">
                         <div class="row">
-                          <div class="col l6 s12">
-                            <h5 class="white-text">About elimu.ai</h5>
-                            <p class="grey-text text-lighten-2">Our mission is to build innovative learning software that empowers out-of-school children to teach themselves basic reading📖, writing✍🏽 and math🔢 <b>within 6 months</b>.</p>
-                            <p class="grey-text text-lighten-2">Read more about the project in the <a class="white-text" href="https://github.com/elimu-ai/wiki" target="_blank">Wiki</a>.</p>
-                          </div>
-                          <div class="col l3 offset-l1 s12 ">
-                            <h5 class="white-text">Chat 💬</h5>
-                            <p class="grey-text text-lighten-2">
-                                Send us an <a class="white-text" href="mailto:info@elimu.ai" style="text-transform: lowercase;">E-mail</a> 
-                                or chat with us directly in Discord:
-                            </p>
-                            <a class="btn waves-effect waves-light deep-purple lighten-2" target="_blank" href="https://discord.gg/9rz4XYJJDE">
-                                Chat<i class="material-icons right">forum</i>
-                            </a>
-                          </div>
-                          <div class="col l2 s12 right-align">
-                            <h5 class="white-text">Socials</h5>
-                            <ul>
-                                <li><a class="white-text" href="https://twitter.com/elimu_ai" target="_blank">Twitter</a></li>
-                                <li><a class="white-text" href="https://www.facebook.com/elimuai" target="_blank">Facebook</a></li>
-                                <li><a class="white-text" href="https://www.instagram.com/elimu.ai" target="_blank">Instagram</a></li>
-                                <li><a class="white-text" href="https://www.linkedin.com/company/elimuai" target="_blank">LinkedIn</a></li>
-                                <li><a class="white-text" href="https://medium.com/elimu-ai" target="_blank">Blog</a></li>
-                            </ul>
-                          </div>
+                            <div class="col l6 s12">
+                                <h5 class="white-text">About elimu.ai</h5>
+                                <p class="grey-text text-lighten-2">Our mission is to build innovative learning software that empowers out-of-school children to teach themselves basic reading📖, writing✍🏽 and math🔢 <b>within 6 months</b>.</p>
+                                <p class="grey-text text-lighten-2">Read more about the project in the <a class="white-text" href="https://github.com/elimu-ai/wiki" target="_blank">Wiki</a>.</p>
+                            </div>
+                            <div class="col l3 offset-l1 s12 ">
+                                <h5 class="white-text">Chat 💬</h5>
+                                <p class="grey-text text-lighten-2">
+                                    Send us an <a class="white-text" href="mailto:info@elimu.ai" style="text-transform: lowercase;">E-mail</a> 
+                                    or chat with us directly in Discord:
+                                </p>
+                                <a class="btn waves-effect waves-light deep-purple lighten-2" target="_blank" href="https://discord.gg/9rz4XYJJDE">
+                                    Chat<i class="material-icons right">forum</i>
+                                </a>
+                            </div>
+                            <div class="col l2 s12 right-align">
+                                <h5 class="white-text">Socials</h5>
+                                <ul>
+                                    <li><a class="white-text" href="https://twitter.com/elimu_ai" target="_blank">Twitter</a></li>
+                                    <li><a class="white-text" href="https://www.facebook.com/elimuai" target="_blank">Facebook</a></li>
+                                    <li><a class="white-text" href="https://www.instagram.com/elimu.ai" target="_blank">Instagram</a></li>
+                                    <li><a class="white-text" href="https://www.linkedin.com/company/elimuai" target="_blank">LinkedIn</a></li>
+                                    <li><a class="white-text" href="https://medium.com/elimu-ai" target="_blank">Blog</a></li>
+                                </ul>
+                            </div>
                         </div>
-                      </div>
+                    </div>
                     <div class="footer-copyright">
-                      <div class="container">
-                          <div class="row">
+                        <div class="container">
+                            <div class="row">
                             <div class="col s12 m6">
                                 <a class="white-text" href="https://opensource.org/licenses/MIT">MIT License</a> &nbsp; | &nbsp; See our&nbsp;<a class="white-text" href="https://github.com/elimu-ai">code repository</a><br />
                                 <a class="white-text" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; | &nbsp; See our&nbsp;<a class="white-text" href="<spring:url value='/content' />">content repository</a><br />
@@ -154,11 +153,10 @@
                                 </c:choose><br />
                                 Webapp version: <a class="white-text" href="https://github.com/elimu-ai/webapp/releases"><code>${applicationScope.configProperties['pom.version']}</code></a>
                             </div>
-                          </div>
-                      </div>
+                            </div>
+                        </div>
                     </div>
-                  </footer>
-                </c:if>
+                </footer>
             </body>
         </html>
     </c:otherwise>
