@@ -100,7 +100,7 @@
                 'numeracySkillsChart',
                 [<c:forEach var="numeracySkill" items="${numeracySkills}">'${numeracySkill}',</c:forEach>],
                 [<c:forEach var="numeracySkill" items="${numeracySkills}">0,</c:forEach>],
-                '255,167,38' // #ffa726 orange lighten-1
+                '171,71,188' // #ab47bc purple lighten-1
             );
         </script>
     </div>
@@ -293,16 +293,16 @@
                 datasets: [{
                     label: 'Incorrect',
                     data: ${numeracyMasteryScore0CountPerDayList},
-                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
-                    borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
+                    backgroundColor: 'rgba(123,31,162, 0.5)', // #7b1fa2 purple darken-2
+                    borderColor: 'rgba(123,31,162, 0.8)', // #7b1fa2 purple darken-2
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
                     data: ${numeracyMasteryScore1CountPerDayList},
-                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
-                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    backgroundColor: 'rgba(171,71,188, 0.5)', // #ab47bc purple lighten-1
+                    borderColor: 'rgba(171,71,188, 0.8)', // #ab47bc purple lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: '-1'
@@ -343,8 +343,8 @@
                 datasets: [{
                     label: 'Learning events',
                     data: ${numeracyLearningEventCountPerDayList},
-                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
-                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    backgroundColor: 'rgba(171,71,188, 0.5)', // #ab47bc purple lighten-1
+                    borderColor: 'rgba(171,71,188, 0.8)', // #ab47bc purple lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
