@@ -94,13 +94,13 @@
                 'literacySkillsChart',
                 [<c:forEach var="literacySkill" items="${literacySkills}">'${literacySkill}',</c:forEach>],
                 [<c:forEach var="literacySkill" items="${literacySkills}">${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]},</c:forEach>],
-                '100,181,246' // #64b5f6 blue lighten-2
+                '102,187,106' // #66bb6a green lighten-1
             );
             createSkillsChart(
                 'numeracySkillsChart',
                 [<c:forEach var="numeracySkill" items="${numeracySkills}">'${numeracySkill}',</c:forEach>],
                 [<c:forEach var="numeracySkill" items="${numeracySkills}">0,</c:forEach>],
-                '255,167,38' // #ffa726 orange lighten-1
+                '66,165,245' // #42a5f5 blue lighten-1
             );
         </script>
     </div>
@@ -197,16 +197,16 @@
                 datasets: [{
                     label: 'Incorrect',
                     data: ${masteryScore0CountPerDayList},
-                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
-                    borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
+                    backgroundColor: 'rgba(56,142,60, 0.5)', // #388e3c green darken-2
+                    borderColor: 'rgba(56,142,60, 0.8)', // #388e3c green darken-2
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
                     data: ${masteryScore1CountPerDayList},
-                    backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
+                    backgroundColor: 'rgba(102,187,106, 0.5)', // #66bb6a green lighten-1
+                    borderColor: 'rgba(102,187,106, 0.8)', // #66bb6a green lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: '-1'
@@ -247,8 +247,8 @@
                 datasets: [{
                     label: 'Learning events',
                     data: ${literacyLearningEventCountPerDayList},
-                    backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                    borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
+                    backgroundColor: 'rgba(102,187,106, 0.5)', // #66bb6a green lighten-1
+                    borderColor: 'rgba(102,187,106, 0.8)', // #66bb6a green lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
@@ -293,16 +293,16 @@
                 datasets: [{
                     label: 'Incorrect',
                     data: ${numeracyMasteryScore0CountPerDayList},
-                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
-                    borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
+                    backgroundColor: 'rgba(25,118,210, 0.5)', // #1976d2 blue darken-2
+                    borderColor: 'rgba(25,118,210, 0.8)', // #1976d2 blue darken-2
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
                     data: ${numeracyMasteryScore1CountPerDayList},
-                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
-                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    backgroundColor: 'rgba(66,165,245, 0.5)', // #42a5f5 blue lighten-1
+                    borderColor: 'rgba(66,165,245, 0.8)', // #42a5f5 blue lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: '-1'
@@ -343,8 +343,8 @@
                 datasets: [{
                     label: 'Learning events',
                     data: ${numeracyLearningEventCountPerDayList},
-                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
-                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    backgroundColor: 'rgba(66,165,245, 0.5)', // #42a5f5 blue lighten-1
+                    borderColor: 'rgba(66,165,245, 0.8)', // #42a5f5 blue lighten-1
                     borderWidth: 2,
                     tension: 0.4,
                     fill: 'origin'
