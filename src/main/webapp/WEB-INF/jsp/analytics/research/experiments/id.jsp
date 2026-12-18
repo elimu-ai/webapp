@@ -164,4 +164,54 @@
             });
         </script>
     </div>
+
+    <div class="card-panel">
+        <h5>🎼 PHONEMIC_AWARENESS - Overall mastery</h5>
+        <p class="grey-text">Average of all students in each group</p>
+
+        <canvas id="phonemicAwarenessMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('phonemicAwarenessMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${phonemicAwarenessMasteryPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.5
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${phonemicAwarenessMasteryPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.5
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
 </content:section>
