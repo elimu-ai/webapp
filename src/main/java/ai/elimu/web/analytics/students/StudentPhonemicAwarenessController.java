@@ -95,6 +95,13 @@ public class StudentPhonemicAwarenessController {
     model.addAttribute("datasets", datasets);
 
     List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
+    List<Integer> overallMasteryPerDayList = new ArrayList<>();
+    Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
+    while (!timeOfMastery.after(calendarNow)) {
+      overallMasteryPerDayList.add(SoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, soundIds, timeOfMastery));
+      timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
     model.addAttribute("masteryPercentage", SoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, soundIds, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));

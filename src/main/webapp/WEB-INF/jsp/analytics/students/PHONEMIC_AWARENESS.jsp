@@ -14,15 +14,58 @@
     </div>
 
     <div class="card-panel">
-        <h5>Mastery per sound</h5>
+        <h5>Mastery over time</h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
-        <canvas id="chart"></canvas>
+        <canvas id="overallMasteryChart"></canvas>
         <script>
             const labels = [
                 <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
             ];
+            new Chart(document.getElementById('overallMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Overall mastery',
+                        data: ${overallMasteryPerDayList},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.5
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <div class="divider" style="margin: 2em 0;"></div>
+
+        <h5>Mastery per sound</h5>
+
+        <canvas id="chart"></canvas>
+        <script>
             new Chart(document.getElementById('chart'), {
                 type: 'line',
                 data: {
