@@ -51,6 +51,14 @@ public class SoundMasteryHelperTest {
   }
 
   @Test
+  public void testEventOrderDoesNotMatter() {
+    LiteracyAssessmentEvent older = createEvent(1L, -2, 1.0f);
+    LiteracyAssessmentEvent newer = createEvent(1L, -1, 0.0f);
+    assertEquals(0, getMastery(List.of(older, newer), List.of(1L)));
+    assertEquals(0, getMastery(List.of(newer, older), List.of(1L)));
+  }
+
+  @Test
   public void testLaterEventsAreIgnored() {
     List<LiteracyAssessmentEvent> events = List.of(
         createEvent(1L, 1, 0.0f),

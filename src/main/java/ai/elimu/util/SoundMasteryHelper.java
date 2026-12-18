@@ -7,6 +7,7 @@ import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -33,10 +34,15 @@ public class SoundMasteryHelper {
       return 0;
     }
 
+    // The spaced repetition calculation expects the most recent event first
+    List<LiteracyAssessmentEvent> assessmentEventsNewestFirst = assessmentEvents.stream()
+        .sorted(Comparator.comparing(LiteracyAssessmentEvent::getTimestamp).reversed())
+        .toList();
+
     int masteredCount = 0;
     for (Long soundId : soundIds) {
       List<AssessmentEventGson> assessmentEventGsons = new ArrayList<>();
-      for (LiteracyAssessmentEvent assessmentEvent : assessmentEvents) {
+      for (LiteracyAssessmentEvent assessmentEvent : assessmentEventsNewestFirst) {
         if (!assessmentEvent.getTimestamp().before(time)
             || (assessmentEvent.getMasteryScore() == null)
             || !soundId.equals(extractSoundId(assessmentEvent.getAdditionalData()))) {
