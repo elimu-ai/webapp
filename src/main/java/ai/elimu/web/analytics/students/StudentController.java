@@ -3,9 +3,13 @@ package ai.elimu.web.analytics.students;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
+import ai.elimu.dao.NumeracyAssessmentEventDao;
+import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
+import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
+import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
@@ -37,6 +41,8 @@ public class StudentController {
   private final StudentDao studentDao;
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
   private final LiteracyLearningEventDao literacyLearningEventDao;
+  private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
+  private final NumeracyLearningEventDao numeracyLearningEventDao;
   private final LetterSoundDao letterSoundDao;
 
   @GetMapping
@@ -74,6 +80,13 @@ public class StudentController {
 
     List<LiteracyLearningEvent> literacyLearningEvents = literacyLearningEventDao.readAll(student.getAndroidId());
     model.addAttribute("literacyLearningEventCountPerDayList", LearningEventCountHelper.getEventCountPerDay(literacyLearningEvents, dayList));
+
+    List<NumeracyAssessmentEvent> allNumeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId());
+    model.addAttribute("numeracyMasteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 0));
+    model.addAttribute("numeracyMasteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 1));
+
+    List<NumeracyLearningEvent> numeracyLearningEvents = numeracyLearningEventDao.readAll(student.getAndroidId());
+    model.addAttribute("numeracyLearningEventCountPerDayList", LearningEventCountHelper.getEventCountPerDay(numeracyLearningEvents, dayList));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);

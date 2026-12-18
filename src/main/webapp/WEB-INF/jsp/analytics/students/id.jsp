@@ -275,4 +275,100 @@
             }
         });
     </script>
+
+    <div class="col s12">
+        <h5 style="margin-top: 1em;">🎲☑️ Numeracy assessment events per day</h5>
+        <div class="card-panel">
+            <div style="position: relative; height: 22em;">
+                <canvas id="numeracyAssessmentEventsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script>
+        new Chart(document.getElementById('numeracyAssessmentEventsChart'), {
+            type: 'line',
+            data: {
+                labels: [<c:forEach var="day" items="${dayList}">'${day}',</c:forEach>],
+                datasets: [{
+                    label: 'Incorrect',
+                    data: ${numeracyMasteryScore0CountPerDayList},
+                    backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
+                    borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
+                    borderWidth: 2,
+                    tension: 0.5,
+                    fill: 'origin'
+                }, {
+                    label: 'Correct',
+                    data: ${numeracyMasteryScore1CountPerDayList},
+                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
+                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    borderWidth: 2,
+                    tension: 0.5,
+                    fill: '-1'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                scales: {
+                    y: {
+                        stacked: true,
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <div class="col s12">
+        <h5 style="margin-top: 1em;">🎲🧠 Numeracy learning events per day</h5>
+        <div class="card-panel">
+            <div style="position: relative; height: 22em;">
+                <canvas id="numeracyLearningEventsChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script>
+        new Chart(document.getElementById('numeracyLearningEventsChart'), {
+            type: 'line',
+            data: {
+                labels: [<c:forEach var="day" items="${dayList}">'${day}',</c:forEach>],
+                datasets: [{
+                    label: 'Learning events',
+                    data: ${numeracyLearningEventCountPerDayList},
+                    backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
+                    borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
+                    borderWidth: 2,
+                    tension: 0.5,
+                    fill: 'origin'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    </script>
 </content:section>
