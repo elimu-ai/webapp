@@ -133,14 +133,14 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }, {
                         label: 'TREATMENT',
                         data: ${masteryPerDayList_TREATMENT},
                         backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }]
                 },
                 options: {
@@ -184,14 +184,14 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }, {
                         label: 'TREATMENT',
                         data: ${phonemicAwarenessMasteryPerDayList_TREATMENT},
                         backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }]
                 },
                 options: {

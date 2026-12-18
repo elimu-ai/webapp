@@ -33,7 +33,7 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }]
                 },
                 options: {
@@ -75,7 +75,7 @@
                         backgroundColor: 'rgba(0,0,0, 0.2)',
                         borderColor: 'rgba(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)}, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     },
                 </c:forEach>
                     {
@@ -83,7 +83,7 @@
                         label: 'Mastery threshold',
                         backgroundColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
-                        tension: 0.5
+                        tension: 0.4
                     }
             ]
             };
@@ -125,7 +125,7 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5,
+                        tension: 0.4,
                         spanGaps: true
                     }]
                 },

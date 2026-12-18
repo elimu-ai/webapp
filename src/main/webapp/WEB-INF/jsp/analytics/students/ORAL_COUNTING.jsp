@@ -27,7 +27,7 @@
                             backgroundColor: 'rgba(0,0,0, 0.2)',
                             borderColor: 'rgba(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)}, 0.5)',
                             borderWidth: 4,
-                            tension: 0.5
+                            tension: 0.4
                         },
                     </c:forEach>
                         {

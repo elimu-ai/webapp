@@ -55,7 +55,7 @@
                             borderColor: 'rgba(' + rgb + ', 0.8)',
                             pointBackgroundColor: 'rgba(' + rgb + ', 0.8)',
                             borderWidth: 2,
-                            tension: 0.5
+                            tension: 0.4
                         }]
                     },
                     options: {
@@ -200,7 +200,7 @@
                     backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
                     borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
@@ -208,7 +208,7 @@
                     backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                     borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: '-1'
                 }]
             },
@@ -250,7 +250,7 @@
                     backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                     borderColor: 'rgba(100,181,246, 0.8)', // #64b5f6 blue lighten-2
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: 'origin'
                 }]
             },
@@ -296,7 +296,7 @@
                     backgroundColor: 'rgba(245,124,0, 0.5)', // #f57c00 orange darken-2
                     borderColor: 'rgba(245,124,0, 0.8)', // #f57c00 orange darken-2
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: 'origin'
                 }, {
                     label: 'Correct',
@@ -304,7 +304,7 @@
                     backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
                     borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: '-1'
                 }]
             },
@@ -346,7 +346,7 @@
                     backgroundColor: 'rgba(255,167,38, 0.5)', // #ffa726 orange lighten-1
                     borderColor: 'rgba(255,167,38, 0.8)', // #ffa726 orange lighten-1
                     borderWidth: 2,
-                    tension: 0.5,
+                    tension: 0.4,
                     fill: 'origin'
                 }]
             },
