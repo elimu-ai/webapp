@@ -5,8 +5,10 @@ import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
+import ai.elimu.dao.SoundDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.content.LetterSound;
+import ai.elimu.entity.content.Sound;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
@@ -43,6 +45,8 @@ public class ExperimentController {
 
   private final LetterSoundDao letterSoundDao;
 
+  private final SoundDao soundDao;
+
   
 
   @GetMapping
@@ -71,6 +75,7 @@ public class ExperimentController {
     model.addAttribute("studentCount_TREATMENT", countStudents(researchExperiment, ExperimentGroup.TREATMENT));
 
     addMasteryPerDay(researchExperiment, model);
+    addPhonemicAwarenessMasteryPerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
   }
@@ -112,6 +117,34 @@ public class ExperimentController {
     model.addAttribute("dayList", dayList);
     model.addAttribute("masteryPerDayList_CONTROL", masteryPerDayList_CONTROL);
     model.addAttribute("masteryPerDayList_TREATMENT", masteryPerDayList_TREATMENT);
+  }
+
+  /**
+   * Adds the average PHONEMIC_AWARENESS mastery of each experiment group, per day from 30 days ago until now.
+   */
+  private void addPhonemicAwarenessMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
+    List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
+    List<LiteracyAssessmentEvent> events_CONTROL = readPhonemicAwarenessEvents(researchExperiment, ExperimentGroup.CONTROL);
+    List<LiteracyAssessmentEvent> events_TREATMENT = readPhonemicAwarenessEvents(researchExperiment, ExperimentGroup.TREATMENT);
+
+    List<Integer> phonemicAwarenessMasteryPerDayList_CONTROL = new ArrayList<>();
+    List<Integer> phonemicAwarenessMasteryPerDayList_TREATMENT = new ArrayList<>();
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendarNow.clone();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    while (!day.after(calendarNow)) {
+      phonemicAwarenessMasteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageSoundMasteryPercentage(events_CONTROL, soundIds, day));
+      phonemicAwarenessMasteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageSoundMasteryPercentage(events_TREATMENT, soundIds, day));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("phonemicAwarenessMasteryPerDayList_CONTROL", phonemicAwarenessMasteryPerDayList_CONTROL);
+    model.addAttribute("phonemicAwarenessMasteryPerDayList_TREATMENT", phonemicAwarenessMasteryPerDayList_TREATMENT);
+  }
+
+  private List<LiteracyAssessmentEvent> readPhonemicAwarenessEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    return literacyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.PHONEMIC_AWARENESS)
+        .toList();
   }
 
   private List<LiteracyAssessmentEvent> readLetterIdentificationEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {

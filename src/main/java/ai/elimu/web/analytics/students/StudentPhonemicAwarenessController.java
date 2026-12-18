@@ -11,6 +11,7 @@ import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
+import ai.elimu.util.SoundMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -92,6 +93,16 @@ public class StudentPhonemicAwarenessController {
       datasets.put(getLabel(soundId), masteryPerDayList);
     });
     model.addAttribute("datasets", datasets);
+
+    List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
+    List<Integer> overallMasteryPerDayList = new ArrayList<>();
+    Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
+    while (!timeOfMastery.after(calendarNow)) {
+      overallMasteryPerDayList.add(SoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, soundIds, timeOfMastery));
+      timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
+    model.addAttribute("masteryPercentage", SoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, soundIds, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);

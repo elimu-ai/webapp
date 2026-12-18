@@ -54,6 +54,39 @@ public class ExperimentMasteryHelperTest {
     assertEquals(50, getAverageMastery(events));
   }
 
+  @Test
+  public void testSoundNoStudents() {
+    assertNull(getAverageSoundMastery(List.of()));
+  }
+
+  @Test
+  public void testSoundAverageOfStudents() {
+    List<LiteracyAssessmentEvent> events = List.of(
+        createSoundEvent("a", 1L, -1, 1.0f),
+        createSoundEvent("a", 2L, -1, 1.0f),
+        createSoundEvent("b", 1L, -1, 1.0f));
+    assertEquals(75, getAverageSoundMastery(events));
+  }
+
+  @Test
+  public void testSoundStudentWithOnlyLaterEventsCountsAsZero() {
+    List<LiteracyAssessmentEvent> events = List.of(
+        createSoundEvent("a", 1L, -1, 1.0f),
+        createSoundEvent("a", 2L, -1, 1.0f),
+        createSoundEvent("b", 1L, 1, 1.0f));
+    assertEquals(50, getAverageSoundMastery(events));
+  }
+
+  private Integer getAverageSoundMastery(List<LiteracyAssessmentEvent> events) {
+    return ExperimentMasteryHelper.getAverageSoundMasteryPercentage(events, List.of(1L, 2L), time);
+  }
+
+  private LiteracyAssessmentEvent createSoundEvent(String androidId, Long soundId, int minutesFromTime, Float masteryScore) {
+    LiteracyAssessmentEvent event = createEvent(androidId, soundId, minutesFromTime, masteryScore);
+    event.setAdditionalData("{\"sound_id\": " + soundId + "}");
+    return event;
+  }
+
   private Integer getAverageMastery(List<LiteracyAssessmentEvent> events) {
     return ExperimentMasteryHelper.getAverageMasteryPercentage(events, List.of(1L, 2L), time);
   }

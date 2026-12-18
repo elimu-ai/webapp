@@ -27,7 +27,7 @@
                                 <div class="progress">
                                     <div class="determinate" style="width: ${studentCount_CONTROL * 100 / studentCount_TOTAL}%"></div>
                                 </div>
-                                ${studentCount_CONTROL} (<fmt:formatNumber value="${studentCount_CONTROL / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                                <fmt:formatNumber value="${studentCount_CONTROL}" /> (<fmt:formatNumber value="${studentCount_CONTROL / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
                             </c:when>
                             <c:otherwise>0</c:otherwise>
                         </c:choose>
@@ -38,7 +38,7 @@
                                 <div class="progress">
                                     <div class="determinate" style="width: ${studentCount_TREATMENT * 100 / studentCount_TOTAL}%"></div>
                                 </div>
-                                ${studentCount_TREATMENT} (<fmt:formatNumber value="${studentCount_TREATMENT / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
+                                <fmt:formatNumber value="${studentCount_TREATMENT}" /> (<fmt:formatNumber value="${studentCount_TREATMENT / studentCount_TOTAL}" type="percent" maxFractionDigits="1" />)
                             </c:when>
                             <c:otherwise>0</c:otherwise>
                         </c:choose>
@@ -51,13 +51,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_CONTROL) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(literacyAssessmentEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(literacyAssessmentEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyAssessmentEvents_TREATMENT) * 100 / (fn:length(literacyAssessmentEvents_CONTROL) + fn:length(literacyAssessmentEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(literacyAssessmentEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(literacyAssessmentEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -67,13 +67,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyLearningEvents_CONTROL) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(literacyLearningEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(literacyLearningEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(literacyLearningEvents_TREATMENT) * 100 / (fn:length(literacyLearningEvents_CONTROL) + fn:length(literacyLearningEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(literacyLearningEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(literacyLearningEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -83,13 +83,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_CONTROL) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(numeracyAssessmentEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(numeracyAssessmentEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyAssessmentEvents_TREATMENT) * 100 / (fn:length(numeracyAssessmentEvents_CONTROL) + fn:length(numeracyAssessmentEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(numeracyAssessmentEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(numeracyAssessmentEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -99,13 +99,13 @@
                         <div class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_CONTROL) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
                         </div>
-                        ${fn:length(numeracyLearningEvents_CONTROL)}
+                        <fmt:formatNumber value="${fn:length(numeracyLearningEvents_CONTROL)}" />
                     </td>
                     <td>
                         <span class="progress">
                             <div class="determinate" style="width: ${fn:length(numeracyLearningEvents_TREATMENT) * 100 / (fn:length(numeracyLearningEvents_CONTROL) + fn:length(numeracyLearningEvents_TREATMENT))}%"></div>
                         </span>
-                        ${fn:length(numeracyLearningEvents_TREATMENT)}
+                        <fmt:formatNumber value="${fn:length(numeracyLearningEvents_TREATMENT)}" />
                     </td>
                 </tr>
 
@@ -114,11 +114,60 @@
     </div>
 
     <div class="card-panel">
-        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
+        <h5>🎼 PHONEMIC_AWARENESS - Overall mastery</h5>
         <p class="grey-text">Average of all students in each group</p>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
+        <canvas id="phonemicAwarenessMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('phonemicAwarenessMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${phonemicAwarenessMasteryPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${phonemicAwarenessMasteryPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+
+    <div class="card-panel">
+        <h5>🔡 LETTER_IDENTIFICATION - Overall mastery</h5>
+        <p class="grey-text">Average of all students in each group</p>
+
         <canvas id="overallMasteryChart"></canvas>
         <script>
             new Chart(document.getElementById('overallMasteryChart'), {
@@ -133,14 +182,14 @@
                         backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }, {
                         label: 'TREATMENT',
                         data: ${masteryPerDayList_TREATMENT},
                         backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
                         borderWidth: 4,
-                        tension: 0.5
+                        tension: 0.4
                     }]
                 },
                 options: {
@@ -153,8 +202,7 @@
                     },
                     scales: {
                         y: {
-                            min: 0,
-                            max: 100,
+                            beginAtZero: true,
                             ticks: {
                                 callback: (value) => value + '%'
                             }

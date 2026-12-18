@@ -5,16 +5,66 @@
 <content:section cssId="studentPhonemicAwarenessPage">
     <h4><content:gettitle /></h4>
 
+    <div class="card-panel center">
+        <p class="grey-text">Current mastery</p>
+        <h2 class="deep-purple-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
+        <div class="progress">
+            <div class="determinate" style="width: ${masteryPercentage}%"></div>
+        </div>
+    </div>
+
     <div class="card-panel">
-        <h5>Mastery per sound</h5>
+        <h5>Overall mastery</h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
-        <canvas id="chart"></canvas>
+        <canvas id="overallMasteryChart"></canvas>
         <script>
             const labels = [
                 <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
             ];
+            new Chart(document.getElementById('overallMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Overall mastery',
+                        data: ${overallMasteryPerDayList},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+
+        <div class="divider" style="margin: 2em 0;"></div>
+
+        <h5>Mastery per sound</h5>
+
+        <canvas id="chart"></canvas>
+        <script>
             new Chart(document.getElementById('chart'), {
                 type: 'line',
                 data: {
@@ -27,7 +77,7 @@
                             backgroundColor: 'rgba(0,0,0, 0.2)',
                             borderColor: 'rgba(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)}, 0.5)',
                             borderWidth: 4,
-                            tension: 0.5
+                            tension: 0.4
                         },
                     </c:forEach>
                         {
