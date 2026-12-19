@@ -24,6 +24,7 @@ import ai.elimu.util.SoundMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -60,9 +61,27 @@ public class StudentController {
     model.addAttribute("literacySkills", LiteracySkill.values());
     model.addAttribute("numeracySkills", NumeracySkill.values());
 
-    List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
+
+    Map<String, Integer> assessmentEventCounts = new HashMap<>();
+    for (LiteracySkill literacySkill : LiteracySkill.values()) {
+      assessmentEventCounts.put(literacySkill.name(), 0);
+    }
+    for (NumeracySkill numeracySkill : NumeracySkill.values()) {
+      assessmentEventCounts.put(numeracySkill.name(), 0);
+    }
+    for (LiteracyAssessmentEvent event : allLiteracyAssessmentEvents) {
+      assessmentEventCounts.merge(event.getLiteracySkill().name(), 1, Integer::sum);
+    }
+    for (NumeracyAssessmentEvent event : allNumeracyAssessmentEvents) {
+      assessmentEventCounts.merge(event.getNumeracySkill().name(), 1, Integer::sum);
+    }
+    model.addAttribute("assessmentEventCounts", assessmentEventCounts);
+
+    List<LiteracyAssessmentEvent> literacyAssessmentEvents = allLiteracyAssessmentEvents.stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.LETTER_IDENTIFICATION).toList();
     List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
-    List<LiteracyAssessmentEvent> phonemicAwarenessEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.PHONEMIC_AWARENESS);
+    List<LiteracyAssessmentEvent> phonemicAwarenessEvents = allLiteracyAssessmentEvents.stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.PHONEMIC_AWARENESS).toList();
     List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
