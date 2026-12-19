@@ -67,4 +67,40 @@ public class LiteracyLearningEventDaoJpaTest {
     events = literacyLearningEventDao.readAll(event.getResearchExperiment(), ExperimentGroup.CONTROL);
     assertEquals(0, events.size());
   }
+
+  @Test
+  public void testReadAllByAndroidIdAndLiteracySkill() {
+    String androidId = "e387e38700000004";
+
+    Calendar older = Calendar.getInstance();
+    older.add(Calendar.MINUTE, -10);
+    Calendar newer = Calendar.getInstance();
+
+    LiteracyLearningEvent olderEvent = new LiteracyLearningEvent();
+    olderEvent.setTimestamp(older);
+    olderEvent.setAndroidId(androidId);
+    olderEvent.setPackageName("ai.elimu.vitabu");
+    olderEvent.setLiteracySkill(LiteracySkill.FAMILIAR_WORD_READING);
+    literacyLearningEventDao.create(olderEvent);
+
+    LiteracyLearningEvent newerEvent = new LiteracyLearningEvent();
+    newerEvent.setTimestamp(newer);
+    newerEvent.setAndroidId(androidId);
+    newerEvent.setPackageName("ai.elimu.vitabu");
+    newerEvent.setLiteracySkill(LiteracySkill.FAMILIAR_WORD_READING);
+    literacyLearningEventDao.create(newerEvent);
+
+    LiteracyLearningEvent otherSkillEvent = new LiteracyLearningEvent();
+    otherSkillEvent.setTimestamp(newer);
+    otherSkillEvent.setAndroidId(androidId);
+    otherSkillEvent.setPackageName("ai.elimu.herufi");
+    otherSkillEvent.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
+    literacyLearningEventDao.create(otherSkillEvent);
+
+    // Only events for the requested skill are returned, newest first
+    List<LiteracyLearningEvent> events = literacyLearningEventDao.readAll(androidId, LiteracySkill.FAMILIAR_WORD_READING);
+    assertEquals(2, events.size());
+    assertEquals(newerEvent.getId(), events.get(0).getId());
+    assertEquals(olderEvent.getId(), events.get(1).getId());
+  }
 }

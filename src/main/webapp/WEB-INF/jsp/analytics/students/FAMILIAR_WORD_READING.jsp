@@ -149,4 +149,32 @@
             </tbody>
         </table>
     </div>
+
+    <div class="card-panel">
+        <h5>Learning events (${fn:length(literacyLearningEvents)})</h5>
+
+        <table class="bordered highlight">
+            <thead>
+                <th><code>timestamp</code></th>
+                <th><code>package_name</code></th>
+                <th><code>additional_data</code></th>
+            </thead>
+            <tbody>
+                <c:forEach var="literacyLearningEvent" items="${literacyLearningEvents}">
+                    <tr>
+                        <td>
+                            <fmt:formatDate value="${literacyLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
+                        </td>
+                        <td>
+                            <code><c:out value="${literacyLearningEvent.packageName}" /></code>
+                            v${literacyLearningEvent.packageVersion}
+                        </td>
+                        <td>
+                            <code><c:out value="${literacyLearningEvent.additionalData}" /></code>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </tbody>
+        </table>
+    </div>
 </content:section>
