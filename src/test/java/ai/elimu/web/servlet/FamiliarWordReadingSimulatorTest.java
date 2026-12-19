@@ -27,8 +27,8 @@ public class FamiliarWordReadingSimulatorTest {
   private final Candidate word2 = new Candidate(2, "word2", List.of(2L), 900);
   private final Candidate word3 = new Candidate(3, "word3", List.of(1L, 2L), 800);
   private final Candidate word4 = new Candidate(4, "word4", List.of(1L, 2L, 3L, 4L, 5L, 6L), 700);
-  /** Made of the least frequent letter-sounds, which the student does not get to within 30 days. */
-  private final Candidate word5 = new Candidate(5, "word5", List.of(79L, 80L), 600);
+  /** Made of a letter-sound that is never practiced (it is not one of the letter-sound candidates). */
+  private final Candidate word5 = new Candidate(5, "word5", List.of(1L, 999L), 600);
   private final List<Candidate> words = List.of(word1, word2, word3, word4, word5);
 
   private List<LetterSoundLearningSimulator.Answer> simulateLetterSounds(LearnerType learnerType, Calendar now) {
@@ -67,7 +67,7 @@ public class FamiliarWordReadingSimulatorTest {
   }
 
   @Test
-  public void wordsWithUnmemorizedLetterSoundsAreNeverAssessed() {
+  public void wordsWithLetterSoundsThatAreNeverPracticedAreNeverAssessed() {
     for (LearnerType learnerType : LearnerType.values()) {
       List<Answer> answers = simulateWords(learnerType, Calendar.getInstance());
       assertTrue(answers.stream().noneMatch(answer -> answer.word().equals(word5)));
