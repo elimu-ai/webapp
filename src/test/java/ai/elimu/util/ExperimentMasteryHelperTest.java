@@ -77,6 +77,39 @@ public class ExperimentMasteryHelperTest {
     assertEquals(50, getAverageSoundMastery(events));
   }
 
+  @Test
+  public void testWordNoStudents() {
+    assertNull(getAverageWordMastery(List.of()));
+  }
+
+  @Test
+  public void testWordAverageOfStudents() {
+    List<LiteracyAssessmentEvent> events = List.of(
+        createWordEvent("a", 1L, -1, 1.0f),
+        createWordEvent("a", 2L, -1, 1.0f),
+        createWordEvent("b", 1L, -1, 1.0f));
+    assertEquals(75, getAverageWordMastery(events));
+  }
+
+  @Test
+  public void testWordStudentWithOnlyLaterEventsCountsAsZero() {
+    List<LiteracyAssessmentEvent> events = List.of(
+        createWordEvent("a", 1L, -1, 1.0f),
+        createWordEvent("a", 2L, -1, 1.0f),
+        createWordEvent("b", 1L, 1, 1.0f));
+    assertEquals(50, getAverageWordMastery(events));
+  }
+
+  private Integer getAverageWordMastery(List<LiteracyAssessmentEvent> events) {
+    return ExperimentMasteryHelper.getAverageWordMasteryPercentage(events, List.of(1L, 2L), time);
+  }
+
+  private LiteracyAssessmentEvent createWordEvent(String androidId, Long wordId, int minutesFromTime, Float masteryScore) {
+    LiteracyAssessmentEvent event = createEvent(androidId, wordId, minutesFromTime, masteryScore);
+    event.setAdditionalData("{\"word_id\": " + wordId + "}");
+    return event;
+  }
+
   private Integer getAverageSoundMastery(List<LiteracyAssessmentEvent> events) {
     return ExperimentMasteryHelper.getAverageSoundMasteryPercentage(events, List.of(1L, 2L), time);
   }

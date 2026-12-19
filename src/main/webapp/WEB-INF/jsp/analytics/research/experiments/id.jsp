@@ -228,4 +228,61 @@
             });
         </script>
     </div>
+
+    <div class="card-panel">
+        <h5>
+            <c:if test="${(not empty familiarWordReadingMasteryPerDayList_TREATMENT) && (not empty familiarWordReadingMasteryPerDayList_CONTROL)}">
+                <c:set var="percentagePointGain">
+                    ${(familiarWordReadingMasteryPerDayList_TREATMENT[fn:length(familiarWordReadingMasteryPerDayList_TREATMENT) - 1] - familiarWordReadingMasteryPerDayList_CONTROL[fn:length(familiarWordReadingMasteryPerDayList_CONTROL) - 1])}
+                </c:set>
+                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+            </c:if>
+            📖 FAMILIAR_WORD_READING - Overall mastery
+        </h5>
+        <p class="grey-text">Average of all students in each group</p>
+
+        <canvas id="familiarWordReadingMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('familiarWordReadingMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${familiarWordReadingMasteryPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${familiarWordReadingMasteryPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
 </content:section>

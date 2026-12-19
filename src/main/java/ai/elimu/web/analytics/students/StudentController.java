@@ -7,6 +7,7 @@ import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.SoundDao;
 import ai.elimu.dao.StudentDao;
+import ai.elimu.dao.WordDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
@@ -14,6 +15,7 @@ import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
+import ai.elimu.entity.content.Word;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.util.AnalyticsHelper;
@@ -21,6 +23,7 @@ import ai.elimu.util.AssessmentEventCountHelper;
 import ai.elimu.util.LearningEventCountHelper;
 import ai.elimu.util.LetterSoundMasteryHelper;
 import ai.elimu.util.SoundMasteryHelper;
+import ai.elimu.util.WordMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -48,6 +51,7 @@ public class StudentController {
   private final NumeracyLearningEventDao numeracyLearningEventDao;
   private final LetterSoundDao letterSoundDao;
   private final SoundDao soundDao;
+  private final WordDao wordDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -64,11 +68,15 @@ public class StudentController {
     List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
     List<LiteracyAssessmentEvent> phonemicAwarenessEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.PHONEMIC_AWARENESS);
     List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
+    List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
+    List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
         LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance()),
         LiteracySkill.PHONEMIC_AWARENESS.name(),
-        SoundMasteryHelper.getMasteryPercentage(phonemicAwarenessEvents, soundIds, Calendar.getInstance())));
+        SoundMasteryHelper.getMasteryPercentage(phonemicAwarenessEvents, soundIds, Calendar.getInstance()),
+        LiteracySkill.FAMILIAR_WORD_READING.name(),
+        WordMasteryHelper.getMasteryPercentage(familiarWordReadingEvents, wordIds, Calendar.getInstance())));
 
     // Generate a list of days from 30 days ago until now
     List<String> dayList = new ArrayList<>();
