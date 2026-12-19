@@ -120,7 +120,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION'}">
+                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION' || literacySkill == 'FAMILIAR_WORD_READING'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${literacySkill}' />">${literacySkill}</a>
                                     </c:when>
                                     <c:otherwise>

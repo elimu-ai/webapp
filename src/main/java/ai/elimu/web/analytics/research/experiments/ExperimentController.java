@@ -6,9 +6,11 @@ import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.NumeracyAssessmentEventDao;
 import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.SoundDao;
+import ai.elimu.dao.WordDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
+import ai.elimu.entity.content.Word;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
@@ -47,6 +49,8 @@ public class ExperimentController {
 
   private final SoundDao soundDao;
 
+  private final WordDao wordDao;
+
   
 
   @GetMapping
@@ -76,6 +80,7 @@ public class ExperimentController {
 
     addMasteryPerDay(researchExperiment, model);
     addPhonemicAwarenessMasteryPerDay(researchExperiment, model);
+    addFamiliarWordReadingMasteryPerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
   }
@@ -139,6 +144,34 @@ public class ExperimentController {
     }
     model.addAttribute("phonemicAwarenessMasteryPerDayList_CONTROL", phonemicAwarenessMasteryPerDayList_CONTROL);
     model.addAttribute("phonemicAwarenessMasteryPerDayList_TREATMENT", phonemicAwarenessMasteryPerDayList_TREATMENT);
+  }
+
+  /**
+   * Adds the average FAMILIAR_WORD_READING mastery of each experiment group, per day from 30 days ago until now.
+   */
+  private void addFamiliarWordReadingMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
+    List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
+    List<LiteracyAssessmentEvent> events_CONTROL = readFamiliarWordReadingEvents(researchExperiment, ExperimentGroup.CONTROL);
+    List<LiteracyAssessmentEvent> events_TREATMENT = readFamiliarWordReadingEvents(researchExperiment, ExperimentGroup.TREATMENT);
+
+    List<Integer> familiarWordReadingMasteryPerDayList_CONTROL = new ArrayList<>();
+    List<Integer> familiarWordReadingMasteryPerDayList_TREATMENT = new ArrayList<>();
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendarNow.clone();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    while (!day.after(calendarNow)) {
+      familiarWordReadingMasteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageWordMasteryPercentage(events_CONTROL, wordIds, day));
+      familiarWordReadingMasteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageWordMasteryPercentage(events_TREATMENT, wordIds, day));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("familiarWordReadingMasteryPerDayList_CONTROL", familiarWordReadingMasteryPerDayList_CONTROL);
+    model.addAttribute("familiarWordReadingMasteryPerDayList_TREATMENT", familiarWordReadingMasteryPerDayList_TREATMENT);
+  }
+
+  private List<LiteracyAssessmentEvent> readFamiliarWordReadingEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    return literacyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.FAMILIAR_WORD_READING)
+        .toList();
   }
 
   private List<LiteracyAssessmentEvent> readPhonemicAwarenessEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
