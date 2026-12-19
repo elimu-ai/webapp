@@ -165,7 +165,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         contributor.setRoles(new HashSet<>(Arrays.asList(Role.CONTRIBUTOR)));
         webApplicationContext.getBean(ContributorDao.class).create(contributor);
 
-        List<LetterSound> letterSounds = new HindiContentPopulator().populate(webApplicationContext);
+        HindiContentPopulator hindiContentPopulator = new HindiContentPopulator();
+        List<LetterSound> letterSounds = hindiContentPopulator.populate(webApplicationContext);
 
         List<LetterSoundLearningSimulator.Candidate> candidates = letterSounds.stream()
                 .map(letterSound -> new LetterSoundLearningSimulator.Candidate(
@@ -176,7 +177,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                 ))
                 .toList();
 
-        List<Word> words = new DummyWordGenerator().generate(letterSounds, webApplicationContext.getBean(WordDao.class));
+        List<Word> words = hindiContentPopulator.populateWords(webApplicationContext);
         List<FamiliarWordReadingSimulator.Candidate> wordCandidates = words.stream()
                 .map(word -> new FamiliarWordReadingSimulator.Candidate(
                         word.getId(),
