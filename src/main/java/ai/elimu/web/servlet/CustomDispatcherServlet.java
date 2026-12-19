@@ -176,6 +176,16 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                 ))
                 .toList();
 
+        List<Word> words = new DummyWordGenerator().generate(letterSounds, webApplicationContext.getBean(WordDao.class));
+        List<FamiliarWordReadingSimulator.Candidate> wordCandidates = words.stream()
+                .map(word -> new FamiliarWordReadingSimulator.Candidate(
+                        word.getId(),
+                        word.getText(),
+                        word.getLetterSounds().stream().map(LetterSound::getId).toList(),
+                        word.getUsageCount()
+                ))
+                .toList();
+
         StudentDao studentDao = webApplicationContext.getBean(StudentDao.class);
         LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
         Calendar now = Calendar.getInstance();
@@ -209,6 +219,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             }
 
             populatePhonemicAwarenessEvents(webApplicationContext, student, learnerType, now);
+
+            populateFamiliarWordReadingEvents(webApplicationContext, student, learnerType, answers, wordCandidates, now);
         }
     }
 
@@ -248,6 +260,38 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
             JSONObject additionalData = new JSONObject();
             additionalData.put("sound_id", answer.correct().id());
+            event.setAdditionalData(additionalData.toString());
+            literacyAssessmentEventDao.create(event);
+        }
+    }
+
+    /**
+     * Generate FAMILIAR_WORD_READING assessment events for a student.
+     * <p>
+     * Words are introduced systematically: A word is only assessed once the student has memorized all
+     * of its letter-sounds (recall probability of at least 80%), based on the student's
+     * LETTER_IDENTIFICATION events.
+     */
+    private void populateFamiliarWordReadingEvents(WebApplicationContext webApplicationContext, Student student, LearnerType learnerType,
+            List<LetterSoundLearningSimulator.Answer> letterSoundAnswers, List<FamiliarWordReadingSimulator.Candidate> wordCandidates, Calendar now) {
+        int studentNumber = learnerType.ordinal() + 1;
+        List<FamiliarWordReadingSimulator.Answer> answers =
+                new FamiliarWordReadingSimulator(wordCandidates, learnerType, 200 + studentNumber, letterSoundAnswers).simulate(now);
+        log.info("Student #" + student.getId() + " (" + learnerType + "): storing " + answers.size() + " FAMILIAR_WORD_READING assessment events");
+
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
+        for (FamiliarWordReadingSimulator.Answer answer : answers) {
+            LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+            event.setTimestamp(answer.timestamp());
+            event.setAndroidId(student.getAndroidId());
+            event.setPackageName("ai.elimu.maneno");
+            event.setMasteryScore(answer.masteryScore());
+            event.setTimeSpentMs(answer.timeSpentMs());
+            event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+            event.setExperimentGroup(ExperimentGroup.values()[learnerType.ordinal() % 2]);
+            event.setLiteracySkill(LiteracySkill.FAMILIAR_WORD_READING);
+            JSONObject additionalData = new JSONObject();
+            additionalData.put("word_id", answer.word().id());
             event.setAdditionalData(additionalData.toString());
             literacyAssessmentEventDao.create(event);
         }
