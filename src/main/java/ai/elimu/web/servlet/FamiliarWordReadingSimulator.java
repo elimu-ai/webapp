@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Simulates the FAMILIAR_WORD_READING assessment events of a student, based on the student's
@@ -153,10 +155,14 @@ class FamiliarWordReadingSimulator {
    *         memorized
    */
   private List<Candidate> unlocked(Calendar time) {
+    // Look up the memorized letter-sounds once, instead of once per word
+    Set<Long> memorizedLetterSoundIds = letterSoundHistory.keySet().stream()
+        .filter(letterSoundId -> isLetterSoundMemorized(letterSoundId, time))
+        .collect(Collectors.toSet());
     return byFrequency.stream()
+        .filter(c -> memorizedLetterSoundIds.containsAll(c.letterSoundIds()))
         .filter(c -> SpacedRepetitionHelper.getRecallProbability(
             history.getOrDefault(c.id(), List.of()), time) < LetterSoundLearningSimulator.MEMORIZED_RECALL_PROBABILITY)
-        .filter(c -> allLetterSoundsMemorized(c, time))
         .limit(MAX_UNLOCKED_WORDS)
         .toList();
   }
