@@ -93,13 +93,13 @@
             createSkillsChart(
                 'literacySkillsChart',
                 [<c:forEach var="literacySkill" items="${literacySkills}">'${literacySkill}',</c:forEach>],
-                [<c:forEach var="literacySkill" items="${literacySkills}">${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]},</c:forEach>],
+                [<c:forEach var="literacySkill" items="${literacySkills}">${assessmentEventCounts[literacySkill.name()] == 0 ? 'null' : (empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()])},</c:forEach>],
                 '102,187,106' // #66bb6a green lighten-1
             );
             createSkillsChart(
                 'numeracySkillsChart',
                 [<c:forEach var="numeracySkill" items="${numeracySkills}">'${numeracySkill}',</c:forEach>],
-                [<c:forEach var="numeracySkill" items="${numeracySkills}">0,</c:forEach>],
+                [<c:forEach var="numeracySkill" items="${numeracySkills}">${assessmentEventCounts[numeracySkill.name()] == 0 ? 'null' : 0},</c:forEach>],
                 '66,165,245' // #42a5f5 blue lighten-1
             );
         </script>
@@ -130,12 +130,17 @@
                             </td>
                             <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
                             <td>
-                                ${masteryPercentage}%
+                                <c:choose>
+                                    <c:when test="${assessmentEventCounts[literacySkill.name()] == 0}">No data</c:when>
+                                    <c:otherwise>${masteryPercentage}%</c:otherwise>
+                                </c:choose>
                             </td>
                             <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: ${masteryPercentage}%"></div>
-                                </div>
+                                <c:if test="${assessmentEventCounts[literacySkill.name()] > 0}">
+                                    <div class="progress">
+                                        <div class="determinate" style="width: ${masteryPercentage}%"></div>
+                                    </div>
+                                </c:if>
                             </td>
                         </tr>
                     </c:forEach>
@@ -166,12 +171,17 @@
                                 </c:choose>
                             </td>
                             <td>
-                                0%
+                                <c:choose>
+                                    <c:when test="${assessmentEventCounts[numeracySkill.name()] == 0}">No data</c:when>
+                                    <c:otherwise>0%</c:otherwise>
+                                </c:choose>
                             </td>
                             <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: 0%"></div>
-                                </div>
+                                <c:if test="${assessmentEventCounts[numeracySkill.name()] > 0}">
+                                    <div class="progress">
+                                        <div class="determinate" style="width: 0%"></div>
+                                    </div>
+                                </c:if>
                             </td>
                         </tr>
                     </c:forEach>
