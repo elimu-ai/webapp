@@ -61,6 +61,9 @@ public class StudentController {
     model.addAttribute("literacySkills", LiteracySkill.values());
     model.addAttribute("numeracySkills", NumeracySkill.values());
 
+    List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
+    List<NumeracyAssessmentEvent> allNumeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId());
+
 
     Map<String, Integer> assessmentEventCounts = new HashMap<>();
     for (LiteracySkill literacySkill : LiteracySkill.values()) {
@@ -101,14 +104,12 @@ public class StudentController {
     }
     model.addAttribute("dayList", dayList);
 
-    List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
     model.addAttribute("masteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 0));
     model.addAttribute("masteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 1));
 
     List<LiteracyLearningEvent> literacyLearningEvents = literacyLearningEventDao.readAll(student.getAndroidId());
     model.addAttribute("literacyLearningEventCountPerDayList", LearningEventCountHelper.getEventCountPerDay(literacyLearningEvents, dayList));
 
-    List<NumeracyAssessmentEvent> allNumeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId());
     model.addAttribute("numeracyMasteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 0));
     model.addAttribute("numeracyMasteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 1));
 
