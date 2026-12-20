@@ -204,6 +204,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                 event.setTimestamp(answer.timestamp());
                 event.setAndroidId(student.getAndroidId());
                 event.setPackageName("ai.elimu.herufi");
+                event.setPackageVersion(1_002_003);
                 event.setMasteryScore(answer.masteryScore());
                 event.setTimeSpentMs(answer.timeSpentMs());
                 event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
@@ -254,6 +255,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             event.setTimestamp(answer.timestamp());
             event.setAndroidId(student.getAndroidId());
             event.setPackageName("ai.elimu.soundcards");
+            event.setPackageVersion(1_002_003);
             event.setMasteryScore(answer.masteryScore());
             event.setTimeSpentMs(answer.timeSpentMs());
             event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
@@ -286,6 +288,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             event.setTimestamp(answer.timestamp());
             event.setAndroidId(student.getAndroidId());
             event.setPackageName("ai.elimu.maneno");
+            event.setPackageVersion(1_002_003);
             event.setMasteryScore(answer.masteryScore());
             event.setTimeSpentMs(answer.timeSpentMs());
             event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
@@ -508,6 +511,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);
@@ -522,6 +526,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);
@@ -536,6 +541,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);

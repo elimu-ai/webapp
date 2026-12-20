@@ -4,6 +4,7 @@ import ai.elimu.entity.BaseEntity;
 import ai.elimu.entity.application.Application;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
+import ai.elimu.util.PackageVersionFormatter;
 import jakarta.persistence.Column;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MappedSuperclass;
@@ -48,6 +49,10 @@ public abstract class AssessmentEvent extends BaseEntity {
    * See https://developer.android.com/reference/android/content/pm/PackageInfo#versionCode
    */
   private Integer packageVersion;
+
+  public String getFormattedPackageVersion() {
+    return PackageVersionFormatter.format(packageVersion);
+  }
 
   /**
    * This field will only be populated if a corresponding {@link Application} can be

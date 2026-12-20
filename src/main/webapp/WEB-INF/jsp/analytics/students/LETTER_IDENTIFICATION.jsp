@@ -165,7 +165,7 @@
                         </td>
                         <td>
                             <code><c:out value="${literacyAssessmentEvent.packageName}" /></code>
-                            v${literacyAssessmentEvent.packageVersion}
+                            v${literacyAssessmentEvent.formattedPackageVersion}
                         </td>
                         <td>
                             <c:choose>
