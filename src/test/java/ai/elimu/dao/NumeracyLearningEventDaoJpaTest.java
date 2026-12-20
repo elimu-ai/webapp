@@ -65,4 +65,40 @@ public class NumeracyLearningEventDaoJpaTest {
     events = numeracyLearningEventDao.readAll(event.getResearchExperiment(), ExperimentGroup.CONTROL);
     assertEquals(0, events.size());
   }
+
+  @Test
+  public void testReadAllByAndroidIdAndNumeracySkill() {
+    String androidId = "e387e38700000004";
+
+    Calendar older = Calendar.getInstance();
+    older.add(Calendar.MINUTE, -10);
+    Calendar newer = Calendar.getInstance();
+
+    NumeracyLearningEvent olderEvent = new NumeracyLearningEvent();
+    olderEvent.setTimestamp(older);
+    olderEvent.setAndroidId(androidId);
+    olderEvent.setPackageName("ai.elimu.calculator");
+    olderEvent.setNumeracySkill(NumeracySkill.ORAL_COUNTING);
+    numeracyLearningEventDao.create(olderEvent);
+
+    NumeracyLearningEvent newerEvent = new NumeracyLearningEvent();
+    newerEvent.setTimestamp(newer);
+    newerEvent.setAndroidId(androidId);
+    newerEvent.setPackageName("ai.elimu.calculator");
+    newerEvent.setNumeracySkill(NumeracySkill.ORAL_COUNTING);
+    numeracyLearningEventDao.create(newerEvent);
+
+    NumeracyLearningEvent otherSkillEvent = new NumeracyLearningEvent();
+    otherSkillEvent.setTimestamp(newer);
+    otherSkillEvent.setAndroidId(androidId);
+    otherSkillEvent.setPackageName("ai.elimu.calculator");
+    otherSkillEvent.setNumeracySkill(NumeracySkill.NUMBER_IDENTIFICATION);
+    numeracyLearningEventDao.create(otherSkillEvent);
+
+    // Only events for the requested skill are returned, newest first
+    List<NumeracyLearningEvent> events = numeracyLearningEventDao.readAll(androidId, NumeracySkill.ORAL_COUNTING);
+    assertEquals(2, events.size());
+    assertEquals(newerEvent.getId(), events.get(0).getId());
+    assertEquals(olderEvent.getId(), events.get(1).getId());
+  }
 }
