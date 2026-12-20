@@ -5,16 +5,11 @@
 <content:section cssId="studentFamiliarWordReadingPage">
     <h4><content:gettitle /></h4>
 
-    <div class="card-panel center">
-        <p class="grey-text">Current mastery</p>
-        <h2 class="deep-purple-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
-        <div class="progress">
-            <div class="determinate" style="width: ${masteryPercentage}%"></div>
-        </div>
-    </div>
-
     <div class="card-panel">
-        <h5>Overall mastery</h5>
+        <h5>
+            <span class="right blue-text text-lighten-2"><b>${masteryPercentage}%</b></span>
+            Content mastery
+        </h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
@@ -108,7 +103,12 @@
 
         <div class="divider" style="margin: 2em 0;"></div>
 
-        <h5>Correct words per minute (cwpm)</h5>
+        <h5>
+            <c:if test="${not empty cwpmPerDayList}">
+                <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${cwpmPerDayList[fn:length(cwpmPerDayList) - 1]}" maxFractionDigits="0" /> cwpm</b></span>
+            </c:if>
+            Correct words per minute
+        </h5>
 
         <canvas id="cwpmChart"></canvas>
         <script>
@@ -116,22 +116,37 @@
                 type: 'line',
                 data: {
                     labels: labels,
-                    datasets: [{
-                        label: 'cwpm',
-                        data: ${cwpmPerDayList},
-                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
-                        borderWidth: 4,
-                        tension: 0.4,
-                        spanGaps: true
-                    }]
+                    datasets: [
+                        {
+                            label: 'cwpm',
+                            data: ${cwpmPerDayList},
+                            backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                            borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                            borderWidth: 4,
+                            tension: 0.4,
+                            spanGaps: true
+                        },
+                        {
+                            label: 'Low reader',
+                            data: Array(labels.length).fill(1),
+                            backgroundColor: 'rgba(149, 117, 205, 0.2)', // #9575cd deep-purple lighten-2
+                            borderColor: 'rgba(149, 117, 205, 0.2)' // #9575cd deep-purple lighten-2
+                        },
+                        {
+                            label: 'Emergent reader',
+                            data: Array(labels.length).fill(18),
+                            backgroundColor: 'rgba(149, 117, 205, 0.3)', // #9575cd deep-purple lighten-2
+                            borderColor: 'rgba(149, 117, 205, 0.3)' // #9575cd deep-purple lighten-2
+                        },
+                        {
+                            label: 'Fluent reader',
+                            data: Array(labels.length).fill(50),
+                            backgroundColor: 'rgba(149,117,205, 0.4)', // #9575cd deep-purple lighten-2
+                            borderColor: 'rgba(149,117,205, 0.4)' // #9575cd deep-purple lighten-2
+                        }
+                    ]
                 },
                 options: {
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    },
                     scales: {
                         y: {
                             beginAtZero: true

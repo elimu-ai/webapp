@@ -4,6 +4,7 @@ import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
+import ai.elimu.model.v2.enums.content.NumeracySkill;
 import jakarta.persistence.NoResultException;
 import java.util.Calendar;
 import java.util.List;
@@ -38,6 +39,19 @@ public class NumeracyLearningEventDaoJpa extends GenericDaoJpa<NumeracyLearningE
         "WHERE event.androidId = :androidId " +
         "ORDER BY event.timestamp, event.id", NumeracyLearningEvent.class)
         .setParameter("androidId", androidId)
+        .getResultList();
+  }
+
+  @Override
+  public List<NumeracyLearningEvent> readAll(String androidId, NumeracySkill numeracySkill) throws DataAccessException {
+    return em.createQuery(
+        "SELECT event " +
+        "FROM NumeracyLearningEvent event " +
+        "WHERE event.androidId = :androidId " +
+        "AND event.numeracySkill = :numeracySkill " +
+        "ORDER BY event.timestamp DESC, event.id DESC", NumeracyLearningEvent.class)
+        .setParameter("androidId", androidId)
+        .setParameter("numeracySkill", numeracySkill)
         .getResultList();
   }
 

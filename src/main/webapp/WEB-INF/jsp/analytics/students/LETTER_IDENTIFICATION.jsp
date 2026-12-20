@@ -5,16 +5,11 @@
 <content:section cssId="studentLetterIdentificationPage">
     <h4><content:gettitle /></h4>
 
-    <div class="card-panel center">
-        <p class="grey-text">Current mastery</p>
-        <h2 class="deep-purple-text text-lighten-2" style="margin: 0;"><b>${masteryPercentage}%</b></h2>
-        <div class="progress">
-            <div class="determinate" style="width: ${masteryPercentage}%"></div>
-        </div>
-    </div>
-
     <div class="card-panel">
-        <h5>Overall mastery</h5>
+        <h5>
+            <span class="right blue-text text-lighten-2"><b>${masteryPercentage}%</b></span>
+            Content mastery
+        </h5>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
         <script src="<spring:url value='/static/js/chart-dark.js' />"></script>
@@ -112,7 +107,12 @@
 
         <div class="divider" style="margin: 2em 0;"></div>
 
-        <h5>Correct letter-sounds per minute (clspm)</h5>
+        <h5>
+            <c:if test="${not empty clspmPerDayList}">
+                <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${clspmPerDayList[fn:length(clspmPerDayList) - 1]}" maxFractionDigits="0" /> clspm</b></span>
+            </c:if>
+            Correct letter-sounds per minute
+        </h5>
 
         <canvas id="clspmChart"></canvas>
         <script>
@@ -182,6 +182,34 @@
                         </td>
                         <td>
                             <code><c:out value="${literacyAssessmentEvent.additionalData}" /></code>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-panel">
+        <h5>Learning events (${fn:length(literacyLearningEvents)})</h5>
+
+        <table class="bordered highlight">
+            <thead>
+                <th><code>timestamp</code></th>
+                <th><code>package_name</code></th>
+                <th><code>additional_data</code></th>
+            </thead>
+            <tbody>
+                <c:forEach var="literacyLearningEvent" items="${literacyLearningEvents}">
+                    <tr>
+                        <td>
+                            <fmt:formatDate value="${literacyLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
+                        </td>
+                        <td>
+                            <code><c:out value="${literacyLearningEvent.packageName}" /></code>
+                            v${literacyLearningEvent.formattedPackageVersion}
+                        </td>
+                        <td>
+                            <code><c:out value="${literacyLearningEvent.additionalData}" /></code>
                         </td>
                     </tr>
                 </c:forEach>

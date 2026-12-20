@@ -94,4 +94,32 @@
             </tbody>
         </table>
     </div>
+
+    <div class="card-panel">
+        <h5>Learning events (${fn:length(numeracyLearningEvents)})</h5>
+
+        <table class="bordered highlight">
+            <thead>
+                <th><code>timestamp</code></th>
+                <th><code>package_name</code></th>
+                <th><code>additional_data</code></th>
+            </thead>
+            <tbody>
+                <c:forEach var="numeracyLearningEvent" items="${numeracyLearningEvents}">
+                    <tr>
+                        <td>
+                            <fmt:formatDate value="${numeracyLearningEvent.timestamp.time}" pattern="yyyy-MM-dd HH:mm:ss" />
+                        </td>
+                        <td>
+                            <code><c:out value="${numeracyLearningEvent.packageName}" /></code>
+                            v${numeracyLearningEvent.formattedPackageVersion}
+                        </td>
+                        <td>
+                            <code><c:out value="${numeracyLearningEvent.additionalData}" /></code>
+                        </td>
+                    </tr>
+                </c:forEach>
+            </tbody>
+        </table>
+    </div>
 </content:section>
