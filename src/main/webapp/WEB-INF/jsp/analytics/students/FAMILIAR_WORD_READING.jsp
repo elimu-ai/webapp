@@ -103,7 +103,12 @@
 
         <div class="divider" style="margin: 2em 0;"></div>
 
-        <h5>Correct words per minute (cwpm)</h5>
+        <h5>
+            <c:if test="${not empty cwpmPerDayList}">
+                <span class="right deep-purple-text text-lighten-2"><b><fmt:formatNumber value="${cwpmPerDayList[fn:length(cwpmPerDayList) - 1]}" maxFractionDigits="0" /> cwpm</b></span>
+            </c:if>
+            Correct words per minute
+        </h5>
 
         <canvas id="cwpmChart"></canvas>
         <script>
