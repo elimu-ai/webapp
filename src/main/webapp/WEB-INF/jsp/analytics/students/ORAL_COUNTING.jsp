@@ -71,7 +71,7 @@
                         </td>
                         <td>
                             <code><c:out value="${numeracyAssessmentEvent.packageName}" /></code>
-                            v${numeracyAssessmentEvent.packageVersion}
+                            ${numeracyAssessmentEvent.formattedPackageVersion}
                         </td>
                         <td>
                             <c:choose>
