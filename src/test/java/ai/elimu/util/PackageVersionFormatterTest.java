@@ -9,8 +9,8 @@ public class PackageVersionFormatterTest {
 
   @Test
   public void testFormatsVersionCode() {
-    assertEquals("v2.0.0", PackageVersionFormatter.format(2_000_000));
-    assertEquals("v1.2.3", PackageVersionFormatter.format(1_002_003));
+    assertEquals("2.0.0", PackageVersionFormatter.format(2_000_000));
+    assertEquals("1.2.3", PackageVersionFormatter.format(1_002_003));
   }
 
   @Test
