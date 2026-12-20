@@ -14,6 +14,7 @@ import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
 import ai.elimu.util.WordMasteryHelper;
+import ai.elimu.util.WordSpeedHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -109,6 +110,7 @@ public class StudentFamiliarWordReadingController {
     }
     model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
     model.addAttribute("masteryPercentage", WordMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, wordIds, calendarNow));
+    model.addAttribute("cwpmPerDayList", WordSpeedHelper.getCorrectWordsPerMinute(literacyAssessmentEvents, dayList));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
