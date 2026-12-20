@@ -121,7 +121,7 @@
                 </c:set>
                 <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
-            🎼 PHONEMIC_AWARENESS - Overall mastery
+            🎼 PHONEMIC_AWARENESS - Content mastery
         </h5>
         <p class="grey-text">Average of all students in each group</p>
 
@@ -180,7 +180,7 @@
                 </c:set>
                 <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
-            🔡 LETTER_IDENTIFICATION - Overall mastery
+            🔡 LETTER_IDENTIFICATION - Content mastery
         </h5>
         <p class="grey-text">Average of all students in each group</p>
 
@@ -237,7 +237,7 @@
                 </c:set>
                 <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
-            📖 FAMILIAR_WORD_READING - Overall mastery
+            📖 FAMILIAR_WORD_READING - Content mastery
         </h5>
         <p class="grey-text">Average of all students in each group</p>
 
