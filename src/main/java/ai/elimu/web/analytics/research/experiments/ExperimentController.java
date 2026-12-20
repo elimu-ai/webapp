@@ -8,6 +8,7 @@ import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.SoundDao;
 import ai.elimu.dao.WordDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
+import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
 import ai.elimu.entity.content.Word;
@@ -15,6 +16,8 @@ import ai.elimu.model.v2.enums.analytics.research.ExperimentGroup;
 import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.util.ExperimentMasteryHelper;
+import ai.elimu.util.OralReadingFluencyHelper;
+import ai.elimu.web.analytics.StoryBookWordCountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.springframework.stereotype.Controller;
@@ -51,7 +55,8 @@ public class ExperimentController {
 
   private final WordDao wordDao;
 
-  
+  private final StoryBookWordCountService storyBookWordCountService;
+
 
   @GetMapping
   public String handleRequest(@PathVariable ResearchExperiment researchExperiment, Model model) {
@@ -81,6 +86,7 @@ public class ExperimentController {
     addMasteryPerDay(researchExperiment, model);
     addPhonemicAwarenessMasteryPerDay(researchExperiment, model);
     addFamiliarWordReadingMasteryPerDay(researchExperiment, model);
+    addOralReadingFluencyWordsPerMinutePerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
   }
@@ -166,6 +172,36 @@ public class ExperimentController {
     }
     model.addAttribute("familiarWordReadingMasteryPerDayList_CONTROL", familiarWordReadingMasteryPerDayList_CONTROL);
     model.addAttribute("familiarWordReadingMasteryPerDayList_TREATMENT", familiarWordReadingMasteryPerDayList_TREATMENT);
+  }
+
+  /**
+   * Adds the words per minute of each experiment group, per day from 30 days ago until now. The
+   * speed of a group is the total number of words read by all of its students, divided by the total
+   * time they spent reading (see {@link OralReadingFluencyHelper#getWordsPerMinute}).
+   */
+  private void addOralReadingFluencyWordsPerMinutePerDay(ResearchExperiment researchExperiment, Model model) {
+    List<String> dayList = new ArrayList<>();
+    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendarNow.clone();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    while (!day.after(calendarNow)) {
+      dayList.add(simpleDateFormat.format(day.getTime()));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+
+    // Share the lookup, so that each storybook is only loaded from the database once
+    Function<Long, List<Integer>> wordsPerChapterLookup = storyBookWordCountService.createWordsPerChapterLookup();
+    model.addAttribute("oralReadingFluencyWpmPerDayList_CONTROL", OralReadingFluencyHelper.getWordsPerMinute(
+        readOralReadingFluencyEvents(researchExperiment, ExperimentGroup.CONTROL), dayList, wordsPerChapterLookup));
+    model.addAttribute("oralReadingFluencyWpmPerDayList_TREATMENT", OralReadingFluencyHelper.getWordsPerMinute(
+        readOralReadingFluencyEvents(researchExperiment, ExperimentGroup.TREATMENT), dayList, wordsPerChapterLookup));
+  }
+
+  private List<LiteracyLearningEvent> readOralReadingFluencyEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    return literacyLearningEventDao.readAll(researchExperiment, experimentGroup).stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.ORAL_READING_FLUENCY)
+        .toList();
   }
 
   private List<LiteracyAssessmentEvent> readFamiliarWordReadingEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {

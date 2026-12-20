@@ -285,4 +285,54 @@
             });
         </script>
     </div>
+
+    <div class="card-panel">
+        <h5>
+            📖 ORAL_READING_FLUENCY - Words per minute
+        </h5>
+        <p class="grey-text">Total words read by all students in each group, divided by the total time spent reading</p>
+
+        <canvas id="oralReadingFluencyChart"></canvas>
+        <script>
+            new Chart(document.getElementById('oralReadingFluencyChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${oralReadingFluencyWpmPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4,
+                        spanGaps: true
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${oralReadingFluencyWpmPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.4,
+                        spanGaps: true
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + ' wpm'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
 </content:section>
