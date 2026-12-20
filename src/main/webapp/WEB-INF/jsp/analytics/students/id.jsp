@@ -120,7 +120,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION' || literacySkill == 'FAMILIAR_WORD_READING'}">
+                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION' || literacySkill == 'FAMILIAR_WORD_READING' || literacySkill == 'ORAL_READING_FLUENCY'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${literacySkill}' />">${literacySkill}</a>
                                     </c:when>
                                     <c:otherwise>
@@ -129,14 +129,23 @@
                                 </c:choose>
                             </td>
                             <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
-                            <td>
-                                ${masteryPercentage}%
-                            </td>
-                            <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: ${masteryPercentage}%"></div>
-                                </div>
-                            </td>
+                            <c:choose>
+                                <c:when test="${literacySkill == 'ORAL_READING_FLUENCY'}">
+                                    <%-- Reading speed is not measured as mastery. See the skill's page for words per minute. --%>
+                                    <td>–</td>
+                                    <td></td>
+                                </c:when>
+                                <c:otherwise>
+                                    <td>
+                                        ${masteryPercentage}%
+                                    </td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="determinate" style="width: ${masteryPercentage}%"></div>
+                                        </div>
+                                    </td>
+                                </c:otherwise>
+                            </c:choose>
                         </tr>
                     </c:forEach>
                 </tbody>
