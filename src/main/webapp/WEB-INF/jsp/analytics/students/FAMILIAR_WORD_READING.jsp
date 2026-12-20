@@ -105,6 +105,41 @@
                 }
             });
         </script>
+
+        <div class="divider" style="margin: 2em 0;"></div>
+
+        <h5>Correct words per minute (cwpm)</h5>
+
+        <canvas id="cwpmChart"></canvas>
+        <script>
+            new Chart(document.getElementById('cwpmChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'cwpm',
+                        data: ${cwpmPerDayList},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4,
+                        spanGaps: true
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
     </div>
 
     <div class="card-panel">
