@@ -119,7 +119,7 @@
                 <c:set var="percentagePointGain">
                     ${(phonemicAwarenessMasteryPerDayList_TREATMENT[fn:length(phonemicAwarenessMasteryPerDayList_TREATMENT) - 1] - phonemicAwarenessMasteryPerDayList_CONTROL[fn:length(phonemicAwarenessMasteryPerDayList_CONTROL) - 1])}
                 </c:set>
-                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+                <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
             🎼 PHONEMIC_AWARENESS - Overall mastery
         </h5>
@@ -178,7 +178,7 @@
                 <c:set var="percentagePointGain">
                     ${(masteryPerDayList_TREATMENT[fn:length(masteryPerDayList_TREATMENT) - 1] - masteryPerDayList_CONTROL[fn:length(masteryPerDayList_CONTROL) - 1])}
                 </c:set>
-                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+                <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
             🔡 LETTER_IDENTIFICATION - Overall mastery
         </h5>
@@ -235,7 +235,7 @@
                 <c:set var="percentagePointGain">
                     ${(familiarWordReadingMasteryPerDayList_TREATMENT[fn:length(familiarWordReadingMasteryPerDayList_TREATMENT) - 1] - familiarWordReadingMasteryPerDayList_CONTROL[fn:length(familiarWordReadingMasteryPerDayList_CONTROL) - 1])}
                 </c:set>
-                <span class="right deep-purple-text text-lighten-2"><b>+<fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+                <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
             </c:if>
             📖 FAMILIAR_WORD_READING - Overall mastery
         </h5>
