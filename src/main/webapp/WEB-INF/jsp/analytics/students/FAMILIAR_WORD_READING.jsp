@@ -7,7 +7,7 @@
 
     <div class="card-panel">
         <h5>
-            <span class="right deep-purple-text text-lighten-2"><b>${masteryPercentage}%</b></span>
+            <span class="right blue-text text-lighten-2"><b>${masteryPercentage}%</b></span>
             Content mastery
         </h5>
 
@@ -105,7 +105,7 @@
 
         <h5>
             <c:if test="${not empty cwpmPerDayList}">
-                <span class="right deep-purple-text text-lighten-2"><b><fmt:formatNumber value="${cwpmPerDayList[fn:length(cwpmPerDayList) - 1]}" maxFractionDigits="0" /> cwpm</b></span>
+                <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${cwpmPerDayList[fn:length(cwpmPerDayList) - 1]}" maxFractionDigits="0" /> cwpm</b></span>
             </c:if>
             Correct words per minute
         </h5>

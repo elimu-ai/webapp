@@ -7,7 +7,7 @@
 
     <div class="card-panel">
         <h5>
-            <span class="right deep-purple-text text-lighten-2"><b>${masteryPercentage}%</b></span>
+            <span class="right blue-text text-lighten-2"><b>${masteryPercentage}%</b></span>
             Content mastery
         </h5>
 
@@ -107,7 +107,12 @@
 
         <div class="divider" style="margin: 2em 0;"></div>
 
-        <h5>Correct letter-sounds per minute (clspm)</h5>
+        <h5>
+            <c:if test="${not empty clspmPerDayList}">
+                <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${clspmPerDayList[fn:length(clspmPerDayList) - 1]}" maxFractionDigits="0" /> clspm</b></span>
+            </c:if>
+            Correct letter-sounds per minute
+        </h5>
 
         <canvas id="clspmChart"></canvas>
         <script>

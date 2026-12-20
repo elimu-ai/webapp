@@ -7,7 +7,7 @@
 
     <div class="card-panel">
         <h5>
-            <span class="right deep-purple-text text-lighten-2"><b>${masteryPercentage}%</b></span>
+            <span class="right blue-text text-lighten-2"><b>${masteryPercentage}%</b></span>
             Content mastery
         </h5>
 
