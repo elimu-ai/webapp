@@ -15,11 +15,14 @@ import java.util.stream.Collectors;
 /**
  * Derives syllables from the letter-sounds of words, for generating dummy data on localhost.
  * <p>
- * Syllables are not stored as content. For simplicity, a syllable is a letter-sound, followed by
- * at most one vowel letter-sound (e.g. consonant + vowel sign). Any other letter-sound starts a new
- * syllable. This is an approximation of how Hindi words are divided into syllables.
+ * Syllables are not stored as content. For simplicity, a syllable is a letter-sound followed by
+ * exactly one vowel letter-sound (e.g. consonant + vowel sign), i.e. it always consists of two
+ * letter-sounds. Letter-sounds that are not part of such a pair are skipped. This is an
+ * approximation of how Hindi words are divided into syllables.
  */
 class SyllableExtractor {
+
+  private static final int LETTER_SOUNDS_PER_SYLLABLE = 2;
 
   /**
    * @param words The words to extract syllables from
@@ -54,7 +57,7 @@ class SyllableExtractor {
 
   private static void store(List<LetterSound> syllable, Word word, Map<String, List<Long>> letterSoundIdsByText,
       Map<String, Integer> usageCountByText) {
-    if (syllable.isEmpty()) {
+    if (syllable.size() != LETTER_SOUNDS_PER_SYLLABLE) {
       return;
     }
     String text = syllable.stream()
