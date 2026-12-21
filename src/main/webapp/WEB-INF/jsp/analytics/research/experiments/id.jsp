@@ -288,6 +288,63 @@
 
     <div class="card-panel">
         <h5>
+            <c:if test="${(not empty syllableNamingMasteryPerDayList_TREATMENT) && (not empty syllableNamingMasteryPerDayList_CONTROL)}">
+                <c:set var="percentagePointGain">
+                    ${(syllableNamingMasteryPerDayList_TREATMENT[fn:length(syllableNamingMasteryPerDayList_TREATMENT) - 1] - syllableNamingMasteryPerDayList_CONTROL[fn:length(syllableNamingMasteryPerDayList_CONTROL) - 1])}
+                </c:set>
+                <span class="right deep-purple-text text-lighten-2"><b><c:if test="${percentagePointGain >= 0}">+</c:if><fmt:formatNumber value="${percentagePointGain}" maxFractionDigits="0" />pp</b></span>
+            </c:if>
+            📖 SYLLABLE_NAMING - Content mastery
+        </h5>
+        <p class="grey-text">Average of all students in each group</p>
+
+        <canvas id="syllableNamingMasteryChart"></canvas>
+        <script>
+            new Chart(document.getElementById('syllableNamingMasteryChart'), {
+                type: 'line',
+                data: {
+                    labels: [
+                        <c:forEach var="day" items="${dayList}">'${day}',</c:forEach>
+                    ],
+                    datasets: [{
+                        label: 'CONTROL',
+                        data: ${syllableNamingMasteryPerDayList_CONTROL},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }, {
+                        label: 'TREATMENT',
+                        data: ${syllableNamingMasteryPerDayList_TREATMENT},
+                        backgroundColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderColor: 'rgba(149,117,205, 0.5)', // #9575cd deep-purple lighten-2
+                        borderWidth: 4,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => context.dataset.label + ': ' + context.parsed.y + '%'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: (value) => value + '%'
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    </div>
+
+    <div class="card-panel">
+        <h5>
             📖 ORAL_READING_FLUENCY - Words per minute
         </h5>
         <p class="grey-text">Total words read by all students in each group, divided by the total time spent reading</p>
