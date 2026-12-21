@@ -23,6 +23,7 @@ import ai.elimu.util.AssessmentEventCountHelper;
 import ai.elimu.util.LearningEventCountHelper;
 import ai.elimu.util.LetterSoundMasteryHelper;
 import ai.elimu.util.SoundMasteryHelper;
+import ai.elimu.util.SyllableMasteryHelper;
 import ai.elimu.util.WordMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -70,13 +71,17 @@ public class StudentController {
     List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
     List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
     List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
+    List<LiteracyAssessmentEvent> syllableNamingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.SYLLABLE_NAMING);
+    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(syllableNamingEvents);
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
         LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance()),
         LiteracySkill.PHONEMIC_AWARENESS.name(),
         SoundMasteryHelper.getMasteryPercentage(phonemicAwarenessEvents, soundIds, Calendar.getInstance()),
         LiteracySkill.FAMILIAR_WORD_READING.name(),
-        WordMasteryHelper.getMasteryPercentage(familiarWordReadingEvents, wordIds, Calendar.getInstance())));
+        WordMasteryHelper.getMasteryPercentage(familiarWordReadingEvents, wordIds, Calendar.getInstance()),
+        LiteracySkill.SYLLABLE_NAMING.name(),
+        SyllableMasteryHelper.getMasteryPercentage(syllableNamingEvents, syllableTexts, Calendar.getInstance())));
 
     // Generate a list of days from 30 days ago until now
     List<String> dayList = new ArrayList<>();

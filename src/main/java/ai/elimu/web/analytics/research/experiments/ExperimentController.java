@@ -17,6 +17,7 @@ import ai.elimu.model.v2.enums.analytics.research.ResearchExperiment;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.util.ExperimentMasteryHelper;
 import ai.elimu.util.OralReadingFluencyHelper;
+import ai.elimu.util.SyllableMasteryHelper;
 import ai.elimu.web.analytics.StoryBookWordCountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -86,6 +87,7 @@ public class ExperimentController {
     addMasteryPerDay(researchExperiment, model);
     addPhonemicAwarenessMasteryPerDay(researchExperiment, model);
     addFamiliarWordReadingMasteryPerDay(researchExperiment, model);
+    addSyllableNamingMasteryPerDay(researchExperiment, model);
     addOralReadingFluencyWordsPerMinutePerDay(researchExperiment, model);
 
     return "analytics/research/experiments/id";
@@ -175,6 +177,32 @@ public class ExperimentController {
   }
 
   /**
+   * Adds the average SYLLABLE_NAMING mastery of each experiment group, per day from 30 days ago until now.
+   * <p>
+   * Syllables are not stored as content, so the mastery is relative to all the syllables that have been
+   * assessed in the experiment (in either group).
+   */
+  private void addSyllableNamingMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
+    List<LiteracyAssessmentEvent> events_CONTROL = readSyllableNamingEvents(researchExperiment, ExperimentGroup.CONTROL);
+    List<LiteracyAssessmentEvent> events_TREATMENT = readSyllableNamingEvents(researchExperiment, ExperimentGroup.TREATMENT);
+    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(
+        Stream.concat(events_CONTROL.stream(), events_TREATMENT.stream()).toList());
+
+    List<Integer> syllableNamingMasteryPerDayList_CONTROL = new ArrayList<>();
+    List<Integer> syllableNamingMasteryPerDayList_TREATMENT = new ArrayList<>();
+    Calendar calendarNow = Calendar.getInstance();
+    Calendar day = (Calendar) calendarNow.clone();
+    day.add(Calendar.DAY_OF_YEAR, -30);
+    while (!day.after(calendarNow)) {
+      syllableNamingMasteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_CONTROL, syllableTexts, day));
+      syllableNamingMasteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_TREATMENT, syllableTexts, day));
+      day.add(Calendar.DAY_OF_YEAR, 1);
+    }
+    model.addAttribute("syllableNamingMasteryPerDayList_CONTROL", syllableNamingMasteryPerDayList_CONTROL);
+    model.addAttribute("syllableNamingMasteryPerDayList_TREATMENT", syllableNamingMasteryPerDayList_TREATMENT);
+  }
+
+  /**
    * Adds the words per minute of each experiment group, per day from 30 days ago until now. The
    * speed of a group is the total number of words read by all of its students, divided by the total
    * time they spent reading (see {@link OralReadingFluencyHelper#getWordsPerMinute}).
@@ -201,6 +229,12 @@ public class ExperimentController {
   private List<LiteracyLearningEvent> readOralReadingFluencyEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
     return literacyLearningEventDao.readAll(researchExperiment, experimentGroup).stream()
         .filter(event -> event.getLiteracySkill() == LiteracySkill.ORAL_READING_FLUENCY)
+        .toList();
+  }
+
+  private List<LiteracyAssessmentEvent> readSyllableNamingEvents(ResearchExperiment researchExperiment, ExperimentGroup experimentGroup) {
+    return literacyAssessmentEventDao.readAll(researchExperiment, experimentGroup).stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.SYLLABLE_NAMING)
         .toList();
   }
 
