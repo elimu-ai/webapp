@@ -68,6 +68,7 @@ public class StoryBookParagraphEditController {
     } else {
       // Prevent "&nbsp;" from being stored (it causes Text-to-Speech to read two words as one)
       storyBookParagraph.setOriginalText(storyBookParagraph.getOriginalText().replace("&nbsp;", " "));
+      storyBookParagraph.setOriginalText(storyBookParagraph.getOriginalText().replace("\u00A0", " "));
 
       // Fetch previously stored paragraph to make it possible to check if the text was modified or not when
       // storing the StoryBookContributionEvent below.
