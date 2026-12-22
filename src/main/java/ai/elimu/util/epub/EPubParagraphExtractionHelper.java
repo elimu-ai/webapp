@@ -317,6 +317,7 @@ public class EPubParagraphExtractionHelper {
         
         // Replace non-breaking spaces (&nbsp;) with a whitespace
         paragraph = paragraph.replace("\u00a0", " ");
+        paragraph = paragraph.replace("&nbsp;", " ");
         
         // Replace vertical bar with Danda (https://en.wikipedia.org/wiki/Danda)
         paragraph = paragraph.replace("|", "।");
