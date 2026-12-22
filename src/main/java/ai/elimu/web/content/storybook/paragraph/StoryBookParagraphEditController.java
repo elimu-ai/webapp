@@ -66,6 +66,9 @@ public class StoryBookParagraphEditController {
       model.addAttribute("storyBookParagraph", storyBookParagraph);
       return "content/storybook/paragraph/edit";
     } else {
+      // Prevent "&nbsp;" from being stored (it causes Text-to-Speech to read two words as one)
+      storyBookParagraph.setOriginalText(storyBookParagraph.getOriginalText().replace("&nbsp;", " "));
+
       // Fetch previously stored paragraph to make it possible to check if the text was modified or not when
       // storing the StoryBookContributionEvent below.
       StoryBookParagraph storyBookParagraphBeforeEdit = storyBookParagraphDao.read(storyBookParagraph.getId());
