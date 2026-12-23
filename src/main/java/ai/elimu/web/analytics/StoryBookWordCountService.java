@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.stereotype.Service;
 
 /**
@@ -54,6 +55,9 @@ public class StoryBookWordCountService {
     for (StoryBookChapter storyBookChapter : storyBookChapterDao.readAll(storyBook)) {
       int wordCount = 0;
       for (StoryBookParagraph storyBookParagraph : storyBookParagraphDao.readAll(storyBookChapter)) {
+        if (StringUtils.isBlank(storyBookParagraph.getOriginalText())) {
+          continue;
+        }
         wordCount += WordExtractionHelper.getWords(storyBookParagraph.getOriginalText(), language).size();
       }
       wordsPerChapter.add(wordCount);
