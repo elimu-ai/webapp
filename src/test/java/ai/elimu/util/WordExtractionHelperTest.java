@@ -91,4 +91,17 @@ public class WordExtractionHelperTest {
         assertEquals("Ah", words.get(10));
         assertEquals("Football", words.get(11));
     }
+
+    @Test
+    public void testGetWordsWhenSemicolon() {
+        String paragraph = "Tumingin siya sa buwan; maliwanag ang buwan, at masaya siya.";
+        List<String> words = WordExtractionHelper.getWords(paragraph, Language.TGL);
+        assertEquals("Tumingin", words.get(0));
+        assertEquals("siya", words.get(1));
+        assertEquals("sa", words.get(2));
+        assertEquals("buwan", words.get(3));
+        assertEquals("maliwanag", words.get(4));
+        assertEquals("ang", words.get(5));
+        assertEquals("buwan", words.get(6));
+    }
 }
