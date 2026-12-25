@@ -29,6 +29,7 @@ public class WordExtractionHelper {
                     .replace("!", "")
                     .replace("?", "")
                     .replace(":", "")
+                    .replace(";", "")
                     .replace("(", "")
                     .replace(")", "");
             if (language == Language.HIN) {
