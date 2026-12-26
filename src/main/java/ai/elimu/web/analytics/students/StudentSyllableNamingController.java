@@ -1,11 +1,14 @@
 package ai.elimu.web.analytics.students;
 
+import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
+import ai.elimu.entity.content.Letter;
+import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
@@ -19,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -36,6 +40,7 @@ public class StudentSyllableNamingController {
   private final StudentDao studentDao;
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
   private final LiteracyLearningEventDao literacyLearningEventDao;
+  private final LetterSoundDao letterSoundDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -91,7 +96,7 @@ public class StudentSyllableNamingController {
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
       }
-      datasets.put(syllableKey, masteryPerDayList);
+      datasets.put(getLabel(syllableKey), masteryPerDayList);
     });
     model.addAttribute("datasets", datasets);
 
@@ -110,5 +115,26 @@ public class StudentSyllableNamingController {
     model.addAttribute("student", student);
 
     return "analytics/students/SYLLABLE_NAMING";
+  }
+
+  /**
+   * E.g. "से (11,4)". The key is kept in the label since different letter-sounds can share the same
+   * letters.
+   *
+   * @return The key itself if it is not a list of IDs of existing letter-sounds
+   */
+  private String getLabel(String syllableKey) {
+    if (!syllableKey.matches("\\d+(,\\d+)*")) {
+      return syllableKey;
+    }
+    StringBuilder text = new StringBuilder();
+    for (String letterSoundId : syllableKey.split(",")) {
+      LetterSound letterSound = letterSoundDao.read(Long.valueOf(letterSoundId));
+      if (letterSound == null) {
+        return syllableKey;
+      }
+      text.append(letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining()));
+    }
+    return text + " (" + syllableKey + ")";
   }
 }
