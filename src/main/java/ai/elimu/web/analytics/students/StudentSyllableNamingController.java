@@ -96,9 +96,14 @@ public class StudentSyllableNamingController {
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
       }
-      datasets.put(getLabel(syllableKey), masteryPerDayList);
+      datasets.put(syllableKey, masteryPerDayList);
     });
     model.addAttribute("datasets", datasets);
+
+    // Labels are kept separate since different letter-sounds can share the same letters
+    Map<String, String> syllableLabels = new LinkedHashMap<>();
+    datasets.keySet().forEach(syllableKey -> syllableLabels.put(syllableKey, getLabel(syllableKey)));
+    model.addAttribute("syllableLabels", syllableLabels);
 
     // Syllables are not stored as content, so the mastery is relative to the syllables the student has been assessed on
     List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(literacyAssessmentEvents);
@@ -118,8 +123,7 @@ public class StudentSyllableNamingController {
   }
 
   /**
-   * E.g. "से (11,4)". The key is kept in the label since different letter-sounds can share the same
-   * letters.
+   * E.g. "स + े"
    *
    * @return The key itself if it is not a list of IDs of existing letter-sounds
    */
@@ -127,14 +131,14 @@ public class StudentSyllableNamingController {
     if (!syllableKey.matches("\\d+(,\\d+)*")) {
       return syllableKey;
     }
-    StringBuilder text = new StringBuilder();
+    List<String> letterSoundTexts = new ArrayList<>();
     for (String letterSoundId : syllableKey.split(",")) {
       LetterSound letterSound = letterSoundDao.read(Long.valueOf(letterSoundId));
       if (letterSound == null) {
         return syllableKey;
       }
-      text.append(letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining()));
+      letterSoundTexts.add(letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining()));
     }
-    return text + " (" + syllableKey + ")";
+    return String.join(" + ", letterSoundTexts);
   }
 }
