@@ -339,6 +339,10 @@ public class EPubParagraphExtractionHelper {
         paragraph = paragraph.replace("( ", "(");
         paragraph = paragraph.replace(" )", ")");
         
+        // Replace two single quotes with a double quote, e.g. "‘‘चलो’’" --> "“चलो”"
+        paragraph = paragraph.replace("‘‘", "“");
+        paragraph = paragraph.replace("’’", "”");
+        
         // Remove spaces within quotes
         paragraph = paragraph.replace("“ ", "“");
         if (paragraph.startsWith("\" ")) {
