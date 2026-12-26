@@ -63,17 +63,17 @@ public class StudentSyllableNamingController {
     model.addAttribute("dayList", dayList);
 
     // Group the events by syllable. The events are already ordered by timestamp, newest first.
-    Map<String, List<LiteracyAssessmentEvent>> eventsBySyllableTextMap = new TreeMap<>();
+    Map<String, List<LiteracyAssessmentEvent>> eventsBySyllableKeyMap = new TreeMap<>();
     for (LiteracyAssessmentEvent event : literacyAssessmentEvents) {
-      String syllableText = SyllableMasteryHelper.extractSyllableText(event.getAdditionalData());
-      if ((syllableText != null) && (event.getMasteryScore() != null)) {
-        eventsBySyllableTextMap.computeIfAbsent(syllableText, text -> new ArrayList<>()).add(event);
+      String syllableKey = SyllableMasteryHelper.extractSyllableKey(event.getAdditionalData());
+      if ((syllableKey != null) && (event.getMasteryScore() != null)) {
+        eventsBySyllableKeyMap.computeIfAbsent(syllableKey, text -> new ArrayList<>()).add(event);
       }
     }
 
     // Prepare one dataset per syllable, with mastery per day
     Map<String, List<Float>> datasets = new LinkedHashMap<>();
-    eventsBySyllableTextMap.forEach((syllableText, syllableEvents) -> {
+    eventsBySyllableKeyMap.forEach((syllableKey, syllableEvents) -> {
       List<Float> masteryPerDayList = new ArrayList<>();
       Calendar lastDayOfEvents = (Calendar) calendar30DaysAgo.clone();
       while (!lastDayOfEvents.after(calendarNow)) {
@@ -91,20 +91,20 @@ public class StudentSyllableNamingController {
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
       }
-      datasets.put(syllableText, masteryPerDayList);
+      datasets.put(syllableKey, masteryPerDayList);
     });
     model.addAttribute("datasets", datasets);
 
     // Syllables are not stored as content, so the mastery is relative to the syllables the student has been assessed on
-    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(literacyAssessmentEvents);
+    List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(literacyAssessmentEvents);
     List<Integer> overallMasteryPerDayList = new ArrayList<>();
     Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
     while (!timeOfMastery.after(calendarNow)) {
-      overallMasteryPerDayList.add(SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableTexts, timeOfMastery));
+      overallMasteryPerDayList.add(SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableKeys, timeOfMastery));
       timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
     }
     model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
-    model.addAttribute("masteryPercentage", SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableTexts, calendarNow));
+    model.addAttribute("masteryPercentage", SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableKeys, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);

@@ -72,7 +72,7 @@ public class StudentController {
     List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
     List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
     List<LiteracyAssessmentEvent> syllableNamingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.SYLLABLE_NAMING);
-    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(syllableNamingEvents);
+    List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(syllableNamingEvents);
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
         LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance()),
@@ -81,7 +81,7 @@ public class StudentController {
         LiteracySkill.FAMILIAR_WORD_READING.name(),
         WordMasteryHelper.getMasteryPercentage(familiarWordReadingEvents, wordIds, Calendar.getInstance()),
         LiteracySkill.SYLLABLE_NAMING.name(),
-        SyllableMasteryHelper.getMasteryPercentage(syllableNamingEvents, syllableTexts, Calendar.getInstance())));
+        SyllableMasteryHelper.getMasteryPercentage(syllableNamingEvents, syllableKeys, Calendar.getInstance())));
 
     // Generate a list of days from 30 days ago until now
     List<String> dayList = new ArrayList<>();
