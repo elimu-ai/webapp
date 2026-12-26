@@ -1,11 +1,14 @@
 package ai.elimu.web.analytics.students;
 
+import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.LiteracyAssessmentEventDao;
 import ai.elimu.dao.LiteracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.LiteracyAssessmentEvent;
 import ai.elimu.entity.analytics.LiteracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
+import ai.elimu.entity.content.Letter;
+import ai.elimu.entity.content.LetterSound;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
 import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
@@ -19,6 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -36,6 +40,7 @@ public class StudentSyllableNamingController {
   private final StudentDao studentDao;
   private final LiteracyAssessmentEventDao literacyAssessmentEventDao;
   private final LiteracyLearningEventDao literacyLearningEventDao;
+  private final LetterSoundDao letterSoundDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -63,17 +68,17 @@ public class StudentSyllableNamingController {
     model.addAttribute("dayList", dayList);
 
     // Group the events by syllable. The events are already ordered by timestamp, newest first.
-    Map<String, List<LiteracyAssessmentEvent>> eventsBySyllableTextMap = new TreeMap<>();
+    Map<String, List<LiteracyAssessmentEvent>> eventsBySyllableKeyMap = new TreeMap<>();
     for (LiteracyAssessmentEvent event : literacyAssessmentEvents) {
-      String syllableText = SyllableMasteryHelper.extractSyllableText(event.getAdditionalData());
-      if ((syllableText != null) && (event.getMasteryScore() != null)) {
-        eventsBySyllableTextMap.computeIfAbsent(syllableText, text -> new ArrayList<>()).add(event);
+      String syllableKey = SyllableMasteryHelper.extractSyllableKey(event.getAdditionalData());
+      if ((syllableKey != null) && (event.getMasteryScore() != null)) {
+        eventsBySyllableKeyMap.computeIfAbsent(syllableKey, text -> new ArrayList<>()).add(event);
       }
     }
 
     // Prepare one dataset per syllable, with mastery per day
     Map<String, List<Float>> datasets = new LinkedHashMap<>();
-    eventsBySyllableTextMap.forEach((syllableText, syllableEvents) -> {
+    eventsBySyllableKeyMap.forEach((syllableKey, syllableEvents) -> {
       List<Float> masteryPerDayList = new ArrayList<>();
       Calendar lastDayOfEvents = (Calendar) calendar30DaysAgo.clone();
       while (!lastDayOfEvents.after(calendarNow)) {
@@ -91,24 +96,49 @@ public class StudentSyllableNamingController {
 
         lastDayOfEvents.add(Calendar.DAY_OF_YEAR, 1);
       }
-      datasets.put(syllableText, masteryPerDayList);
+      datasets.put(syllableKey, masteryPerDayList);
     });
     model.addAttribute("datasets", datasets);
 
+    // Labels are kept separate since different letter-sounds can share the same letters
+    Map<String, String> syllableLabels = new LinkedHashMap<>();
+    datasets.keySet().forEach(syllableKey -> syllableLabels.put(syllableKey, getLabel(syllableKey)));
+    model.addAttribute("syllableLabels", syllableLabels);
+
     // Syllables are not stored as content, so the mastery is relative to the syllables the student has been assessed on
-    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(literacyAssessmentEvents);
+    List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(literacyAssessmentEvents);
     List<Integer> overallMasteryPerDayList = new ArrayList<>();
     Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
     while (!timeOfMastery.after(calendarNow)) {
-      overallMasteryPerDayList.add(SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableTexts, timeOfMastery));
+      overallMasteryPerDayList.add(SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableKeys, timeOfMastery));
       timeOfMastery.add(Calendar.DAY_OF_YEAR, 1);
     }
     model.addAttribute("overallMasteryPerDayList", overallMasteryPerDayList);
-    model.addAttribute("masteryPercentage", SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableTexts, calendarNow));
+    model.addAttribute("masteryPercentage", SyllableMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, syllableKeys, calendarNow));
 
     student.setAndroidId(AnalyticsHelper.redactAndroidId(student.getAndroidId()));
     model.addAttribute("student", student);
 
     return "analytics/students/SYLLABLE_NAMING";
+  }
+
+  /**
+   * E.g. "स + े"
+   *
+   * @return The key itself if it is not a list of IDs of existing letter-sounds
+   */
+  private String getLabel(String syllableKey) {
+    if (!syllableKey.matches("\\d+(,\\d+)*")) {
+      return syllableKey;
+    }
+    List<String> letterSoundTexts = new ArrayList<>();
+    for (String letterSoundId : syllableKey.split(",")) {
+      LetterSound letterSound = letterSoundDao.read(Long.valueOf(letterSoundId));
+      if (letterSound == null) {
+        return syllableKey;
+      }
+      letterSoundTexts.add(letterSound.getLetters().stream().map(Letter::getText).collect(Collectors.joining()));
+    }
+    return String.join(" + ", letterSoundTexts);
   }
 }

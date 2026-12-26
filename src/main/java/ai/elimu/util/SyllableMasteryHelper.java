@@ -9,6 +9,7 @@ import java.util.Calendar;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -25,16 +26,17 @@ public class SyllableMasteryHelper {
    * syllables.
    * <p>
    * Syllables are not stored as content in the database. Instead, they are identified by the
-   * {@code syllable_text} in the {@code additionalData} of the SYLLABLE_NAMING assessment events.
+   * {@code additionalData} of the SYLLABLE_NAMING assessment events (see
+   * {@link #extractSyllableKey}).
    *
    * @param assessmentEvents The student's SYLLABLE_NAMING assessment events, in any order. Events
    *                         after {@code time} are ignored.
-   * @param syllableTexts The texts of all the syllables to calculate the mastery for
+   * @param syllableKeys The keys of all the syllables to calculate the mastery for
    * @param time The point in time to calculate the mastery for
    * @return The mastery as a whole percentage (0-100), rounded down
    */
-  public static int getMasteryPercentage(List<LiteracyAssessmentEvent> assessmentEvents, Collection<String> syllableTexts, Calendar time) {
-    if (syllableTexts.isEmpty()) {
+  public static int getMasteryPercentage(List<LiteracyAssessmentEvent> assessmentEvents, Collection<String> syllableKeys, Calendar time) {
+    if (syllableKeys.isEmpty()) {
       return 0;
     }
 
@@ -44,12 +46,12 @@ public class SyllableMasteryHelper {
         .toList();
 
     int masteredCount = 0;
-    for (String syllableText : syllableTexts) {
+    for (String syllableKey : syllableKeys) {
       List<AssessmentEventGson> assessmentEventGsons = new ArrayList<>();
       for (LiteracyAssessmentEvent assessmentEvent : assessmentEventsNewestFirst) {
         if (!assessmentEvent.getTimestamp().before(time)
             || (assessmentEvent.getMasteryScore() == null)
-            || !syllableText.equals(extractSyllableText(assessmentEvent.getAdditionalData()))) {
+            || !syllableKey.equals(extractSyllableKey(assessmentEvent.getAdditionalData()))) {
           continue;
         }
         AssessmentEventGson assessmentEventGson = new LiteracyAssessmentEventGson();
@@ -61,31 +63,37 @@ public class SyllableMasteryHelper {
         masteredCount++;
       }
     }
-    return masteredCount * 100 / syllableTexts.size();
+    return masteredCount * 100 / syllableKeys.size();
   }
 
   /**
-   * @return The distinct syllable texts of the events, in order of appearance
+   * @return The distinct syllable keys of the events, in order of appearance
    */
-  public static List<String> getSyllableTexts(Collection<LiteracyAssessmentEvent> assessmentEvents) {
+  public static List<String> getSyllableKeys(Collection<LiteracyAssessmentEvent> assessmentEvents) {
     return assessmentEvents.stream()
-        .map(event -> extractSyllableText(event.getAdditionalData()))
-        .filter(syllableText -> syllableText != null)
+        .map(event -> extractSyllableKey(event.getAdditionalData()))
+        .filter(syllableKey -> syllableKey != null)
         .distinct()
         .toList();
   }
 
   /**
-   * E.g. "से"
+   * Identifies the syllable of an event by its sequence of letter-sound IDs, e.g. "11,4". Events
+   * without {@code letter_sound_ids} are identified by their {@code syllable_text}.
    *
-   * @return The {@code syllable_text} of the event's additional data, or {@code null} if missing
+   * @return The syllable's key, or {@code null} if the additional data contains neither
    */
-  public static String extractSyllableText(String additionalData) {
+  public static String extractSyllableKey(String additionalData) {
     if (additionalData == null) {
       return null;
     }
     try {
-      return new JSONObject(additionalData).getString("syllable_text");
+      JSONObject jsonObject = new JSONObject(additionalData);
+      JSONArray letterSoundIds = jsonObject.optJSONArray("letter_sound_ids");
+      if ((letterSoundIds != null) && !letterSoundIds.isEmpty()) {
+        return letterSoundIds.join(",");
+      }
+      return jsonObject.optString("syllable_text", null);
     } catch (JSONException e) {
       return null;
     }

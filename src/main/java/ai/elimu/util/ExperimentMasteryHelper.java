@@ -91,13 +91,13 @@ public class ExperimentMasteryHelper {
    * experiment group at a given point in time (see {@link SyllableMasteryHelper#getMasteryPercentage}).
    *
    * @param assessmentEvents The SYLLABLE_NAMING assessment events of all the students in the group, in any order
-   * @param syllableTexts The texts of all the syllables to calculate the mastery for
+   * @param syllableKeys The keys of all the syllables to calculate the mastery for
    * @param time The point in time to calculate the average mastery for. Students without any
    *             events before this time count as 0%.
    * @return The average mastery as a whole percentage (0-100), rounded down, or {@code null} if
    *         there are no students in the group
    */
-  public static Integer getAverageSyllableMasteryPercentage(List<LiteracyAssessmentEvent> assessmentEvents, Collection<String> syllableTexts, Calendar time) {
+  public static Integer getAverageSyllableMasteryPercentage(List<LiteracyAssessmentEvent> assessmentEvents, Collection<String> syllableKeys, Calendar time) {
     Map<String, List<LiteracyAssessmentEvent>> eventsPerStudent = assessmentEvents.stream()
         .collect(Collectors.groupingBy(LiteracyAssessmentEvent::getAndroidId));
     if (eventsPerStudent.isEmpty()) {
@@ -106,7 +106,7 @@ public class ExperimentMasteryHelper {
 
     int sum = 0;
     for (List<LiteracyAssessmentEvent> studentEvents : eventsPerStudent.values()) {
-      sum += SyllableMasteryHelper.getMasteryPercentage(studentEvents, syllableTexts, time);
+      sum += SyllableMasteryHelper.getMasteryPercentage(studentEvents, syllableKeys, time);
     }
     return sum / eventsPerStudent.size();
   }

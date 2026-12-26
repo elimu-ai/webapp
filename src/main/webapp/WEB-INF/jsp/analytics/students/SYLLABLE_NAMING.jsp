@@ -67,7 +67,7 @@
                     datasets: [
                     <c:forEach var="dataset" items="${datasets}">
                         {
-                            label: '${fn:replace(dataset.key, "'", "\\'")}',
+                            label: '${fn:replace(syllableLabels[dataset.key], "'", "\\'")}',
                             data: ${dataset.value},
                             backgroundColor: 'rgba(0,0,0, 0.2)',
                             borderColor: 'rgba(${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)},${Math.floor(Math.random() * 256)}, 0.5)',

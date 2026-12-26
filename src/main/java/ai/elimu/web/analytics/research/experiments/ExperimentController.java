@@ -185,7 +185,7 @@ public class ExperimentController {
   private void addSyllableNamingMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
     List<LiteracyAssessmentEvent> events_CONTROL = readSyllableNamingEvents(researchExperiment, ExperimentGroup.CONTROL);
     List<LiteracyAssessmentEvent> events_TREATMENT = readSyllableNamingEvents(researchExperiment, ExperimentGroup.TREATMENT);
-    List<String> syllableTexts = SyllableMasteryHelper.getSyllableTexts(
+    List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(
         Stream.concat(events_CONTROL.stream(), events_TREATMENT.stream()).toList());
 
     List<Integer> syllableNamingMasteryPerDayList_CONTROL = new ArrayList<>();
@@ -194,8 +194,8 @@ public class ExperimentController {
     Calendar day = (Calendar) calendarNow.clone();
     day.add(Calendar.DAY_OF_YEAR, -30);
     while (!day.after(calendarNow)) {
-      syllableNamingMasteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_CONTROL, syllableTexts, day));
-      syllableNamingMasteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_TREATMENT, syllableTexts, day));
+      syllableNamingMasteryPerDayList_CONTROL.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_CONTROL, syllableKeys, day));
+      syllableNamingMasteryPerDayList_TREATMENT.add(ExperimentMasteryHelper.getAverageSyllableMasteryPercentage(events_TREATMENT, syllableKeys, day));
       day.add(Calendar.DAY_OF_YEAR, 1);
     }
     model.addAttribute("syllableNamingMasteryPerDayList_CONTROL", syllableNamingMasteryPerDayList_CONTROL);
