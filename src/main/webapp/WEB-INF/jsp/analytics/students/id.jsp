@@ -129,14 +129,22 @@
                                 </c:choose>
                             </td>
                             <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
-                            <td>
-                                ${masteryPercentage}%
-                            </td>
-                            <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: ${masteryPercentage}%"></div>
-                                </div>
-                            </td>
+                            <c:choose>
+                                <c:when test="${assessmentEventCounts[literacySkill.name()] == 0}">
+                                    <td>No data</td>
+                                    <td></td>
+                                </c:when>
+                                <c:otherwise>
+                                    <td>
+                                        ${masteryPercentage}%
+                                    </td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="determinate" style="width: ${masteryPercentage}%"></div>
+                                        </div>
+                                    </td>
+                                </c:otherwise>
+                            </c:choose>
                         </tr>
                     </c:forEach>
                 </tbody>
@@ -165,14 +173,20 @@
                                     </c:otherwise>
                                 </c:choose>
                             </td>
-                            <td>
-                                0%
-                            </td>
-                            <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: 0%"></div>
-                                </div>
-                            </td>
+                            <c:choose>
+                                <c:when test="${assessmentEventCounts[numeracySkill.name()] == 0}">
+                                    <td>No data</td>
+                                    <td></td>
+                                </c:when>
+                                <c:otherwise>
+                                    <td>0%</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="determinate" style="width: 0%"></div>
+                                        </div>
+                                    </td>
+                                </c:otherwise>
+                            </c:choose>
                         </tr>
                     </c:forEach>
                 </tbody>
