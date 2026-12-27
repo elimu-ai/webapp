@@ -100,6 +100,46 @@
                 }
             });
         </script>
+
+        <div class="divider" style="margin: 2em 0;"></div>
+
+        <h5>
+            <c:if test="${not empty csspmPerDayList[fn:length(csspmPerDayList) - 1]}">
+                <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${csspmPerDayList[fn:length(csspmPerDayList) - 1]}" maxFractionDigits="0" /> csspm</b></span>
+            </c:if>
+            Correct syllable sounds per minute
+        </h5>
+
+        <canvas id="csspmChart"></canvas>
+        <script>
+            new Chart(document.getElementById('csspmChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'csspm',
+                        data: ${csspmPerDayList},
+                        backgroundColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderColor: 'rgba(100,181,246, 0.5)', // #64b5f6 blue lighten-2
+                        borderWidth: 4,
+                        tension: 0.4,
+                        spanGaps: true
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        </script>
     </div>
 
     <div class="card-panel">

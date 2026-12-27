@@ -15,6 +15,7 @@ import ai.elimu.model.v2.gson.analytics.LiteracyAssessmentEventGson;
 import ai.elimu.model.v2.srs.SpacedRepetitionHelper;
 import ai.elimu.util.AnalyticsHelper;
 import ai.elimu.util.SyllableMasteryHelper;
+import ai.elimu.util.SyllableSoundSpeedHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -66,6 +67,8 @@ public class StudentSyllableNamingController {
       day.add(Calendar.DAY_OF_YEAR, 1);
     }
     model.addAttribute("dayList", dayList);
+
+    model.addAttribute("csspmPerDayList", SyllableSoundSpeedHelper.getCorrectSyllableSoundsPerMinute(literacyAssessmentEvents, dayList));
 
     // Group the events by syllable. The events are already ordered by timestamp, newest first.
     Map<String, List<LiteracyAssessmentEvent>> eventsBySyllableKeyMap = new TreeMap<>();
