@@ -41,6 +41,14 @@ See [`INSTALL.md`](./INSTALL.md)
 
 See [`src/main/config/DEPLOY.md`](./src/main/config/DEPLOY.md)
 
+### Maven Wrapper
+
+If you want to upgrade the Maven version used by JitPack for building the WAR file, run this command:
+
+```bash
+mvn org.apache.maven.plugins:maven-wrapper-plugin:3.4.0:wrapper "-Dmaven=3.9.9"
+```
+
 ## Release 📦
 
 See [`src/main/config/RELEASE.md`](./RELEASE.md)
