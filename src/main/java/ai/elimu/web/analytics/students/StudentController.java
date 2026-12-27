@@ -24,6 +24,7 @@ import ai.elimu.util.SoundMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -69,6 +70,16 @@ public class StudentController {
         LetterSoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, letterSoundIds, Calendar.getInstance()),
         LiteracySkill.PHONEMIC_AWARENESS.name(),
         SoundMasteryHelper.getMasteryPercentage(phonemicAwarenessEvents, soundIds, Calendar.getInstance())));
+
+    // Keep missing assessment data distinct from a measured mastery score of 0%.
+    Map<String, Integer> assessmentEventCounts = new HashMap<>();
+    assessmentEventCounts.put(LiteracySkill.LETTER_IDENTIFICATION.name(), literacyAssessmentEvents.size());
+    assessmentEventCounts.put(LiteracySkill.PHONEMIC_AWARENESS.name(), phonemicAwarenessEvents.size());
+    for (NumeracySkill numeracySkill : NumeracySkill.values()) {
+      assessmentEventCounts.put(numeracySkill.name(),
+          numeracyAssessmentEventDao.readAll(student.getAndroidId(), numeracySkill).size());
+    }
+    model.addAttribute("assessmentEventCounts", assessmentEventCounts);
 
     // Generate a list of days from 30 days ago until now
     List<String> dayList = new ArrayList<>();
