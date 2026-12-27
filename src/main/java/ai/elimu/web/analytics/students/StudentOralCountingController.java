@@ -1,8 +1,10 @@
 package ai.elimu.web.analytics.students;
 
 import ai.elimu.dao.NumeracyAssessmentEventDao;
+import ai.elimu.dao.NumeracyLearningEventDao;
 import ai.elimu.dao.StudentDao;
 import ai.elimu.entity.analytics.NumeracyAssessmentEvent;
+import ai.elimu.entity.analytics.NumeracyLearningEvent;
 import ai.elimu.entity.analytics.students.Student;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
 import ai.elimu.model.v2.gson.analytics.AssessmentEventGson;
@@ -37,6 +39,7 @@ public class StudentOralCountingController {
 
   private final StudentDao studentDao;
   private final NumeracyAssessmentEventDao numeracyAssessmentEventDao;
+  private final NumeracyLearningEventDao numeracyLearningEventDao;
 
   @GetMapping
   public String handleRequest(@PathVariable Long studentId, Model model) {
@@ -46,6 +49,9 @@ public class StudentOralCountingController {
 
     List<NumeracyAssessmentEvent> numeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId(), NumeracySkill.ORAL_COUNTING);
     model.addAttribute("numeracyAssessmentEvents", numeracyAssessmentEvents);
+
+    List<NumeracyLearningEvent> numeracyLearningEvents = numeracyLearningEventDao.readAll(student.getAndroidId(), NumeracySkill.ORAL_COUNTING);
+    model.addAttribute("numeracyLearningEvents", numeracyLearningEvents);
 
     // Generate a list of days from 30 days ago until now
     List<String> dayList = new ArrayList<>();

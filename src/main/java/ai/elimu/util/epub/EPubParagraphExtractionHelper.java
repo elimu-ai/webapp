@@ -316,7 +316,8 @@ public class EPubParagraphExtractionHelper {
         paragraph = paragraph.replace("\n", " ");
         
         // Replace non-breaking spaces (&nbsp;) with a whitespace
-        paragraph = paragraph.replace("\u00a0", " ");
+        paragraph = paragraph.replace("&nbsp;", " ");
+        paragraph = paragraph.replace("\u00A0", " ");
         
         // Replace vertical bar with Danda (https://en.wikipedia.org/wiki/Danda)
         paragraph = paragraph.replace("|", "।");
@@ -337,6 +338,10 @@ public class EPubParagraphExtractionHelper {
         // Remove spaces within parenthesis
         paragraph = paragraph.replace("( ", "(");
         paragraph = paragraph.replace(" )", ")");
+        
+        // Replace two single quotes with a double quote, e.g. "‘‘चलो’’" --> "“चलो”"
+        paragraph = paragraph.replace("‘‘", "“");
+        paragraph = paragraph.replace("’’", "”");
         
         // Remove spaces within quotes
         paragraph = paragraph.replace("“ ", "“");

@@ -31,6 +31,19 @@ public class EPubParagraphExtractionHelperTest {
     }
 
     @Test
+    public void testExtractParagraphsFromChapterFile_HIN_twoSingleQuotes() throws IOException {
+        ResourceLoader resourceLoader = new ClassRelativeResourceLoader(EPubParagraphExtractionHelper.class);
+        Resource resource = resourceLoader.getResource("hin-two-single-quotes.xhtml");
+        File xhtmlFile = resource.getFile();
+        log.debug("xhtmlFile: " + xhtmlFile);
+        
+        List<String> storyBookParagraphs = EPubParagraphExtractionHelper.extractParagraphsFromChapterFile(xhtmlFile, Language.HIN);
+
+        assertEquals(1, storyBookParagraphs.size());
+        assertEquals("“मैं भी चलूँगी,” मीना ने कहा।", storyBookParagraphs.get(0));
+    }
+
+    @Test
     public void testExtractParagraphsFromChapterFile_ENG_GDL_1855() throws IOException {
         ResourceLoader resourceLoader = new ClassRelativeResourceLoader(EPubParagraphExtractionHelper.class);
         Resource resource = resourceLoader.getResource("eng-gdl-1855.epub_chapter-2.xhtml");

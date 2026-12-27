@@ -3,9 +3,11 @@ package ai.elimu.web.servlet;
 import ai.elimu.dao.LetterDao;
 import ai.elimu.dao.LetterSoundDao;
 import ai.elimu.dao.SoundDao;
+import ai.elimu.dao.WordDao;
 import ai.elimu.entity.content.Letter;
 import ai.elimu.entity.content.LetterSound;
 import ai.elimu.entity.content.Sound;
+import ai.elimu.entity.content.Word;
 import ai.elimu.model.v2.enums.content.sound.SoundType;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -23,11 +25,14 @@ import org.json.JSONArray;
 import org.springframework.web.context.WebApplicationContext;
 
 /**
- * Populates the database with the Hindi letters, sounds and letter-sounds, for use on localhost.
+ * Populates the database with the Hindi letters, sounds, letter-sounds and words, for use on localhost.
  * <p>
  * The CSV files are copies of those in https://github.com/elimu-ai/webapp-lfs/tree/main/lang-HIN
  */
 class HindiContentPopulator {
+
+  /** The stored letter-sounds, by their ID in {@code letter-sounds.csv} */
+  private final Map<Integer, LetterSound> letterSoundsByCsvId = new HashMap<>();
 
   /**
    * @return The stored letter-sounds
@@ -68,8 +73,37 @@ class HindiContentPopulator {
       letterSound.setUsageCount(Integer.valueOf(record.get("usage_count")));
       letterSoundDao.create(letterSound);
       letterSounds.add(letterSound);
+      letterSoundsByCsvId.put(Integer.valueOf(record.get("id")), letterSound);
     }
     return letterSounds;
+  }
+
+  /**
+   * Must be called after {@link #populate}, since the words refer to the letter-sounds.
+   *
+   * @return The stored words
+   */
+  List<Word> populateWords(WebApplicationContext webApplicationContext) {
+    WordDao wordDao = webApplicationContext.getBean(WordDao.class);
+    List<Word> words = new ArrayList<>();
+    for (CSVRecord record : read("words.csv")) {
+      List<LetterSound> letterSounds = new ArrayList<>();
+      JSONArray correspondences = new JSONArray(record.get("letter_sound_correspondences"));
+      for (int i = 0; i < correspondences.length(); i++) {
+        letterSounds.add(letterSoundsByCsvId.get(correspondences.getJSONObject(i).getInt("id")));
+      }
+      if (letterSounds.isEmpty() || letterSounds.contains(null)) {
+        continue;
+      }
+
+      Word word = new Word();
+      word.setText(record.get("text"));
+      word.setLetterSounds(letterSounds);
+      word.setUsageCount(Integer.valueOf(record.get("usage_count")));
+      wordDao.create(word);
+      words.add(word);
+    }
+    return words;
   }
 
   private <T> List<T> lookup(String jsonIds, Map<Integer, T> entitiesByCsvId) {

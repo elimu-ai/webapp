@@ -165,7 +165,8 @@ public class CustomDispatcherServlet extends DispatcherServlet {
         contributor.setRoles(new HashSet<>(Arrays.asList(Role.CONTRIBUTOR)));
         webApplicationContext.getBean(ContributorDao.class).create(contributor);
 
-        List<LetterSound> letterSounds = new HindiContentPopulator().populate(webApplicationContext);
+        HindiContentPopulator hindiContentPopulator = new HindiContentPopulator();
+        List<LetterSound> letterSounds = hindiContentPopulator.populate(webApplicationContext);
 
         List<LetterSoundLearningSimulator.Candidate> candidates = letterSounds.stream()
                 .map(letterSound -> new LetterSoundLearningSimulator.Candidate(
@@ -175,6 +176,18 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                         letterSound.getUsageCount()
                 ))
                 .toList();
+
+        List<Word> words = hindiContentPopulator.populateWords(webApplicationContext);
+        List<FamiliarWordReadingSimulator.Candidate> wordCandidates = words.stream()
+                .map(word -> new FamiliarWordReadingSimulator.Candidate(
+                        word.getId(),
+                        word.getText(),
+                        word.getLetterSounds().stream().map(LetterSound::getId).toList(),
+                        word.getUsageCount()
+                ))
+                .toList();
+
+        List<SyllableNamingSimulator.Candidate> syllableCandidates = SyllableExtractor.extract(words);
 
         StudentDao studentDao = webApplicationContext.getBean(StudentDao.class);
         LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
@@ -193,6 +206,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                 event.setTimestamp(answer.timestamp());
                 event.setAndroidId(student.getAndroidId());
                 event.setPackageName("ai.elimu.herufi");
+                event.setPackageVersion(1_002_003);
                 event.setMasteryScore(answer.masteryScore());
                 event.setTimeSpentMs(answer.timeSpentMs());
                 event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
@@ -209,6 +223,10 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             }
 
             populatePhonemicAwarenessEvents(webApplicationContext, student, learnerType, now);
+
+            populateFamiliarWordReadingEvents(webApplicationContext, student, learnerType, answers, wordCandidates, now);
+
+            populateSyllableNamingEvents(webApplicationContext, student, learnerType, answers, syllableCandidates, now);
         }
     }
 
@@ -241,6 +259,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             event.setTimestamp(answer.timestamp());
             event.setAndroidId(student.getAndroidId());
             event.setPackageName("ai.elimu.soundcards");
+            event.setPackageVersion(1_002_003);
             event.setMasteryScore(answer.masteryScore());
             event.setTimeSpentMs(answer.timeSpentMs());
             event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
@@ -248,6 +267,73 @@ public class CustomDispatcherServlet extends DispatcherServlet {
             event.setLiteracySkill(LiteracySkill.PHONEMIC_AWARENESS);
             JSONObject additionalData = new JSONObject();
             additionalData.put("sound_id", answer.correct().id());
+            event.setAdditionalData(additionalData.toString());
+            literacyAssessmentEventDao.create(event);
+        }
+    }
+
+    /**
+     * Generate FAMILIAR_WORD_READING assessment events for a student.
+     * <p>
+     * Words are introduced systematically: A word is only assessed once the student has memorized all
+     * of its letter-sounds (recall probability of at least 80%), based on the student's
+     * LETTER_IDENTIFICATION events.
+     */
+    private void populateFamiliarWordReadingEvents(WebApplicationContext webApplicationContext, Student student, LearnerType learnerType,
+            List<LetterSoundLearningSimulator.Answer> letterSoundAnswers, List<FamiliarWordReadingSimulator.Candidate> wordCandidates, Calendar now) {
+        int studentNumber = learnerType.ordinal() + 1;
+        List<FamiliarWordReadingSimulator.Answer> answers =
+                new FamiliarWordReadingSimulator(wordCandidates, learnerType, 200 + studentNumber, letterSoundAnswers).simulate(now);
+        log.info("Student #" + student.getId() + " (" + learnerType + "): storing " + answers.size() + " FAMILIAR_WORD_READING assessment events");
+
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
+        for (FamiliarWordReadingSimulator.Answer answer : answers) {
+            LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+            event.setTimestamp(answer.timestamp());
+            event.setAndroidId(student.getAndroidId());
+            event.setPackageName("ai.elimu.maneno");
+            event.setPackageVersion(1_002_003);
+            event.setMasteryScore(answer.masteryScore());
+            event.setTimeSpentMs(answer.timeSpentMs());
+            event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+            event.setExperimentGroup(ExperimentGroup.values()[learnerType.ordinal() % 2]);
+            event.setLiteracySkill(LiteracySkill.FAMILIAR_WORD_READING);
+            JSONObject additionalData = new JSONObject();
+            additionalData.put("word_id", answer.word().id());
+            event.setAdditionalData(additionalData.toString());
+            literacyAssessmentEventDao.create(event);
+        }
+    }
+
+    /**
+     * Generate SYLLABLE_NAMING assessment events for a student.
+     * <p>
+     * Syllables are introduced systematically (same concept as with words): A syllable is only assessed once
+     * the student has memorized all of its letter-sounds (recall probability of at least 80%), based on the
+     * student's LETTER_IDENTIFICATION events.
+     */
+    private void populateSyllableNamingEvents(WebApplicationContext webApplicationContext, Student student, LearnerType learnerType,
+            List<LetterSoundLearningSimulator.Answer> letterSoundAnswers, List<SyllableNamingSimulator.Candidate> syllableCandidates, Calendar now) {
+        int studentNumber = learnerType.ordinal() + 1;
+        List<SyllableNamingSimulator.Answer> answers =
+                new SyllableNamingSimulator(syllableCandidates, learnerType, 300 + studentNumber, letterSoundAnswers).simulate(now);
+        log.info("Student #" + student.getId() + " (" + learnerType + "): storing " + answers.size() + " SYLLABLE_NAMING assessment events");
+
+        LiteracyAssessmentEventDao literacyAssessmentEventDao = webApplicationContext.getBean(LiteracyAssessmentEventDao.class);
+        for (SyllableNamingSimulator.Answer answer : answers) {
+            LiteracyAssessmentEvent event = new LiteracyAssessmentEvent();
+            event.setTimestamp(answer.timestamp());
+            event.setAndroidId(student.getAndroidId());
+            event.setPackageName("ai.elimu.silabi");
+            event.setPackageVersion(1_002_003);
+            event.setMasteryScore(answer.masteryScore());
+            event.setTimeSpentMs(answer.timeSpentMs());
+            event.setResearchExperiment(ResearchExperiment.EXP_0_WORD_EMOJIS);
+            event.setExperimentGroup(ExperimentGroup.values()[learnerType.ordinal() % 2]);
+            event.setLiteracySkill(LiteracySkill.SYLLABLE_NAMING);
+            JSONObject additionalData = new JSONObject();
+            additionalData.put("syllable_text", answer.syllable().text());
+            additionalData.put("letter_sound_ids", answer.syllable().letterSoundIds());
             event.setAdditionalData(additionalData.toString());
             literacyAssessmentEventDao.create(event);
         }
@@ -463,6 +549,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);
@@ -477,6 +564,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);
@@ -491,6 +579,7 @@ public class CustomDispatcherServlet extends DispatcherServlet {
                     literacyAssessmentEvent.setTimestamp((Calendar) day.clone());
                     literacyAssessmentEvent.setAndroidId(student.getAndroidId());
                     literacyAssessmentEvent.setPackageName("ai.elimu.herufi");
+                    literacyAssessmentEvent.setPackageVersion(1_002_003);
                     literacyAssessmentEvent.setMasteryScore((float) (int) (Math.random() * 2));
                     literacyAssessmentEvent.setTimeSpentMs((long) (Math.random() * 5_000));
                     literacyAssessmentEvent.setResearchExperiment(researchExperiment);
