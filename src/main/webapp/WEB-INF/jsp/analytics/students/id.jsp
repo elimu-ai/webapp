@@ -120,7 +120,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION'}">
+                                    <c:when test="${literacySkill == 'PHONEMIC_AWARENESS' || literacySkill == 'LETTER_IDENTIFICATION' || literacySkill == 'FAMILIAR_WORD_READING' || literacySkill == 'SYLLABLE_NAMING' || literacySkill == 'ORAL_READING_FLUENCY'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${literacySkill}' />">${literacySkill}</a>
                                     </c:when>
                                     <c:otherwise>
@@ -130,8 +130,7 @@
                             </td>
                             <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
                             <c:choose>
-                                <c:when test="${assessmentEventCounts[literacySkill.name()] == 0}">
-                                    <td>No data</td>
+
                                     <td></td>
                                 </c:when>
                                 <c:otherwise>
@@ -165,7 +164,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${numeracySkill == 'ORAL_COUNTING'}">
+                                    <c:when test="${numeracySkill == 'ORAL_COUNTING' || numeracySkill == 'ONE_TO_ONE_CORRESPONDENCE'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${numeracySkill}' />">${numeracySkill}</a>
                                     </c:when>
                                     <c:otherwise>

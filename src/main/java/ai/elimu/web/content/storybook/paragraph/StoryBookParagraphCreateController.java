@@ -78,6 +78,10 @@ public class StoryBookParagraphCreateController {
       model.addAttribute("storyBookParagraph", storyBookParagraph);
       return "content/storybook/paragraph/create";
     } else {
+      // Prevent "&nbsp;" from being stored (it causes Text-to-Speech to read two words as one)
+      storyBookParagraph.setOriginalText(storyBookParagraph.getOriginalText().replace("&nbsp;", " "));
+      storyBookParagraph.setOriginalText(storyBookParagraph.getOriginalText().replace("\u00A0", " "));
+
       storyBookParagraphDao.create(storyBookParagraph);
 
       // Update the storybook's metadata
