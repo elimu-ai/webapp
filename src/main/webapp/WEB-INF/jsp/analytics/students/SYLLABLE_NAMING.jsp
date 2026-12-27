@@ -104,7 +104,7 @@
         <div class="divider" style="margin: 2em 0;"></div>
 
         <h5>
-            <c:if test="${not empty csspmPerDayList}">
+            <c:if test="${not empty csspmPerDayList[fn:length(csspmPerDayList) - 1]}">
                 <span class="right blue-text text-lighten-2"><b><fmt:formatNumber value="${csspmPerDayList[fn:length(csspmPerDayList) - 1]}" maxFractionDigits="0" /> csspm</b></span>
             </c:if>
             Correct syllable sounds per minute
