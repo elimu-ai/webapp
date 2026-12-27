@@ -245,7 +245,7 @@ public class StoryBookCreateFromEPubController {
             storyBookChapter.setSortOrder(storyBookChapters.size());
             storyBookChapters.add(storyBookChapter);
 
-            String chapterImageReference = EPubImageExtractionHelper.extractImageReferenceFromChapterFile(chapterFile);
+            String chapterImageReference = EPubImageExtractionHelper.extractImageReferenceFromChapterFile(chapterFile, filesInEPub);
             log.info("chapterImageReference: " + chapterImageReference);
             if (StringUtils.isNotBlank(chapterImageReference)) {
               File chapterImageFile = null;

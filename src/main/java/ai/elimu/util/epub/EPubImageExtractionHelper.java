@@ -3,8 +3,14 @@ package ai.elimu.util.epub;
 import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.util.Collection;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -12,6 +18,7 @@ import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.commons.lang.StringEscapeUtils;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -29,6 +36,14 @@ public class EPubImageExtractionHelper {
      * @return An image file reference.
      */
     public static String extractImageReferenceFromChapterFile(File xhtmlFile) {
+        return extractImageReferenceFromChapterFile(xhtmlFile, null);
+    }
+
+    /**
+     * During import, the list of files extracted from this EPUB prevents the new fallback
+     * from picking up a stale illustration from a previous upload in the temporary directory.
+     */
+    public static String extractImageReferenceFromChapterFile(File xhtmlFile, Collection<File> filesInEPub) {
         log.info("extractImageReferenceFromChapterFile");
 
         try {
@@ -40,6 +55,7 @@ public class EPubImageExtractionHelper {
             log.error(null, e);
         }
         
+        String wrappedImage = null;
         DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
         try {
             DocumentBuilder documentBuilder = documentBuilderFactory.newDocumentBuilder();
@@ -75,6 +91,15 @@ public class EPubImageExtractionHelper {
                             return getFileReferenceFromImageNode(StoryBookProvider.GLOBAL_DIGITAL_LIBRARY, bodyChildNode);
                         }
                         
+                        // New Global Digital Library exports place the image inside a plain div.
+                        // Only fall back to a packaged, same-directory image when no known layout matches.
+                        if (wrappedImage == null && "div".equals(bodyChildNode.getNodeName()) && !bodyChildNode.hasAttributes()) {
+                            NodeList elements = ((Element) bodyChildNode).getElementsByTagName("*");
+                            if (elements.getLength() == 1 && "img".equals(elements.item(0).getNodeName())) {
+                                wrappedImage = getWrappedImageReference(xhtmlFile, (Element) elements.item(0), filesInEPub);
+                            }
+                        }
+
                         // StoryBookProvider: LETS_READ_ASIA
                         // Look for an image within `<div class="container">`
                         // Expected format:
@@ -222,9 +247,50 @@ public class EPubImageExtractionHelper {
             log.error(ex.getMessage());
         }
         
-        return null;
+        return wrappedImage;
     }
     
+    private static String getWrappedImageReference(File xhtmlFile, Element imageNode, Collection<File> filesInEPub) {
+        try {
+            // The XHTML src is a URI; the importer reads a local File, not a URI path.
+            // Decode exactly once, preserving '+' and any escaped literal '%' in the filename.
+            URI reference = new URI(imageNode.getAttribute("src"));
+            if (reference.isAbsolute() || reference.getRawAuthority() != null
+                    || reference.getRawQuery() != null || reference.getRawFragment() != null) {
+                return null;
+            }
+            String filename = reference.getPath();
+            // Keep the new fallback limited to local sibling images, including after decoding.
+            if (filename == null || !filename.matches("(?i)[^:/\\\\?\"*<>|\\p{Cntrl}\\u0080-\\u009f\\ufff0-\\uffff]+\\.(?:jpe?g|png|gif)")) {
+                return null;
+            }
+            Path imagePath = new File(xhtmlFile.getParentFile(), filename).toPath();
+            if (!Files.isRegularFile(imagePath, LinkOption.NOFOLLOW_LINKS)) {
+                return null;
+            }
+            if (filesInEPub != null) {
+                // A chapter href may contain redundant dot segments (e.g. Pages/./chapter.xhtml).
+                Path normalizedImagePath = imagePath.toAbsolutePath().normalize();
+                boolean inCurrentEPub = false;
+                for (File member : filesInEPub) {
+                    Path memberPath = member.toPath();
+                    if (memberPath.toAbsolutePath().normalize().equals(normalizedImagePath)
+                            && Files.isSameFile(imagePath, memberPath)) {
+                        inCurrentEPub = true;
+                        break;
+                    }
+                }
+                if (!inCurrentEPub) {
+                    return null;
+                }
+            }
+            return filename;
+        } catch (URISyntaxException | InvalidPathException | IOException ex) {
+            // An invalid URI or unavailable image is not a supported wrapped illustration.
+        }
+        return null;
+    }
+
     private static String getFileReferenceFromImageNode(StoryBookProvider storyBookProvider, Node imageNode) {
         log.info("getFileReferenceFromImageNode");
         
