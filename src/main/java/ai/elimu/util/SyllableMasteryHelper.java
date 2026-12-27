@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -70,11 +72,17 @@ public class SyllableMasteryHelper {
    * @return The distinct syllable keys of the events, in order of appearance
    */
   public static List<String> getSyllableKeys(Collection<LiteracyAssessmentEvent> assessmentEvents) {
-    return assessmentEvents.stream()
-        .map(event -> extractSyllableKey(event.getAdditionalData()))
-        .filter(syllableKey -> syllableKey != null)
-        .distinct()
-        .toList();
+    Set<String> syllableKeys = new LinkedHashSet<>();
+    for (LiteracyAssessmentEvent event : assessmentEvents) {
+      if (event.getMasteryScore() == null) {
+        continue;
+      }
+      String syllableKey = extractSyllableKey(event.getAdditionalData());
+      if (syllableKey != null) {
+        syllableKeys.add(syllableKey);
+      }
+    }
+    return syllableKeys.stream().toList();
   }
 
   /**
@@ -92,6 +100,10 @@ public class SyllableMasteryHelper {
       JSONArray letterSoundIds = jsonObject.optJSONArray("letter_sound_ids");
       if ((letterSoundIds != null) && !letterSoundIds.isEmpty()) {
         return letterSoundIds.join(",");
+      }
+      String letterSoundIdsText = jsonObject.optString("letter_sound_ids", null);
+      if ((letterSoundIdsText != null) && !letterSoundIdsText.isEmpty()) {
+        return letterSoundIdsText;
       }
       return jsonObject.optString("syllable_text", null);
     } catch (JSONException e) {
