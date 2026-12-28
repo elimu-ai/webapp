@@ -18,8 +18,16 @@
             </c:if>
         </video>
 
-        <form action="<spring:url value='/content/multimedia/video/edit/${video.id}/poster-image' />" method="POST">
+        <form:form modelAttribute="video">
+            <tag:formErrors modelAttribute="video" />
+
             <div class="row">
+                <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
+                <div class="input-field col s12">
+                    <form:label path="title" cssErrorClass="error">Title</form:label>
+                    <form:input path="title" cssErrorClass="error" />
+                </div>
+                
                 <div class="input-field col s12">
                     <select id="posterImage" name="posterImage">
                         <option value="">-- Select --</option>
@@ -28,25 +36,6 @@
                         </c:forEach>
                     </select>
                     <label for="posterImage">Poster image</label>
-                </div>
-                <div class="col s12">
-                    <button class="btn waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                        Save poster image
-                    </button>
-                </div>
-            </div>
-        </form>
-
-        <form:form modelAttribute="video">
-            <tag:formErrors modelAttribute="video" />
-
-            <div class="row">
-                <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
-                <input type="hidden" name="posterImage" value="${video.posterImage.id}" />
-                
-                <div class="input-field col s12">
-                    <form:label path="title" cssErrorClass="error">Title</form:label>
-                    <form:input path="title" cssErrorClass="error" />
                 </div>
                 
                 <div class="input-field col s12">

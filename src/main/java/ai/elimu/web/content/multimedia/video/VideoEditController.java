@@ -11,7 +11,6 @@ import ai.elimu.entity.content.Emoji;
 import ai.elimu.entity.content.Letter;
 import ai.elimu.entity.content.Number;
 import ai.elimu.entity.content.Word;
-import ai.elimu.entity.content.multimedia.Image;
 import ai.elimu.entity.content.multimedia.Video;
 import ai.elimu.entity.contributor.Contributor;
 import ai.elimu.entity.contributor.VideoContributionEvent;
@@ -45,7 +44,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
@@ -157,36 +155,6 @@ public class VideoEditController {
 
       return "redirect:/content/multimedia/video/list#" + video.getId();
     }
-  }
-
-  /**
-   * Handled separately from the main form, so that the poster image can be changed without having
-   * to upload the video file again.
-   */
-  @PostMapping(value = "/poster-image")
-  public String handlePosterImageSubmit(
-      HttpSession session,
-      @PathVariable Long id,
-      @RequestParam(required = false) Image posterImage) {
-    log.info("handlePosterImageSubmit");
-
-    Contributor contributor = (Contributor) session.getAttribute("contributor");
-    if (contributor != null) {
-      Video video = videoDao.read(id);
-      video.setPosterImage(posterImage);
-      video.setRevisionNumber(video.getRevisionNumber() + 1);
-      videoDao.update(video);
-
-      VideoContributionEvent videoContributionEvent = new VideoContributionEvent();
-      videoContributionEvent.setContributor(contributor);
-      videoContributionEvent.setTimestamp(Calendar.getInstance());
-      videoContributionEvent.setVideo(video);
-      videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
-      videoContributionEvent.setComment("Edit poster image (🤖 auto-generated comment)");
-      videoContributionEventDao.create(videoContributionEvent);
-    }
-
-    return "redirect:/content/multimedia/video/edit/" + id;
   }
 
   @PostMapping(value = "/add-content-label")
