@@ -29,6 +29,7 @@ import jakarta.servlet.http.HttpSession;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -109,6 +110,10 @@ public class VideoEditController {
 
     // The video file cannot be replaced, so keep the stored file properties
     Video storedVideo = videoDao.read(video.getId());
+    // Content labels are edited outside this form
+    video.setLetters(new HashSet<>(storedVideo.getLetters()));
+    video.setNumbers(new HashSet<>(storedVideo.getNumbers()));
+    video.setWords(new HashSet<>(storedVideo.getWords()));
     video.setVideoFormat(storedVideo.getVideoFormat());
     video.setContentType(storedVideo.getContentType());
     video.setFileSize(storedVideo.getFileSize());
