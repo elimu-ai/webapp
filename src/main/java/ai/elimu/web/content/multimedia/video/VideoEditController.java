@@ -18,13 +18,9 @@ import ai.elimu.entity.contributor.VideoContributionEvent;
 import ai.elimu.entity.enums.ContentLicense;
 import ai.elimu.model.v2.enums.content.LiteracySkill;
 import ai.elimu.model.v2.enums.content.NumeracySkill;
-import ai.elimu.model.v2.enums.content.VideoFormat;
-import ai.elimu.util.ChecksumHelper;
 import ai.elimu.util.DiscordHelper;
 import ai.elimu.util.DiscordHelper.Channel;
 import ai.elimu.util.DomainHelper;
-import ai.elimu.util.GitHubLfsHelper;
-import ai.elimu.util.VideoCodecHelper;
 import ai.elimu.util.WebVttHelper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -100,7 +96,6 @@ public class VideoEditController {
   public String handleSubmit(
       HttpSession session,
       Video video,
-      @RequestParam("bytes") MultipartFile multipartFile,
       BindingResult result,
       Model model) {
     log.info("handleSubmit");
@@ -114,42 +109,15 @@ public class VideoEditController {
       }
     }
 
-    byte[] bytes = null;
-    try {
-      bytes = multipartFile.getBytes();
-      if (multipartFile.isEmpty() || (bytes == null) || (bytes.length == 0)) {
-        result.rejectValue("bytes", "NotNull");
-      } else {
-        String originalFileName = multipartFile.getOriginalFilename();
-        log.info("originalFileName: " + originalFileName);
-        if (originalFileName.toLowerCase().endsWith(".m4v")) {
-          video.setVideoFormat(VideoFormat.M4V);
-        } else if (originalFileName.toLowerCase().endsWith(".mp4")) {
-          video.setVideoFormat(VideoFormat.MP4);
-        } else if (originalFileName.toLowerCase().endsWith(".mov")) {
-          video.setVideoFormat(VideoFormat.MOV);
-        } else {
-          result.rejectValue("bytes", "typeMismatch");
-        }
-
-        if (video.getVideoFormat() != null) {
-          if (!VideoCodecHelper.isH264(bytes)) {
-            result.reject("video.codec.unsupported");
-          }
-
-          String contentType = multipartFile.getContentType();
-          log.info("contentType: " + contentType);
-          video.setContentType(contentType);
-
-          video.setFileSize(bytes.length);
-          video.setChecksumMd5(ChecksumHelper.calculateMD5(bytes));
-
-          // TODO: convert to a default video format?
-        }
-      }
-    } catch (IOException e) {
-      log.error(e.getMessage());
-    }
+    // The video file cannot be replaced, so keep the stored file properties (and subtitles, which
+    // are not part of this form)
+    Video storedVideo = videoDao.read(video.getId());
+    video.setVideoFormat(storedVideo.getVideoFormat());
+    video.setContentType(storedVideo.getContentType());
+    video.setFileSize(storedVideo.getFileSize());
+    video.setChecksumMd5(storedVideo.getChecksumMd5());
+    video.setChecksumGitHub(storedVideo.getChecksumGitHub());
+    video.setSubtitles(storedVideo.getSubtitles());
 
     if (result.hasErrors()) {
       model.addAttribute("video", video);
@@ -165,10 +133,6 @@ public class VideoEditController {
     } else {
       video.setTitle(video.getTitle().toLowerCase());
       video.setRevisionNumber(video.getRevisionNumber() + 1);
-      // Subtitles are not part of this form, so keep the stored value
-      video.setSubtitles(videoDao.read(video.getId()).getSubtitles());
-      String checksumGitHub = GitHubLfsHelper.uploadVideoToLfs(video, bytes);
-      video.setChecksumGitHub(checksumGitHub);
       videoDao.update(video);
 
       VideoContributionEvent videoContributionEvent = new VideoContributionEvent();
