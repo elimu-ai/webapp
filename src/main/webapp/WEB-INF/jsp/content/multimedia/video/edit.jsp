@@ -61,13 +61,11 @@
             </div>
         </form>
 
-        <form:form modelAttribute="video" enctype="multipart/form-data">
+        <form:form modelAttribute="video">
             <tag:formErrors modelAttribute="video" />
 
             <div class="row">
                 <form:hidden path="revisionNumber" value="${video.revisionNumber}" />
-                <form:hidden path="videoFormat" value="${video.videoFormat}" />
-                <form:hidden path="contentType" value="${video.contentType}" />
                 <input type="hidden" name="posterImage" value="${video.posterImage.id}" />
                 
                 <div class="input-field col s12">
@@ -143,15 +141,6 @@
                     </c:forEach>
                 </div>
                 
-                <div class="file-field input-field col s12">
-                    <div class="btn">
-                        <span>File (M4V/MP4/MOV)</span>
-                        <input name="bytes" type="file" />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                </div>
             </div>
 
             <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
