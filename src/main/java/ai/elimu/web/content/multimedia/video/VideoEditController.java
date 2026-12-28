@@ -26,7 +26,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -47,8 +47,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/content/multimedia/video/edit/{id}")
@@ -110,8 +108,7 @@ public class VideoEditController {
       }
     }
 
-    // The video file cannot be replaced, so keep the stored file properties (and subtitles, which
-    // are not part of this form)
+    // The video file cannot be replaced, so keep the stored file properties
     Video storedVideo = videoDao.read(video.getId());
     // Content labels are edited outside this form
     video.setLetters(new HashSet<>(storedVideo.getLetters()));
@@ -122,7 +119,16 @@ public class VideoEditController {
     video.setFileSize(storedVideo.getFileSize());
     video.setChecksumMd5(storedVideo.getChecksumMd5());
     video.setChecksumGitHub(storedVideo.getChecksumGitHub());
-    video.setSubtitles(storedVideo.getSubtitles());
+
+    if (StringUtils.isBlank(video.getSubtitles())) {
+      video.setSubtitles(null);
+    } else {
+      String subtitles = video.getSubtitles().replace("\r\n", "\n");
+      video.setSubtitles(subtitles);
+      if (WebVttHelper.parse(subtitles.getBytes(StandardCharsets.UTF_8)) == null) {
+        result.rejectValue("subtitles", "video.subtitles.invalid");
+      }
+    }
 
     if (result.hasErrors()) {
       model.addAttribute("video", video);
@@ -178,42 +184,6 @@ public class VideoEditController {
       videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
       videoContributionEvent.setComment("Edit poster image (🤖 auto-generated comment)");
       videoContributionEventDao.create(videoContributionEvent);
-    }
-
-    return "redirect:/content/multimedia/video/edit/" + id;
-  }
-
-  /**
-   * Handled separately from the main form, so that subtitles can be attached without having to
-   * upload the video file again.
-   */
-  @PostMapping(value = "/subtitles")
-  public String handleSubtitlesSubmit(
-      HttpSession session,
-      @PathVariable Long id,
-      @RequestParam("subtitlesFile") MultipartFile multipartFile,
-      RedirectAttributes redirectAttributes) throws IOException {
-    log.info("handleSubtitlesSubmit");
-
-    Contributor contributor = (Contributor) session.getAttribute("contributor");
-    if (contributor != null) {
-      String subtitles = WebVttHelper.parse(multipartFile.getBytes());
-      if (subtitles == null) {
-        redirectAttributes.addFlashAttribute("isSubtitlesFileInvalid", true);
-      } else {
-        Video video = videoDao.read(id);
-        video.setSubtitles(subtitles);
-        video.setRevisionNumber(video.getRevisionNumber() + 1);
-        videoDao.update(video);
-
-        VideoContributionEvent videoContributionEvent = new VideoContributionEvent();
-        videoContributionEvent.setContributor(contributor);
-        videoContributionEvent.setTimestamp(Calendar.getInstance());
-        videoContributionEvent.setVideo(video);
-        videoContributionEvent.setRevisionNumber(video.getRevisionNumber());
-        videoContributionEvent.setComment("Edit subtitles (🤖 auto-generated comment)");
-        videoContributionEventDao.create(videoContributionEvent);
-      }
     }
 
     return "redirect:/content/multimedia/video/edit/" + id;
