@@ -130,9 +130,7 @@
                             </td>
                             <c:set var="masteryPercentage" value="${empty masteryPercentages[literacySkill.name()] ? 0 : masteryPercentages[literacySkill.name()]}" />
                             <c:choose>
-                                <c:when test="${literacySkill == 'ORAL_READING_FLUENCY'}">
-                                    <%-- Reading speed is not measured as mastery. See the skill's page for words per minute. --%>
-                                    <td>–</td>
+
                                     <td></td>
                                 </c:when>
                                 <c:otherwise>
@@ -174,14 +172,20 @@
                                     </c:otherwise>
                                 </c:choose>
                             </td>
-                            <td>
-                                0%
-                            </td>
-                            <td>
-                                <div class="progress">
-                                    <div class="determinate" style="width: 0%"></div>
-                                </div>
-                            </td>
+                            <c:choose>
+                                <c:when test="${assessmentEventCounts[numeracySkill.name()] == 0}">
+                                    <td>No data</td>
+                                    <td></td>
+                                </c:when>
+                                <c:otherwise>
+                                    <td>0%</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="determinate" style="width: 0%"></div>
+                                        </div>
+                                    </td>
+                                </c:otherwise>
+                            </c:choose>
                         </tr>
                     </c:forEach>
                 </tbody>
