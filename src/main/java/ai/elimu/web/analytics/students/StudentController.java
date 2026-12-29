@@ -28,6 +28,7 @@ import ai.elimu.util.WordMasteryHelper;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
@@ -65,9 +66,30 @@ public class StudentController {
     model.addAttribute("literacySkills", LiteracySkill.values());
     model.addAttribute("numeracySkills", NumeracySkill.values());
 
-    List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
+    List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
+    List<NumeracyAssessmentEvent> allNumeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId());
+
+
+    Map<String, Integer> assessmentEventCounts = new HashMap<>();
+    for (LiteracySkill literacySkill : LiteracySkill.values()) {
+      assessmentEventCounts.put(literacySkill.name(), 0);
+    }
+    for (NumeracySkill numeracySkill : NumeracySkill.values()) {
+      assessmentEventCounts.put(numeracySkill.name(), 0);
+    }
+    for (LiteracyAssessmentEvent event : allLiteracyAssessmentEvents) {
+      assessmentEventCounts.merge(event.getLiteracySkill().name(), 1, Integer::sum);
+    }
+    for (NumeracyAssessmentEvent event : allNumeracyAssessmentEvents) {
+      assessmentEventCounts.merge(event.getNumeracySkill().name(), 1, Integer::sum);
+    }
+    model.addAttribute("assessmentEventCounts", assessmentEventCounts);
+
+    List<LiteracyAssessmentEvent> literacyAssessmentEvents = allLiteracyAssessmentEvents.stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.LETTER_IDENTIFICATION).toList();
     List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
-    List<LiteracyAssessmentEvent> phonemicAwarenessEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.PHONEMIC_AWARENESS);
+    List<LiteracyAssessmentEvent> phonemicAwarenessEvents = allLiteracyAssessmentEvents.stream()
+        .filter(event -> event.getLiteracySkill() == LiteracySkill.PHONEMIC_AWARENESS).toList();
     List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
     List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
     List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
@@ -95,14 +117,12 @@ public class StudentController {
     }
     model.addAttribute("dayList", dayList);
 
-    List<LiteracyAssessmentEvent> allLiteracyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId());
     model.addAttribute("masteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 0));
     model.addAttribute("masteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allLiteracyAssessmentEvents, dayList, 1));
 
     List<LiteracyLearningEvent> literacyLearningEvents = literacyLearningEventDao.readAll(student.getAndroidId());
     model.addAttribute("literacyLearningEventCountPerDayList", LearningEventCountHelper.getEventCountPerDay(literacyLearningEvents, dayList));
 
-    List<NumeracyAssessmentEvent> allNumeracyAssessmentEvents = numeracyAssessmentEventDao.readAll(student.getAndroidId());
     model.addAttribute("numeracyMasteryScore0CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 0));
     model.addAttribute("numeracyMasteryScore1CountPerDayList", AssessmentEventCountHelper.getEventCountPerDay(allNumeracyAssessmentEvents, dayList, 1));
 
