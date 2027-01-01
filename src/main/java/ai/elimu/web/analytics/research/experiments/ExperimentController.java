@@ -110,7 +110,10 @@ public class ExperimentController {
    * Adds the average LETTER_IDENTIFICATION mastery of each experiment group, per day from 30 days ago until now.
    */
   private void addMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
-    List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
+    List<Long> letterSoundIds = letterSoundDao.readAll().stream()
+    .filter(ls -> ls.getUsageCount() > 0)
+    .map(LetterSound::getId)
+    .toList();
     List<LiteracyAssessmentEvent> events_CONTROL = readLetterIdentificationEvents(researchExperiment, ExperimentGroup.CONTROL);
     List<LiteracyAssessmentEvent> events_TREATMENT = readLetterIdentificationEvents(researchExperiment, ExperimentGroup.TREATMENT);
 
@@ -136,8 +139,11 @@ public class ExperimentController {
    * Adds the average PHONEMIC_AWARENESS mastery of each experiment group, per day from 30 days ago until now.
    */
   private void addPhonemicAwarenessMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
-    List<Long> soundIds = soundDao.readAll().stream().map(Sound::getId).toList();
-    List<LiteracyAssessmentEvent> events_CONTROL = readPhonemicAwarenessEvents(researchExperiment, ExperimentGroup.CONTROL);
+List<Long> soundIds = soundDao.readAll().stream()
+        .filter(s -> s.getUsageCount() > 0)
+        .map(Sound::getId)
+        .toList();
+            List<LiteracyAssessmentEvent> events_CONTROL = readPhonemicAwarenessEvents(researchExperiment, ExperimentGroup.CONTROL);
     List<LiteracyAssessmentEvent> events_TREATMENT = readPhonemicAwarenessEvents(researchExperiment, ExperimentGroup.TREATMENT);
 
     List<Integer> phonemicAwarenessMasteryPerDayList_CONTROL = new ArrayList<>();
@@ -158,8 +164,10 @@ public class ExperimentController {
    * Adds the average FAMILIAR_WORD_READING mastery of each experiment group, per day from 30 days ago until now.
    */
   private void addFamiliarWordReadingMasteryPerDay(ResearchExperiment researchExperiment, Model model) {
-    List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
-    List<LiteracyAssessmentEvent> events_CONTROL = readFamiliarWordReadingEvents(researchExperiment, ExperimentGroup.CONTROL);
+List<Long> wordIds = wordDao.readAll().stream()
+        .filter(w -> w.getUsageCount() > 0)
+        .map(Word::getId)
+        .toList();    List<LiteracyAssessmentEvent> events_CONTROL = readFamiliarWordReadingEvents(researchExperiment, ExperimentGroup.CONTROL);
     List<LiteracyAssessmentEvent> events_TREATMENT = readFamiliarWordReadingEvents(researchExperiment, ExperimentGroup.TREATMENT);
 
     List<Integer> familiarWordReadingMasteryPerDayList_CONTROL = new ArrayList<>();

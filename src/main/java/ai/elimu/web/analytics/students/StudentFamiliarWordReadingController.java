@@ -101,8 +101,10 @@ public class StudentFamiliarWordReadingController {
     });
     model.addAttribute("datasets", datasets);
 
-    List<Long> wordIds = wordDao.readAll().stream().map(Word::getId).toList();
-    List<Integer> overallMasteryPerDayList = new ArrayList<>();
+List<Long> wordIds = wordDao.readAll().stream()
+        .filter(w -> w.getUsageCount() > 0)
+        .map(Word::getId)
+        .toList();    List<Integer> overallMasteryPerDayList = new ArrayList<>();
     Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
     while (!timeOfMastery.after(calendarNow)) {
       overallMasteryPerDayList.add(WordMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, wordIds, timeOfMastery));
