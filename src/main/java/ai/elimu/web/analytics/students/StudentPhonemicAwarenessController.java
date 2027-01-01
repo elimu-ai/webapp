@@ -100,10 +100,11 @@ public class StudentPhonemicAwarenessController {
     });
     model.addAttribute("datasets", datasets);
 
-List<Long> soundIds = soundDao.readAll().stream()
+    List<Long> soundIds = soundDao.readAll().stream()
         .filter(s -> s.getUsageCount() > 0)
         .map(Sound::getId)
-        .toList();    List<Integer> overallMasteryPerDayList = new ArrayList<>();
+        .toList();
+    List<Integer> overallMasteryPerDayList = new ArrayList<>();
     Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
     while (!timeOfMastery.after(calendarNow)) {
       overallMasteryPerDayList.add(SoundMasteryHelper.getMasteryPercentage(literacyAssessmentEvents, soundIds, timeOfMastery));

@@ -67,18 +67,20 @@ public class StudentController {
 
     List<LiteracyAssessmentEvent> literacyAssessmentEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.LETTER_IDENTIFICATION);
     List<Long> letterSoundIds = letterSoundDao.readAll().stream()
-    .filter(ls -> ls.getUsageCount() > 0)
-    .map(LetterSound::getId)
-    .toList();
+        .filter(ls -> ls.getUsageCount() > 0)
+        .map(LetterSound::getId)
+        .toList();
     List<LiteracyAssessmentEvent> phonemicAwarenessEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.PHONEMIC_AWARENESS);
-List<Long> soundIds = soundDao.readAll().stream()
+    List<Long> soundIds = soundDao.readAll().stream()
         .filter(s -> s.getUsageCount() > 0)
         .map(Sound::getId)
-        .toList();    List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
-List<Long> wordIds = wordDao.readAll().stream()
+        .toList();
+    List<LiteracyAssessmentEvent> familiarWordReadingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.FAMILIAR_WORD_READING);
+    List<Long> wordIds = wordDao.readAll().stream()
         .filter(w -> w.getUsageCount() > 0)
         .map(Word::getId)
-        .toList();    List<LiteracyAssessmentEvent> syllableNamingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.SYLLABLE_NAMING);
+        .toList();
+    List<LiteracyAssessmentEvent> syllableNamingEvents = literacyAssessmentEventDao.readAll(student.getAndroidId(), LiteracySkill.SYLLABLE_NAMING);
     List<String> syllableKeys = SyllableMasteryHelper.getSyllableKeys(syllableNamingEvents);
     model.addAttribute("masteryPercentages", Map.of(
         LiteracySkill.LETTER_IDENTIFICATION.name(),
