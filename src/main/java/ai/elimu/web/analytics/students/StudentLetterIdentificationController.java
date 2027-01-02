@@ -105,7 +105,10 @@ public class StudentLetterIdentificationController {
     }
     model.addAttribute("datasets", datasets);
 
-    List<Long> letterSoundIds = letterSoundDao.readAll().stream().map(LetterSound::getId).toList();
+    List<Long> letterSoundIds = letterSoundDao.readAll().stream()
+        .filter(ls -> ls.getUsageCount() > 0)
+        .map(LetterSound::getId)
+        .toList();
     List<Integer> overallMasteryPerDayList = new ArrayList<>();
     Calendar timeOfMastery = (Calendar) calendar30DaysAgo.clone();
     while (!timeOfMastery.after(calendarNow)) {
