@@ -166,7 +166,7 @@
                         <tr>
                             <td>
                                 <c:choose>
-                                    <c:when test="${numeracySkill == 'ORAL_COUNTING' || numeracySkill == 'ONE_TO_ONE_CORRESPONDENCE'}">
+                                    <c:when test="${numeracySkill == 'ORAL_COUNTING' || numeracySkill == 'ONE_TO_ONE_CORRESPONDENCE' || numeracySkill == 'ADDITION'}">
                                         <a href="<spring:url value='/analytics/students/${student.id}/${numeracySkill}' />">${numeracySkill}</a>
                                     </c:when>
                                     <c:otherwise>
