@@ -65,7 +65,7 @@ public class VideoTest {
         mainContentPage.pressVideoListLink();
 
         VideoListPage videoListPage = new VideoListPage(driver);
-        videoListPage.pressCreateButton();
+        videoListPage.openCreatePage();
 
         VideoCreatePage videoCreatePage = new VideoCreatePage(driver);
     }

@@ -65,7 +65,7 @@ public class LetterTest {
         mainContentPage.pressLetterListLink();
 
         LetterListPage letterListPage = new LetterListPage(driver);
-        letterListPage.pressCreateButton();
+        letterListPage.openCreatePage();
 
         LetterCreatePage letterCreatePage = new LetterCreatePage(driver);
     }

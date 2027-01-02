@@ -17,14 +17,14 @@ public class VideoListPage {
     }
 
     public void pressRandomVideo() {
-        List<WebElement> links = driver.findElements(By.className("editLink"));
+        List<WebElement> links = driver.findElements(By.cssSelector("a[href*='/content/multimedia/video/edit/']"));
         int randomIndex = (int) (Math.random() * links.size());
         WebElement randomLink = links.get(randomIndex);
         randomLink.click();
     }
 
-    public void pressCreateButton() {
-        WebElement button = driver.findElement(By.id("createButton"));
-        button.click();
+    public void openCreatePage() {
+        // The create button is only shown to signed-on contributors, so navigate to the page directly
+        driver.get(driver.getCurrentUrl().replaceFirst("/list.*$", "/upload"));
     }
 }
