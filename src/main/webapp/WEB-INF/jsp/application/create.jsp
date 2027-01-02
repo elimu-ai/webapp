@@ -104,9 +104,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Add <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Add <i class="material-icons right">send</i>
+                </button>
+            </c:if>
         </form:form>
     </div>
 </content:section>

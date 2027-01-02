@@ -127,9 +127,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Edit <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Edit <i class="material-icons right">send</i>
+                </button>
+            </c:if>
             <c:if test="${not empty contributor}">
                 <a href="<spring:url value='/content/multimedia/image/delete/${image.id}' />" class="waves-effect waves-red red-text btn-flat right">Delete</a>
             </c:if>
