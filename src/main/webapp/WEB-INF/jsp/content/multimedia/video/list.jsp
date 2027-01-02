@@ -62,14 +62,18 @@
                         </p>
                         <p>Revision: #${video.revisionNumber}</p>
                         <div class="divider" style="margin: 1em 0;"></div>
-                        <a class="editLink" href="<spring:url value='/content/multimedia/video/edit/${video.id}' />"><i class="material-icons">edit</i>Edit</a>
+                        <c:if test="${not empty contributor}">
+                            <a class="editLink" href="<spring:url value='/content/multimedia/video/edit/${video.id}' />"><i class="material-icons">edit</i>Edit</a>
+                        </c:if>
                     </div>
                 </div>
             </div>
         </c:forEach>
     </div>
     
-    <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/multimedia/video/upload' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Upload video"><i class="material-icons">add</i></a>
-    </div>
+    <c:if test="${not empty contributor}">
+        <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
+            <a id="createButton" href="<spring:url value='/content/multimedia/video/upload' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Upload video"><i class="material-icons">add</i></a>
+        </div>
+    </c:if>
 </content:section>

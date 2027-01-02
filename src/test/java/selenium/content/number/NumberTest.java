@@ -65,7 +65,7 @@ public class NumberTest {
         mainContentPage.pressNumberListLink();
 
         NumberListPage numberListPage = new NumberListPage(driver);
-        numberListPage.pressCreateButton();
+        numberListPage.openCreatePage();
 
         NumberCreatePage numberCreatePage = new NumberCreatePage(driver);
     }

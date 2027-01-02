@@ -29,31 +29,33 @@
                 </div>
             </c:if>
             
-            <div class="col s12" style="padding: 3em; background: #F4F4F4; border: 2px dashed #CCC; border-radius: 8px;">
-                <p class="center grey-text">
-                    Drag & drop your ePUB file here, or select a file.
-                </p>
-                <div class="file-field input-field col s8 offset-s2 center">
-                    <div class="btn <c:if test="${empty contributor}">disabled</c:if>">
-                        <span>File</span>
-                        <%--<form:input path="bytes" type="file" />--%>
-                        <input name="bytes" id="bytes" type="file" />
-                    </div>
-                    <div class="file-path-wrapper">
-                        <input class="file-path validate" type="text" />
-                    </div>
-                    <script>
-                        $(function() {
-                            $('#bytes').on('change', function() {
-                                console.info('#bytes on change');
+            <c:if test="${not empty contributor}">
+                <div class="col s12" style="padding: 3em; background: #F4F4F4; border: 2px dashed #CCC; border-radius: 8px;">
+                    <p class="center grey-text">
+                        Drag & drop your ePUB file here, or select a file.
+                    </p>
+                    <div class="file-field input-field col s8 offset-s2 center">
+                        <div class="btn">
+                            <span>File</span>
+                            <%--<form:input path="bytes" type="file" />--%>
+                            <input name="bytes" id="bytes" type="file" />
+                        </div>
+                        <div class="file-path-wrapper">
+                            <input class="file-path validate" type="text" />
+                        </div>
+                        <script>
+                            $(function() {
+                                $('#bytes').on('change', function() {
+                                    console.info('#bytes on change');
                                 
-                                $(this).parents('form').submit();
-                                M.toast({html: 'Processing ePUB. Please wait...', classes: 'rounded'});
+                                    $(this).parents('form').submit();
+                                    M.toast({html: 'Processing ePUB. Please wait...', classes: 'rounded'});
+                                });
                             });
-                        });
-                    </script>
+                        </script>
+                    </div>
                 </div>
-            </div>
+            </c:if>
             <div style="clear: both;"></div>
         </form:form>
     </div>

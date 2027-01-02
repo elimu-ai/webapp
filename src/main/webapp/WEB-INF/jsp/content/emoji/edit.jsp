@@ -33,9 +33,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Edit <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Edit <i class="material-icons right">send</i>
+                </button>
+            </c:if>
             <c:if test="${not empty contributor}">
                 <a href="<spring:url value='/content/emoji/delete/${emoji.id}' />" class="waves-effect waves-red red-text btn-flat right">Delete</a>
             </c:if>
@@ -91,18 +93,22 @@
                 <a href="<spring:url value='/content/word/edit/${word.id}' />">
                     ${word.text}<c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" />
                 </a>
-                <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
-                    <i class="close material-icons">clear</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
+                        <i class="close material-icons">clear</i>
+                    </a>
+                </c:if>
             </div>
         </c:forEach>
     </div>
-    <select id="wordId" class="browser-default">
-        <option value="">-- Add word --</option>
-        <c:forEach var="word" items="${words}">
-            <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="wordId" class="browser-default">
+            <option value="">-- Add word --</option>
+            <c:forEach var="word" items="${words}">
+                <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#wordId').on('change', function() {

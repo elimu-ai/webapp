@@ -107,9 +107,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Edit <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Edit <i class="material-icons right">send</i>
+                </button>
+            </c:if>
             <c:if test="${not empty contributor}">
                 <a href="<spring:url value='/content/storybook/delete/${storyBook.id}' />" class="waves-effect waves-red red-text btn-flat right">Delete</a>
             </c:if>
@@ -118,12 +120,18 @@
     
     <c:forEach var="storyBookChapter" items="${storyBookChapters}" varStatus="status">
         <a name="ch-id-${storyBookChapter.id}"></a>
-        <a class="storyBookChapterEditLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/edit/${storyBookChapter.id}' />"><i class="material-icons" title="Edit chapter">edit</i></a>
+        <c:if test="${not empty contributor}">
+            <a class="storyBookChapterEditLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/edit/${storyBookChapter.id}' />"><i class="material-icons" title="Edit chapter">edit</i></a>
+        </c:if>
         <c:if test="${!status.first}">
-            <a class="storyBookChapterMoveUpLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/move/${storyBookChapter.id}/up' />"><i class="material-icons" title="Move chapter up">arrow_upward</i></a>
+            <c:if test="${not empty contributor}">
+                <a class="storyBookChapterMoveUpLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/move/${storyBookChapter.id}/up' />"><i class="material-icons" title="Move chapter up">arrow_upward</i></a>
+            </c:if>
         </c:if>
         <c:if test="${!status.last}">
-            <a class="storyBookChapterMoveDownLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/move/${storyBookChapter.id}/down' />"><i class="material-icons" title="Move chapter down">arrow_downward</i></a>
+            <c:if test="${not empty contributor}">
+                <a class="storyBookChapterMoveDownLink right" style="margin-top: 1em;" href="<spring:url value='/content/storybook/edit/${storyBook.id}/chapter/move/${storyBookChapter.id}/down' />"><i class="material-icons" title="Move chapter down">arrow_downward</i></a>
+            </c:if>
         </c:if>
         <h5 style="margin-top: 1em;" class="grey-text">Chapter&nbsp;${storyBookChapter.sortOrder + 1}/${fn:length(storyBookChapters)}</h5>
         <div class="card-panel storyBookChapter">
@@ -134,7 +142,7 @@
             </c:if>
             
             <c:forEach var="storyBookParagraph" items="${paragraphsPerStoryBookChapterMap[storyBookChapter.id]}">
-                <p class="storyBookParagraph"><a class="storyBookParagraphEditLink right" href="<spring:url value='/content/storybook/paragraph/edit/${storyBookParagraph.id}' />"><i class="material-icons" title="Edit paragraph">edit</i></a><c:out value="" />
+                <p class="storyBookParagraph"><c:if test="${not empty contributor}"><a class="storyBookParagraphEditLink right" href="<spring:url value='/content/storybook/paragraph/edit/${storyBookParagraph.id}' />"><i class="material-icons" title="Edit paragraph">edit</i></a></c:if><c:out value="" />
                     <c:forEach var="wordInOriginalText" items="${fn:split(fn:trim(storyBookParagraph.originalText), ' ')}" varStatus="status">
                         <c:set var="word" value="${storyBookParagraph.words[status.index]}" />
                         <c:choose>
@@ -146,26 +154,30 @@
             </c:forEach>
             
             <div class="center">
-                <a href="<spring:url value="/content/storybook/edit/${storyBook.id}/chapter/${storyBookChapter.id}/paragraph/create" />" 
-                   class="btn-floating waves-effect waves-light grey"
-                   style="margin-top: 1rem;"
-                   title="Add paragraph">
-                    <i class="material-icons">add</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="<spring:url value="/content/storybook/edit/${storyBook.id}/chapter/${storyBookChapter.id}/paragraph/create" />" 
+                       class="btn-floating waves-effect waves-light grey"
+                       style="margin-top: 1rem;"
+                       title="Add paragraph">
+                        <i class="material-icons">add</i>
+                    </a>
+                </c:if>
             </div>
         </div>
     </c:forEach>
     
     <div class="center">
-        <a href="<spring:url value="/content/storybook/edit/${storyBook.id}/chapter/create" />" class="btn waves-effect waves-light grey">
-            Add storybook chapter <i class="material-icons right">add</i>
-        </a>
+        <c:if test="${not empty contributor}">
+            <a href="<spring:url value="/content/storybook/edit/${storyBook.id}/chapter/create" />" class="btn waves-effect waves-light grey">
+                Add storybook chapter <i class="material-icons right">add</i>
+            </a>
+        </c:if>
     </div>
     
     <div class="divider" style="margin: 2em 0;"></div>
     
     <%-- Display peer review form if the current contributor is not the same as that of the latest contribution event --%>
-    <c:if test="${(not empty storyBookContributionEvents) 
+    <c:if test="${(not empty contributor) && (not empty storyBookContributionEvents) 
                   && (storyBookContributionEvents[0].contributor.id != contributor.id)}">
         <a name="peer-review"></a>
         <h5>Peer-review 🕵🏽‍♀📖️️️️</h5>
@@ -313,7 +325,9 @@
                         <c:choose>
                             <c:when test="${empty wordMap[wordTextLowerCase]}">
                                 <c:out value="${wordText}" /><br />
-                                <a href="<spring:url value='/content/word/create?autoFillText=${wordTextLowerCase}' />" class="autoFillWordLink" target="_blank">Add word <i class="material-icons">launch</i></a>
+                                <c:if test="${not empty contributor}">
+                                    <a href="<spring:url value='/content/word/create?autoFillText=${wordTextLowerCase}' />" class="autoFillWordLink" target="_blank">Add word <i class="material-icons">launch</i></a>
+                                </c:if>
                             </c:when>
                             <c:otherwise>
                                 <c:set var="word" value="${wordMap[wordTextLowerCase]}" />

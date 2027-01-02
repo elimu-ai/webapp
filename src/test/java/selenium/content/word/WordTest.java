@@ -67,7 +67,7 @@ public class WordTest {
         mainContentPage.pressWordListLink();
 
         WordListPage wordListPage = new WordListPage(driver);
-        wordListPage.pressCreateButton();
+        wordListPage.openCreatePage();
 
         WordCreatePage wordCreatePage = new WordCreatePage(driver);
     }

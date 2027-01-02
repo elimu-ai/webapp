@@ -65,7 +65,7 @@ public class StoryBookTest {
         mainContentPage.pressStoryBookListLink();
 
         StoryBookListPage storyBookListPage = new StoryBookListPage(driver);
-        storyBookListPage.pressCreateButton();
+        storyBookListPage.openCreatePage();
 
         StoryBookCreatePage storyBookCreatePage = new StoryBookCreatePage(driver);
     }

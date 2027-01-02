@@ -65,7 +65,7 @@ public class EmojiTest {
         mainContentPage.pressEmojiListLink();
 
         EmojiListPage emojiListPage = new EmojiListPage(driver);
-        emojiListPage.pressCreateButton();
+        emojiListPage.openCreatePage();
 
         EmojiCreatePage emojiCreatePage = new EmojiCreatePage(driver);
     }

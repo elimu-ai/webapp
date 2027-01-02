@@ -127,9 +127,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Edit <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Edit <i class="material-icons right">send</i>
+                </button>
+            </c:if>
             <c:if test="${not empty contributor}">
                 <a href="<spring:url value='/content/multimedia/image/delete/${image.id}' />" class="waves-effect waves-red red-text btn-flat right">Delete</a>
             </c:if>
@@ -172,18 +174,22 @@
         <c:forEach var="letter" items="${image.letters}">
             <div class="chip" data-letterid="${letter.id}">
                 ${letter.text} 
-                <a href="#" class="letterDeleteLink" data-letterid="${letter.id}">
-                    <i class="close material-icons">clear</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="#" class="letterDeleteLink" data-letterid="${letter.id}">
+                        <i class="close material-icons">clear</i>
+                    </a>
+                </c:if>
             </div>
         </c:forEach>
     </div>
-    <select id="letterId" class="browser-default">
-        <option value="">-- Add letter --</option>
-        <c:forEach var="letter" items="${letters}">
-            <option value="${letter.id}"><c:out value="${letter.text}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="letterId" class="browser-default">
+            <option value="">-- Add letter --</option>
+            <c:forEach var="letter" items="${letters}">
+                <option value="${letter.id}"><c:out value="${letter.text}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#letterId').on('change', function() {
@@ -252,18 +258,22 @@
                 <a href="<spring:url value='/content/number/edit/${number.id}' />">
                     ${number.value}<c:if test="${not empty number.symbol}"> (${number.symbol})</c:if>
                 </a>
-                <a href="#" class="numberDeleteLink" data-numberid="${number.id}">
-                    <i class="close material-icons">clear</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="#" class="numberDeleteLink" data-numberid="${number.id}">
+                        <i class="close material-icons">clear</i>
+                    </a>
+                </c:if>
             </div>
         </c:forEach>
     </div>
-    <select id="numberId" class="browser-default">
-        <option value="">-- Add number --</option>
-        <c:forEach var="number" items="${numbers}">
-            <option value="${number.id}"><c:out value="${number.value}" /><c:if test="${not empty number.symbol}"> (${number.symbol})</c:if></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="numberId" class="browser-default">
+            <option value="">-- Add number --</option>
+            <c:forEach var="number" items="${numbers}">
+                <option value="${number.id}"><c:out value="${number.value}" /><c:if test="${not empty number.symbol}"> (${number.symbol})</c:if></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#numberId').on('change', function() {
@@ -332,18 +342,22 @@
                 <a href="<spring:url value='/content/word/edit/${word.id}' />">
                     ${word.text}<c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" />
                 </a>
-                <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
-                    <i class="close material-icons">clear</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
+                        <i class="close material-icons">clear</i>
+                    </a>
+                </c:if>
             </div>
         </c:forEach>
     </div>
-    <select id="wordId" class="browser-default">
-        <option value="">-- Add word --</option>
-        <c:forEach var="word" items="${words}">
-            <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="wordId" class="browser-default">
+            <option value="">-- Add word --</option>
+            <c:forEach var="word" items="${words}">
+                <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#wordId').on('change', function() {

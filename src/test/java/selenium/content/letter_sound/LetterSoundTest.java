@@ -65,7 +65,7 @@ public class LetterSoundTest {
         mainContentPage.pressLetterSoundListLink();
 
         LetterSoundListPage letterSoundListPage = new LetterSoundListPage(driver);
-        letterSoundListPage.pressCreateButton();
+        letterSoundListPage.openCreatePage();
 
         LetterSoundCreatePage letterSoundCreatePage = new LetterSoundCreatePage(driver);
     }

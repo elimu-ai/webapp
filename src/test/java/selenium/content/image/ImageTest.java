@@ -65,7 +65,7 @@ public class ImageTest {
         mainContentPage.pressImageListLink();
 
         ImageListPage imageListPage = new ImageListPage(driver);
-        imageListPage.pressCreateButton();
+        imageListPage.openCreatePage();
 
         ImageCreatePage imageCreatePage = new ImageCreatePage(driver);
     }

@@ -91,7 +91,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
             
@@ -148,9 +150,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Add <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Add <i class="material-icons right">send</i>
+                </button>
+            </c:if>
         </form:form>
     </div>
 </content:section>

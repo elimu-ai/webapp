@@ -100,7 +100,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
             
@@ -157,9 +159,11 @@
                 </div>
             </div>
 
-            <button id="submitButton" class="btn-large waves-effect waves-light" type="submit" <c:if test="${empty contributor}">disabled</c:if>>
-                Edit <i class="material-icons right">send</i>
-            </button>
+            <c:if test="${not empty contributor}">
+                <button id="submitButton" class="btn-large waves-effect waves-light" type="submit">
+                    Edit <i class="material-icons right">send</i>
+                </button>
+            </c:if>
             <c:if test="${not empty contributor}">
                 <a href="<spring:url value='/content/word/delete/${word.id}' />" class="waves-effect waves-red red-text btn-flat right">Delete</a>
             </c:if>
@@ -169,7 +173,7 @@
     <div class="divider" style="margin: 2em 0;"></div>
     
     <%-- Display peer review form if the current contributor is not the same as that of the latest contribution event --%>
-    <c:if test="${(not empty wordContributionEvents) 
+    <c:if test="${(not empty contributor) && (not empty wordContributionEvents) 
                   && (wordContributionEvents[0].contributor.id != contributor.id)}">
         <a name="peer-review"></a>
         <h5>Peer-review 🕵🏽‍♀📖️️️️</h5>

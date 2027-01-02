@@ -59,7 +59,9 @@
                                 </p>
                             </td>
                             <td>
-                                <a class="editLink" href="<spring:url value='/content/letter-sound/edit/${letterSound.id}' />"><span class="material-icons">edit</span></a>
+                                <c:if test="${not empty contributor}">
+                                    <a class="editLink" href="<spring:url value='/content/letter-sound/edit/${letterSound.id}' />"><span class="material-icons">edit</span></a>
+                                </c:if>
                             </td>
                         </tr>
                     </c:forEach>
@@ -68,7 +70,9 @@
         </c:if>
     </div>
     
-    <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/letter-sound/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add sound-to-letter correspondence"><i class="material-icons">add</i></a>
-    </div>
+    <c:if test="${not empty contributor}">
+        <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
+            <a id="createButton" href="<spring:url value='/content/letter-sound/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add sound-to-letter correspondence"><i class="material-icons">add</i></a>
+        </div>
+    </c:if>
 </content:section>

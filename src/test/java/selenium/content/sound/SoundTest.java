@@ -65,7 +65,7 @@ public class SoundTest {
         mainContentPage.pressSoundListLink();
 
         SoundListPage soundListPage = new SoundListPage(driver);
-        soundListPage.pressCreateButton();
+        soundListPage.openCreatePage();
 
         SoundCreatePage SoundCreatePage = new SoundCreatePage(driver);
     }

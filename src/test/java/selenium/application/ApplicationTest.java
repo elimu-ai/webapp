@@ -58,7 +58,7 @@ public class ApplicationTest {
         log.info("testApplicationCreatePage");
 
         ApplicationListPage applicationListPage = new ApplicationListPage(driver);
-        applicationListPage.pressCreateButton();
+        applicationListPage.openCreatePage();
 
         ApplicationCreatePage applicationCreatePage = new ApplicationCreatePage(driver);
     }
