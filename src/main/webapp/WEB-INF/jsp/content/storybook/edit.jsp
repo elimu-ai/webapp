@@ -177,7 +177,7 @@
     <div class="divider" style="margin: 2em 0;"></div>
     
     <%-- Display peer review form if the current contributor is not the same as that of the latest contribution event --%>
-    <c:if test="${(not empty storyBookContributionEvents) 
+    <c:if test="${(not empty contributor) && (not empty storyBookContributionEvents) 
                   && (storyBookContributionEvents[0].contributor.id != contributor.id)}">
         <a name="peer-review"></a>
         <h5>Peer-review 🕵🏽‍♀📖️️️️</h5>
