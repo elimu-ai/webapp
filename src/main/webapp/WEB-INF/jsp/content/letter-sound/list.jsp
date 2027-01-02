@@ -59,7 +59,9 @@
                                 </p>
                             </td>
                             <td>
-                                <a class="editLink" href="<spring:url value='/content/letter-sound/edit/${letterSound.id}' />"><span class="material-icons">edit</span></a>
+                                <c:if test="${not empty contributor}">
+                                    <a class="editLink" href="<spring:url value='/content/letter-sound/edit/${letterSound.id}' />"><span class="material-icons">edit</span></a>
+                                </c:if>
                             </td>
                         </tr>
                     </c:forEach>

@@ -91,9 +91,11 @@
                 <a href="<spring:url value='/content/word/edit/${word.id}' />">
                     ${word.text}<c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" />
                 </a>
-                <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
-                    <i class="close material-icons">clear</i>
-                </a>
+                <c:if test="${not empty contributor}">
+                    <a href="#" class="wordDeleteLink" data-wordid="${word.id}">
+                        <i class="close material-icons">clear</i>
+                    </a>
+                </c:if>
             </div>
         </c:forEach>
     </div>

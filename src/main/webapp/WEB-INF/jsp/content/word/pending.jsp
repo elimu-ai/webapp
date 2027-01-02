@@ -25,7 +25,9 @@
                             "<c:out value="${wordText}" />"
                         </td>
                         <td>
-                            <a href="<spring:url value='/content/word/create?autoFillText=${wordText}' />" target="_blank">Add word <i class="material-icons">launch</i></a>
+                            <c:if test="${not empty contributor}">
+                                <a href="<spring:url value='/content/word/create?autoFillText=${wordText}' />" target="_blank">Add word <i class="material-icons">launch</i></a>
+                            </c:if>
                         </td>
                     </tr>
                 </c:forEach>

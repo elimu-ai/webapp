@@ -91,7 +91,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/letter-sound/create' />" target="_blank">Add letter-sound correspondence <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
             

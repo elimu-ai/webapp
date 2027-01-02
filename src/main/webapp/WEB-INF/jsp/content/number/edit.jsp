@@ -87,7 +87,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/word/create' />" target="_blank">Add word <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/word/create' />" target="_blank">Add word <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
             

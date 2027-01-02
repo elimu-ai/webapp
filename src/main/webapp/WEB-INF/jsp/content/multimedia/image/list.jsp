@@ -61,7 +61,9 @@
                         </p>
                         <p>Revision: #${image.revisionNumber}</p>
                         <div class="divider" style="margin: 1em 0;"></div>
-                        <a class="editLink" href="<spring:url value='/content/multimedia/image/edit/${image.id}' />"><i class="material-icons">edit</i>Edit</a>
+                        <c:if test="${not empty contributor}">
+                            <a class="editLink" href="<spring:url value='/content/multimedia/image/edit/${image.id}' />"><i class="material-icons">edit</i>Edit</a>
+                        </c:if>
                     </div>
                 </div>
             </div>

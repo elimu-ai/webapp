@@ -74,7 +74,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/sound/create' />" target="_blank">Add sound <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/sound/create' />" target="_blank">Add sound <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
 
@@ -135,7 +137,9 @@
                         });
                     </script>
                     
-                    <a href="<spring:url value='/content/letter/create' />" target="_blank">Add letter <i class="material-icons">launch</i></a>
+                    <c:if test="${not empty contributor}">
+                        <a href="<spring:url value='/content/letter/create' />" target="_blank">Add letter <i class="material-icons">launch</i></a>
+                    </c:if>
                 </div>
             </div>
             
