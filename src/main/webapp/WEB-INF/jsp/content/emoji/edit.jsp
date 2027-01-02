@@ -101,12 +101,14 @@
             </div>
         </c:forEach>
     </div>
-    <select id="wordId" class="browser-default">
-        <option value="">-- Add word --</option>
-        <c:forEach var="word" items="${words}">
-            <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="wordId" class="browser-default">
+            <option value="">-- Add word --</option>
+            <c:forEach var="word" items="${words}">
+                <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#wordId').on('change', function() {

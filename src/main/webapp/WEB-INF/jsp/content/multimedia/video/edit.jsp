@@ -144,12 +144,14 @@
             </div>
         </c:forEach>
     </div>
-    <select id="letterId" class="browser-default">
-        <option value="">-- Add letter --</option>
-        <c:forEach var="letter" items="${letters}">
-            <option value="${letter.id}"><c:out value="${letter.text}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="letterId" class="browser-default">
+            <option value="">-- Add letter --</option>
+            <c:forEach var="letter" items="${letters}">
+                <option value="${letter.id}"><c:out value="${letter.text}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#letterId').on('change', function() {
@@ -226,12 +228,14 @@
             </div>
         </c:forEach>
     </div>
-    <select id="numberId" class="browser-default">
-        <option value="">-- Add number --</option>
-        <c:forEach var="number" items="${numbers}">
-            <option value="${number.id}"><c:out value="${number.value}" /><c:if test="${not empty number.symbol}"> (${number.symbol})</c:if></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="numberId" class="browser-default">
+            <option value="">-- Add number --</option>
+            <c:forEach var="number" items="${numbers}">
+                <option value="${number.id}"><c:out value="${number.value}" /><c:if test="${not empty number.symbol}"> (${number.symbol})</c:if></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#numberId').on('change', function() {
@@ -308,12 +312,14 @@
             </div>
         </c:forEach>
     </div>
-    <select id="wordId" class="browser-default">
-        <option value="">-- Add word --</option>
-        <c:forEach var="word" items="${words}">
-            <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
-        </c:forEach>
-    </select>
+    <c:if test="${not empty contributor}">
+        <select id="wordId" class="browser-default">
+            <option value="">-- Add word --</option>
+            <c:forEach var="word" items="${words}">
+                <option value="${word.id}"><c:out value="${word.text}" /><c:if test="${not empty word.wordType}"> (${word.wordType})</c:if><c:out value=" ${emojisByWordId[word.id]}" /></option>
+            </c:forEach>
+        </select>
+    </c:if>
     <script>
         $(function() {
             $('#wordId').on('change', function() {
