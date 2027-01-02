@@ -44,6 +44,14 @@
 
     <task:annotation-driven />
 
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/content/**"/>
+            <mvc:mapping path="/application/**"/>
+            <bean class="ai.elimu.web.servlet.SignOnInterceptor" />
+        </mvc:interceptor>
+    </mvc:interceptors>
+
     <bean id="exceptionResolver" class="ai.elimu.web.servlet.CustomSimpleMappingExceptionResolver">
         <property name="defaultErrorView" value="error/500" />
     </bean>
