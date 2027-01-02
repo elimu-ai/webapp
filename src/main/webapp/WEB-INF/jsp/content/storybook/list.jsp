@@ -191,10 +191,12 @@
         </div>
     </c:if>
     
-    <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/storybook/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add storybook"><i class="material-icons">add</i></a>
-        <ul>
-            <li><a href="<spring:url value='/content/storybook/create-from-epub' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Upload ePUB file"><i class="material-icons">cloud_upload</i></a></li>
-        </ul>
-    </div>
+    <c:if test="${not empty contributor}">
+        <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
+            <a id="createButton" href="<spring:url value='/content/storybook/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add storybook"><i class="material-icons">add</i></a>
+            <ul>
+                <li><a href="<spring:url value='/content/storybook/create-from-epub' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Upload ePUB file"><i class="material-icons">cloud_upload</i></a></li>
+            </ul>
+        </div>
+    </c:if>
 </content:section>

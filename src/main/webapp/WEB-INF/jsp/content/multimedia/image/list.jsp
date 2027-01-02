@@ -68,7 +68,9 @@
         </c:forEach>
     </div>
     
-    <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
-        <a id="createButton" href="<spring:url value='/content/multimedia/image/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add image"><i class="material-icons">add</i></a>
-    </div>
+    <c:if test="${not empty contributor}">
+        <div class="fixed-action-btn" style="bottom: 2em; right: 2em;">
+            <a id="createButton" href="<spring:url value='/content/multimedia/image/create' />" class="btn-floating btn-large tooltipped" data-position="left" data-tooltip="Add image"><i class="material-icons">add</i></a>
+        </div>
+    </c:if>
 </content:section>
